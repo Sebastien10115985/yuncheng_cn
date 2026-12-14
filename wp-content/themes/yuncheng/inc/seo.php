@@ -46,7 +46,7 @@ function yuncheng_meta_tags() {
 		echo '<meta name="description" content="' . esc_attr( $description ) . '">' . "\n";
 	}
 
-	$keywords = '允澄,经济基本面分析,工业物联网,信息采集软件,数据分析,小程序,Streamlit,ModelScope';
+	$keywords = yuncheng_get_option( 'seo_keywords', '允澄,经济基本面分析,工业物联网,信息采集软件,数据分析,小程序,Streamlit,ModelScope' );
 	echo '<meta name="keywords" content="' . esc_attr( $keywords ) . '">' . "\n";
 	echo '<meta name="robots" content="index,follow">' . "\n";
 }

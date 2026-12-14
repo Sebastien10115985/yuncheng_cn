@@ -64,10 +64,27 @@ function yuncheng_customize_register( $wp_customize ) {
 		)
 	) );
 
+	/* ---------- SEO 关键词 ---------- */
+	$wp_customize->add_section( 'yuncheng_seo', array(
+		'title'    => __( 'SEO 设置', 'yuncheng' ),
+		'priority' => 31,
+	) );
+	$wp_customize->add_setting( 'seo_keywords', array(
+		'default'           => '允澄,经济基本面分析,工业物联网,信息采集软件,数据分析,小程序,Streamlit,ModelScope',
+		'sanitize_callback' => 'sanitize_text_field',
+		'transport'         => 'refresh',
+	) );
+	$wp_customize->add_control( 'seo_keywords', array(
+		'label'       => __( '关键词（逗号分隔）', 'yuncheng' ),
+		'description' => __( '供部分搜索引擎与 AI 抓取参考，主要排名仍取决于标题与正文内容。', 'yuncheng' ),
+		'section'     => 'yuncheng_seo',
+		'type'        => 'text',
+	) );
+
 	/* ---------- 首页文案 ---------- */
 	$wp_customize->add_section( 'yuncheng_home', array(
 		'title'    => __( '首页文案', 'yuncheng' ),
-		'priority' => 31,
+		'priority' => 32,
 	) );
 
 	$home_fields = array(

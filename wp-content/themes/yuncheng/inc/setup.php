@@ -44,6 +44,31 @@ function yuncheng_setup() {
 add_action( 'after_setup_theme', 'yuncheng_setup' );
 
 /**
+ * 主题激活时写入默认站点信息
+ * 只在字段为空或仍是 WordPress 初始值/英文默认副标题时覆盖，避免改动已有站点。
+ */
+function yuncheng_set_default_options() {
+	$default_name = '允澄 - 经济基本面分析 · 工业物联网 · 信息采集软件';
+	$default_desc = '允澄提供经济基本面分析、工业物联网与信息采集软件服务，助力企业用数据驱动决策。';
+
+	$site_name = get_option( 'blogname' );
+	if ( ! $site_name || false !== strpos( $site_name, 'WordPress' ) ) {
+		update_option( 'blogname', $default_name );
+	}
+
+	$site_desc = get_option( 'blogdescription' );
+	if ( ! $site_desc || false !== strpos( $site_desc, 'WordPress' ) ) {
+		update_option( 'blogdescription', $default_desc );
+	}
+
+	/* 固定链接设为文章名形式，对 SEO 更友好 */
+	if ( ! get_option( 'permalink_structure' ) ) {
+		update_option( 'permalink_structure', '/%postname%/' );
+	}
+}
+add_action( 'after_switch_theme', 'yuncheng_set_default_options' );
+
+/**
  * 加载样式与脚本（无阻塞、无多余依赖）
  */
 function yuncheng_enqueue_assets() {
