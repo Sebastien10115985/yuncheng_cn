@@ -5,7 +5,7 @@
  * @package Yuncheng
  */
 
-$yc_brand_logo = yuncheng_get_option( 'brand_logo' );
+$yc_brand_logo = yuncheng_get_option( 'brand_logo', YUNCHENG_URI . '/assets/images/logo.png' );
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>

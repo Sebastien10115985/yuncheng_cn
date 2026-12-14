@@ -879,6 +879,13 @@ code {
 	color: #fff;
 }
 
+/* 页脚为深蓝底，给 Logo 加白底衬确保清晰 */
+.footer-grid .brand-logo {
+	background: #fff;
+	border-radius: 6px;
+	padding: 6px 10px;
+}
+
 .footer-grid .brand-name small {
 	color: #8fa6bb;
 }

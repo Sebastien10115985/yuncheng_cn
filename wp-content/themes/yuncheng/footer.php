@@ -9,7 +9,7 @@ $yc_email      = yuncheng_get_option( 'contact_email', 'contact@yunchengsoft.cn'
 $yc_phone      = yuncheng_get_option( 'contact_phone' );
 $yc_wechat     = yuncheng_get_option( 'contact_wechat' );
 $yc_icp        = yuncheng_get_option( 'icp' );
-$yc_brand_logo = yuncheng_get_option( 'brand_logo' );
+$yc_brand_logo = yuncheng_get_option( 'brand_logo', YUNCHENG_URI . '/assets/images/logo.png' );
 ?>
 	</main><!-- #main -->
 

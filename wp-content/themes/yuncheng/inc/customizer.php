@@ -89,9 +89,9 @@ function yuncheng_customize_register( $wp_customize ) {
 		) );
 	}
 
-	/* 企业 Logo：留空则显示文字品牌 */
+	/* 企业 Logo：默认使用主题内置 Logo，可留空改回文字品牌 */
 	$wp_customize->add_setting( 'brand_logo', array(
-		'default'           => '',
+		'default'           => YUNCHENG_URI . '/assets/images/logo.png',
 		'sanitize_callback' => 'esc_url_raw',
 		'transport'         => 'refresh',
 	) );
@@ -99,7 +99,7 @@ function yuncheng_customize_register( $wp_customize ) {
 		$wp_customize,
 		'brand_logo',
 		array(
-			'label'    => __( '企业 Logo（可选）', 'yuncheng' ),
+			'label'    => __( '企业 Logo', 'yuncheng' ),
 			'section'  => 'yuncheng_home',
 			'settings' => 'brand_logo',
 		)
