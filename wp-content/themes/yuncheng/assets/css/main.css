@@ -774,67 +774,6 @@ code {
 	color: var(--muted);
 }
 
-/* -------------------- 平台链接 -------------------- */
-.section-links {
-	background: var(--soft);
-}
-
-.link-card {
-	display: flex;
-	align-items: center;
-	gap: 18px;
-	background: #fff;
-	border: 1px solid var(--line);
-	border-radius: var(--radius);
-	padding: 26px;
-	color: var(--ink);
-	transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.link-card:hover {
-	color: var(--ink);
-	transform: translateY(-3px);
-	box-shadow: var(--shadow);
-}
-
-.link-logo {
-	width: 54px;
-	height: 54px;
-	flex-shrink: 0;
-	border-radius: 12px;
-	background: var(--primary);
-	color: #fff;
-	display: grid;
-	place-items: center;
-	font-size: 1.4rem;
-	font-weight: 700;
-}
-
-.link-body {
-	display: flex;
-	flex-direction: column;
-	gap: 4px;
-	flex: 1;
-}
-
-.link-body strong {
-	font-size: 1.1rem;
-}
-
-.link-body span {
-	font-size: 0.88rem;
-	color: var(--muted);
-}
-
-.link-tag {
-	font-size: 0.75rem;
-	color: var(--primary);
-	background: #eaf3fb;
-	padding: 5px 10px;
-	border-radius: 999px;
-	white-space: nowrap;
-}
-
 /* -------------------- 联系 -------------------- */
 .contact-grid {
 	display: grid;

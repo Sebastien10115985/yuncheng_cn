@@ -68,7 +68,6 @@ function yuncheng_fallback_menu( $args = array() ) {
 		home_url( '/#miniapps' ) => '小程序',
 		home_url( '/#videos' )   => '视频',
 		home_url( '/#articles' ) => '文章',
-		home_url( '/#links' )    => '平台',
 		home_url( '/#contact' )  => '联系',
 	);
 
