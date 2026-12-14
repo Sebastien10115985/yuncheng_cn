@@ -11,6 +11,7 @@
 	--muted: #5c6b7a;
 	--line: #e3eaf1;
 	--soft: #f5f8fb;
+	--card: #ffffff;
 	--white: #ffffff;
 	--radius: 14px;
 	--shadow: 0 12px 34px rgba(23, 63, 104, 0.08);
@@ -347,9 +348,34 @@ code {
 
 /* -------------------- 首屏 -------------------- */
 .hero {
+	/* 仅在首屏渲染宇宙星空，并局部覆盖为浅色文字 */
+	--ink: #eaf2fb;
+	--muted: #a9bdd2;
+	--primary: #6fb1ff;
+	--accent: #4fe0cb;
+	--line: rgba(158, 190, 224, 0.22);
+	position: relative;
 	padding: 88px 0 76px;
-	background: linear-gradient(180deg, #f7fbff 0%, #ffffff 100%);
-	border-bottom: 1px solid var(--line);
+	background-color: #050a17;
+	background-image:
+		url('../images/starfield.svg'),
+		radial-gradient(ellipse 80% 60% at 12% -5%, rgba(37, 90, 175, 0.38), transparent 70%),
+		radial-gradient(ellipse 70% 55% at 88% 18%, rgba(108, 52, 165, 0.28), transparent 70%),
+		linear-gradient(180deg, #050a17 0%, #0b1b38 100%);
+	background-attachment: scroll, scroll, scroll, scroll;
+	background-size: 1200px 1200px, auto, auto, auto;
+}
+
+/* 首屏底部融入白色内容区，避免生硬分界 */
+.hero::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 90px;
+	background: linear-gradient(180deg, transparent 0%, #ffffff 100%);
+	pointer-events: none;
 }
 
 .hero-grid {
@@ -357,6 +383,10 @@ code {
 	grid-template-columns: 1.05fr 0.95fr;
 	gap: 64px;
 	align-items: center;
+}
+
+.hero .tag-list li {
+	background: rgba(111, 177, 255, 0.16);
 }
 
 .hero-copy h1 {
@@ -1015,7 +1045,7 @@ code {
 }
 
 .article-content pre {
-	background: #f4f7fa;
+	background: #f2f7fc;
 	padding: 18px;
 	border-radius: 8px;
 	overflow-x: auto;
