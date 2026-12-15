@@ -232,10 +232,20 @@ code {
 
 /* -------------------- 头部 -------------------- */
 .site-header {
+	/* 顶部导航栏：宇宙星空深色背景 */
+	--ink: #eaf2fb;
+	--muted: #a9bdd2;
+	--primary: #6fb1ff;
+	--line: rgba(158, 190, 224, 0.24);
 	position: sticky;
 	top: 0;
 	z-index: 50;
-	background: rgba(255, 255, 255, 0.94);
+	background-color: #050a17;
+	background-image:
+		url('../images/starfield.svg'),
+		radial-gradient(ellipse 70% 180% at 15% 0%, rgba(37, 90, 175, 0.45), transparent 70%),
+		radial-gradient(ellipse 60% 160% at 85% 20%, rgba(108, 52, 165, 0.32), transparent 70%);
+	background-size: 600px 600px, auto, auto;
 	backdrop-filter: blur(10px);
 	border-bottom: 1px solid var(--line);
 	transition: box-shadow 0.2s ease;
@@ -348,34 +358,9 @@ code {
 
 /* -------------------- 首屏 -------------------- */
 .hero {
-	/* 仅在首屏渲染宇宙星空，并局部覆盖为浅色文字 */
-	--ink: #eaf2fb;
-	--muted: #a9bdd2;
-	--primary: #6fb1ff;
-	--accent: #4fe0cb;
-	--line: rgba(158, 190, 224, 0.22);
-	position: relative;
 	padding: 88px 0 76px;
-	background-color: #050a17;
-	background-image:
-		url('../images/starfield.svg'),
-		radial-gradient(ellipse 80% 60% at 12% -5%, rgba(37, 90, 175, 0.38), transparent 70%),
-		radial-gradient(ellipse 70% 55% at 88% 18%, rgba(108, 52, 165, 0.28), transparent 70%),
-		linear-gradient(180deg, #050a17 0%, #0b1b38 100%);
-	background-attachment: scroll, scroll, scroll, scroll;
-	background-size: 1200px 1200px, auto, auto, auto;
-}
-
-/* 首屏底部融入白色内容区，避免生硬分界 */
-.hero::after {
-	content: "";
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	height: 90px;
-	background: linear-gradient(180deg, transparent 0%, #ffffff 100%);
-	pointer-events: none;
+	background: linear-gradient(180deg, #f7fbff 0%, #ffffff 100%);
+	border-bottom: 1px solid var(--line);
 }
 
 .hero-grid {
@@ -383,10 +368,6 @@ code {
 	grid-template-columns: 1.05fr 0.95fr;
 	gap: 64px;
 	align-items: center;
-}
-
-.hero .tag-list li {
-	background: rgba(111, 177, 255, 0.16);
 }
 
 .hero-copy h1 {
@@ -891,6 +872,13 @@ code {
 	width: auto;
 }
 
+/* 顶部星空深底，给 Logo 加白底衬确保清晰 */
+.site-header .brand-logo {
+	background: #fff;
+	border-radius: 6px;
+	padding: 4px 8px;
+}
+
 /* -------------------- 页脚 -------------------- */
 .site-footer {
 	background: #102a43;
@@ -1143,6 +1131,7 @@ code {
 @media (max-width: 900px) {
 	.menu-toggle {
 		display: block;
+		background: rgba(255, 255, 255, 0.10);
 	}
 
 	.header-cta {
@@ -1157,6 +1146,7 @@ code {
 		right: 0;
 		background: #fff;
 		border-bottom: 1px solid var(--line);
+		background: #0a1630;
 		padding: 12px 24px 20px;
 		box-shadow: 0 12px 24px rgba(23, 63, 104, 0.08);
 	}

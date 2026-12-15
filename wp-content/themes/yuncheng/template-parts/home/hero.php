@@ -37,8 +37,8 @@ $yc_hero_subtitle = yuncheng_get_option( 'hero_subtitle', '允澄专注经济基
 						<stop offset="100%" stop-color="#17b6a6" stop-opacity="0"/>
 					</linearGradient>
 				</defs>
-				<rect x="10" y="10" width="500" height="400" rx="24" fill="#0d1e3a" fill-opacity="0.75" stroke="#4a76a8" stroke-opacity="0.55"/>
-				<g stroke="#3d628c" stroke-opacity="0.45" stroke-width="1">
+				<rect x="10" y="10" width="500" height="400" rx="24" fill="#f4f8fc" stroke="#dce7f2"/>
+				<g stroke="#e3ebf4" stroke-width="1">
 					<line x1="50" y1="330" x2="470" y2="330"/>
 					<line x1="50" y1="260" x2="470" y2="260"/>
 					<line x1="50" y1="190" x2="470" y2="190"/>
