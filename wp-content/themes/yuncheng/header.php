@@ -21,7 +21,7 @@ $yc_brand_logo = yuncheng_get_option( 'brand_logo', YUNCHENG_URI . '/assets/imag
 
 <header class="site-header" id="site-header">
 	<div class="container header-inner">
-		<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="允澄首页">
+		<a class="brand<?php echo $yc_brand_logo ? ' brand-zoom' : ''; ?>" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo $yc_brand_logo ? '查看允澄标志大图' : '允澄首页'; ?>"<?php echo $yc_brand_logo ? ' data-logo-zoom' : ''; ?>>
 			<?php if ( $yc_brand_logo ) : ?>
 				<img class="brand-logo" src="<?php echo esc_url( $yc_brand_logo ); ?>" alt="允澄">
 			<?php else : ?>
@@ -50,5 +50,17 @@ $yc_brand_logo = yuncheng_get_option( 'brand_logo', YUNCHENG_URI . '/assets/imag
 		</div>
 	</div>
 </header>
+
+<?php if ( $yc_brand_logo ) : ?>
+<div class="logo-modal" id="logo-modal" hidden>
+	<div class="logo-modal-backdrop" data-logo-close></div>
+	<div class="logo-modal-inner" role="dialog" aria-modal="true" aria-label="允澄标志大图">
+		<button class="logo-modal-close" type="button" aria-label="关闭" data-logo-close>&times;</button>
+		<img src="<?php echo esc_url( $yc_brand_logo ); ?>" alt="允澄标志大图">
+		<p>允澄 · YUNCHENG</p>
+		<a class="btn btn-primary" href="<?php echo esc_url( home_url( '/' ) ); ?>">进入首页</a>
+	</div>
+</div>
+<?php endif; ?>
 
 <main id="main" class="site-main">

@@ -32,6 +32,39 @@
 		} );
 	}
 
+	/* Logo 放大预览 */
+	var logoModal = document.getElementById( 'logo-modal' );
+	var logoLastFocused = null;
+
+	function openLogo() {
+		if ( ! logoModal ) return;
+		logoLastFocused = document.activeElement;
+		logoModal.hidden = false;
+		document.body.style.overflow = 'hidden';
+		var closeBtn = logoModal.querySelector( '.logo-modal-close' );
+		if ( closeBtn ) closeBtn.focus();
+	}
+
+	function closeLogo() {
+		if ( ! logoModal || logoModal.hidden ) return;
+		logoModal.hidden = true;
+		document.body.style.overflow = '';
+		if ( logoLastFocused && logoLastFocused.focus ) logoLastFocused.focus();
+	}
+
+	document.addEventListener( 'click', function ( event ) {
+		var brand = event.target.closest( '.brand[data-logo-zoom]' );
+		if ( brand ) {
+			event.preventDefault();
+			openLogo();
+			return;
+		}
+
+		if ( logoModal && ! logoModal.hidden && event.target.hasAttribute( 'data-logo-close' ) ) {
+			closeLogo();
+		}
+	} );
+
 	/* 视频弹窗 */
 	var modal = document.getElementById( 'video-modal' );
 	var modalInner = modal ? modal.querySelector( '.video-modal-inner' ) : null;
@@ -106,6 +139,7 @@
 
 	document.addEventListener( 'keydown', function ( event ) {
 		if ( event.key === 'Escape' ) {
+			closeLogo();
 			closeVideo();
 			return;
 		}

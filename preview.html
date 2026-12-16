@@ -25,7 +25,7 @@
 
 <header class="site-header" id="site-header">
 	<div class="container header-inner">
-		<a class="brand" href="#" aria-label="允澄首页">
+		<a class="brand brand-zoom" href="preview.html" aria-label="查看允澄标志大图" data-logo-zoom>
 			<img class="brand-logo" src="wp-content/themes/yuncheng/assets/images/logo.png" alt="允澄信息技术工作室">
 		</a>
 		<nav class="site-nav" id="site-nav" aria-label="主导航">
@@ -45,6 +45,16 @@
 		</div>
 	</div>
 </header>
+
+<div class="logo-modal" id="logo-modal" hidden>
+	<div class="logo-modal-backdrop" data-logo-close></div>
+	<div class="logo-modal-inner" role="dialog" aria-modal="true" aria-label="允澄标志大图">
+		<button class="logo-modal-close" type="button" aria-label="关闭" data-logo-close>&times;</button>
+		<img src="wp-content/themes/yuncheng/assets/images/logo.png" alt="允澄标志大图">
+		<p>允澄 · YUNCHENG</p>
+		<a class="btn btn-primary" href="preview.html">进入首页</a>
+	</div>
+</div>
 
 <main id="main" class="site-main">
 

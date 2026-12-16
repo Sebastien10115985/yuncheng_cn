@@ -855,6 +855,67 @@ code {
 	padding: 4px 8px;
 }
 
+.brand-zoom {
+	cursor: zoom-in;
+}
+
+.logo-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 120;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+}
+
+.logo-modal[hidden] {
+	display: none;
+}
+
+.logo-modal-backdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(9, 20, 36, 0.74);
+	backdrop-filter: blur(4px);
+}
+
+.logo-modal-inner {
+	position: relative;
+	z-index: 1;
+	width: min(420px, 100%);
+	background: #fff;
+	border-radius: var(--radius, 16px);
+	padding: 28px 28px 24px;
+	text-align: center;
+	box-shadow: 0 24px 60px rgba(9, 20, 36, 0.3);
+}
+
+.logo-modal-inner img {
+	display: block;
+	width: min(300px, 72vw);
+	height: auto;
+	margin: 0 auto 18px;
+}
+
+.logo-modal-inner p {
+	margin-bottom: 18px;
+	color: var(--muted);
+	letter-spacing: 0.08em;
+}
+
+.logo-modal-close {
+	position: absolute;
+	top: 8px;
+	right: 12px;
+	border: 0;
+	background: transparent;
+	color: var(--muted);
+	font-size: 1.7rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
 /* -------------------- 页脚 -------------------- */
 .site-footer {
 	background: #102a43;
