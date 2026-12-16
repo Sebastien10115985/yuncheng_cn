@@ -106,7 +106,7 @@ function yuncheng_economic_resources() {
 		array(
 			'title' => '演示视频：如何读懂一组指标',
 			'desc'  => '从数据口径到解读方法，演示一套可复用的分析流程。',
-			'url'   => 'https://yunchengsoft.cn/wp-content/uploads/2026/12/%E8%A1%8C%E4%B8%9A%E6%99%AF%E6%B0%94%E5%BA%A6%E7%9C%8B%E6%9D%BF%E5%B0%8F%E7%A8%8B%E5%BA%8F%E4%BB%8B%E7%BB%8D.mp4',
+			'url'   => 'https://yunchengsoft.cn/wp-content/uploads/2026/12/industry-boom-dashboard-intro.mp4',
 			'label' => '观看视频',
 			'kind'  => 'video',
 		),
