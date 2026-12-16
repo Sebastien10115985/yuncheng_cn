@@ -15,7 +15,7 @@ $yc_videos = array(
 		'title'    => '产品演示：行业景气与流动性分析',
 		'desc'     => '通过微信公众号文章查看演示视频，了解看板的指标与方法。',
 		'duration' => '外链',
-		'url'      => 'https://mp.weixin.qq.com/s/qiYkrubsArsjxn-QoMHH8A',
+		'url'      => 'https://yunchengsoft.cn/wp-content/uploads/2026/12/%E8%A1%8C%E4%B8%9A%E6%99%AF%E6%B0%94%E5%BA%A6%E7%9C%8B%E6%9D%BF%E5%B0%8F%E7%A8%8B%E5%BA%8F%E4%BB%8B%E7%BB%8D.mp4',
 		'type'     => 'link',
 	),
 	array(

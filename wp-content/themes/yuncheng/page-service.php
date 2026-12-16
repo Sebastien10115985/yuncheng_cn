@@ -33,6 +33,14 @@ get_header();
 						<p>本页面的详细介绍正在整理中。你可以登录 WordPress 后台，在「页面」中编辑本页内容，随时补充服务能力、案例与演示入口。</p>
 						<?php
 					}
+
+					if ( 'economic-analysis' === get_post_field( 'post_name', get_the_ID() ) ) {
+						?>
+						<h2>演示与资源</h2>
+						<?php
+						yuncheng_render_resource_cards( yuncheng_economic_resources() );
+						yuncheng_render_latest_posts( 3 );
+					}
 					?>
 				</div>
 				<?php edit_post_link( '编辑此页', '<p class="edit-link">', '</p>' ); ?>
