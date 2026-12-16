@@ -1,0 +1,66 @@
+<?php
+/**
+ * 服务详情页模板
+ *
+ * 在 WordPress 后台「页面」中编辑正文；本模板负责统一的排版与服务导航。
+ * Template Name: 服务详情页
+ *
+ * @package Yuncheng
+ */
+
+get_header();
+?>
+<div class="container inner-page service-page">
+	<div class="service-page-grid">
+		<article class="service-page-main">
+			<?php
+			while ( have_posts() ) :
+				the_post();
+				?>
+				<header class="article-header">
+					<p class="eyebrow">服务项目 / SERVICE</p>
+					<h1><?php the_title(); ?></h1>
+				</header>
+				<div class="article-content">
+					<?php
+					if ( has_post_thumbnail() ) {
+						the_post_thumbnail( 'large' );
+					}
+					if ( trim( get_the_content() ) ) {
+						the_content();
+					} else {
+						?>
+						<p>本页面的详细介绍正在整理中。你可以登录 WordPress 后台，在「页面」中编辑本页内容，随时补充服务能力、案例与演示入口。</p>
+						<?php
+					}
+					?>
+				</div>
+				<?php edit_post_link( '编辑此页', '<p class="edit-link">', '</p>' ); ?>
+			<?php endwhile; ?>
+		</article>
+
+		<aside class="service-page-aside">
+			<h2>其他服务</h2>
+			<ul class="service-nav">
+				<?php
+				$yc_current = get_the_ID();
+				foreach ( yuncheng_service_pages() as $slug => $title ) :
+					$page = get_page_by_path( $slug );
+					if ( ! $page ) {
+						continue;
+					}
+					$active = ( (int) $page->ID === (int) $yc_current ) ? ' is-active' : '';
+					?>
+					<li>
+						<a class="<?php echo esc_attr( ltrim( $active ) ); ?>" href="<?php echo esc_url( get_permalink( $page ) ); ?>">
+							<?php echo esc_html( $title ); ?>
+						</a>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+			<a class="btn btn-outline btn-block" href="<?php echo esc_url( home_url( '/' ) ); ?>">&larr; 返回首页</a>
+		</aside>
+	</div>
+</div>
+<?php
+get_footer();

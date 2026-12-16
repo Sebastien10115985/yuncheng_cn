@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>服务详情 - 允澄</title>
+	<meta name="description" content="允澄服务详情静态预览页。">
+	<meta name="robots" content="noindex,nofollow">
+	<link rel="stylesheet" href="wp-content/themes/yuncheng/assets/css/main.css">
+</head>
+<body class="yuncheng-page">
+<a class="skip-link" href="#main">跳转到主要内容</a>
+
+<header class="site-header" id="site-header">
+	<div class="container header-inner">
+		<a class="brand" href="preview.html" aria-label="允澄首页">
+			<img class="brand-logo" src="wp-content/themes/yuncheng/assets/images/logo.png" alt="允澄信息技术工作室">
+		</a>
+		<nav class="site-nav" id="site-nav" aria-label="主导航">
+			<ul class="menu" id="preview-nav">
+				<li><a href="preview.html#hero">首页</a></li>
+				<li><a href="preview-service.html?service=economic">经济基本面分析</a></li>
+				<li><a href="preview-service.html?service=iot">工业物联网</a></li>
+				<li><a href="preview-service.html?service=network">网络技术</a></li>
+				<li><a href="preview.html#contact">联系</a></li>
+			</ul>
+		</nav>
+		<div class="header-actions">
+			<a class="btn btn-sm btn-primary header-cta" href="preview.html#contact">联系我们</a>
+			<button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="展开菜单">
+				<span></span><span></span><span></span>
+			</button>
+		</div>
+	</div>
+</header>
+
+<main id="main" class="site-main">
+	<div class="container inner-page service-page">
+		<div class="service-page-grid">
+			<article class="service-page-main">
+				<header class="article-header">
+					<p class="eyebrow">服务项目 / SERVICE</p>
+					<h1 id="service-title">经济基本面分析</h1>
+				</header>
+				<div class="article-content" id="service-content">
+					<p class="theme-lead" id="service-lead">把宏观与行业数据整理成可跟踪的指标体系，输出清晰、可复核的分析结论，让数据真正服务于判断。</p>
+					<h2>服务内容</h2>
+					<ul id="service-points"></ul>
+					<h2>演示与资源</h2>
+					<p id="service-resources"></p>
+				</div>
+			</article>
+
+			<aside class="service-page-aside">
+				<h2>其他服务</h2>
+				<ul class="service-nav" id="service-nav"></ul>
+				<a class="btn btn-outline btn-block" href="preview.html">&larr; 返回首页</a>
+			</aside>
+		</div>
+	</div>
+</main>
+
+<footer class="site-footer">
+	<div class="container footer-grid">
+		<div class="footer-brand"><a class="brand" href="preview.html" aria-label="允澄首页"><img class="brand-logo" src="wp-content/themes/yuncheng/assets/images/logo.png" alt="允澄信息技术工作室"></a><p>数据驱动 · 连接现场 · 持续交付</p></div>
+		<div class="footer-col"><h3>快速导航</h3><ul class="footer-links"><li><a href="preview.html#hero">首页</a></li><li><a href="preview-service.html?service=economic">经济基本面分析</a></li><li><a href="preview-service.html?service=iot">工业物联网</a></li><li><a href="preview-service.html?service=network">网络技术</a></li><li><a href="preview.html#contact">联系</a></li></ul></div>
+		<div class="footer-col"><h3>联系方式</h3><ul class="footer-links"><li><a href="mailto:contact@yunchengsoft.cn">contact@yunchengsoft.cn</a></li></ul></div>
+	</div>
+	<div class="container footer-bottom"><p>&copy; 2026 允澄. 保留所有权利。</p><p>ICP 备案号（待填写）</p></div>
+</footer>
+
+<script src="wp-content/themes/yuncheng/assets/js/main.js"></script>
+<script>
+(function () {
+	'use strict';
+	var services = {
+		economic: {
+			title: '经济基本面分析',
+			lead: '把宏观与行业数据整理成可跟踪的指标体系，输出清晰、可复核的分析结论，让数据真正服务于判断。',
+			points: ['宏观指标监测', '行业景气研判', '流动性与周期分析', '可视化报告与看板'],
+			resources: '<span class="resource-badge">允澄作品</span> <a href="https://sebastienkwg-industryboom-and-liquidityanalysis-of.ms.show" target="_blank" rel="noopener noreferrer">作品在线演示：行业景气与流动性分析</a>'
+		},
+		iot: {
+			title: '工业物联网',
+			lead: '连接现场设备与传感器，完成数据采集、状态监测和异常预警的闭环，让现场状态看得见、管得住。',
+			points: ['设备接入与联网', '现场数据采集', '实时监控与告警', '巡检与工单流转'],
+			resources: '相关小程序：设备巡检助手、信息上报工具（正式介绍将在后台页面补充）。'
+		},
+		network: {
+			title: '网络技术',
+			lead: '围绕虚拟化、网络与边缘计算，提供支撑数据采集与系统集成的基础能力，让上层应用稳定、可靠地运行。',
+			points: ['虚拟化与边缘部署', '网络与设备互联', '系统集成与接口', '运维与监控'],
+			resources: '相关案例与演示正在整理中，敬请期待。'
+		}
+	};
+	var order = [
+		{ key: 'economic', label: '经济基本面分析' },
+		{ key: 'iot', label: '工业物联网' },
+		{ key: 'network', label: '网络技术' }
+	];
+	var params = new URLSearchParams(window.location.search);
+	var key = params.get('service');
+	if (!Object.prototype.hasOwnProperty.call(services, key)) {
+		key = 'economic';
+	}
+	var data = services[key];
+
+	document.title = data.title + ' - 允澄';
+	document.getElementById('service-title').textContent = data.title;
+	document.getElementById('service-lead').textContent = data.lead;
+	document.getElementById('service-resources').innerHTML = data.resources;
+
+	var points = document.getElementById('service-points');
+	data.points.forEach(function (point) {
+		var li = document.createElement('li');
+		li.textContent = point;
+		points.appendChild(li);
+	});
+
+	var nav = document.getElementById('service-nav');
+	order.forEach(function (item) {
+		var li = document.createElement('li');
+		var a = document.createElement('a');
+		a.href = 'preview-service.html?service=' + item.key;
+		a.textContent = item.label;
+		if (item.key === key) {
+			a.className = 'is-active';
+		}
+		li.appendChild(a);
+		nav.appendChild(li);
+	});
+
+	var menuItems = document.getElementById('preview-nav').getElementsByTagName('a');
+	for (var i = 0; i < menuItems.length; i++) {
+		var href = menuItems[i].getAttribute('href');
+		if (href === 'preview-service.html?service=' + key) {
+			menuItems[i].setAttribute('aria-current', 'page');
+		}
+	}
+}());
+</script>
+</body>
+</html>

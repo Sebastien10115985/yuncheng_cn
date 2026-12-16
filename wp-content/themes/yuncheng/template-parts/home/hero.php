@@ -15,7 +15,7 @@ $yc_hero_subtitle = yuncheng_get_option( 'hero_subtitle', '允澄专注经济基
 			<h1><?php echo esc_html( $yc_hero_title ); ?></h1>
 			<p class="hero-lead"><?php echo esc_html( $yc_hero_subtitle ); ?></p>
 			<div class="hero-actions">
-				<a class="btn btn-primary" href="#services">查看服务</a>
+				<a class="btn btn-primary" href="#economic-analysis">查看服务</a>
 				<a class="btn btn-outline" href="#contact">联系我们</a>
 			</div>
 			<ul class="tag-list" aria-label="核心关键词">
@@ -60,11 +60,5 @@ $yc_hero_subtitle = yuncheng_get_option( 'hero_subtitle', '允澄专注经济基
 				<circle cx="430" cy="75" r="12" fill="#17b6a6" opacity=".18"/>
 			</svg>
 		</div>
-	</div>
-
-	<div class="container hero-metrics">
-		<div><strong>3</strong><span>核心业务方向</span></div>
-		<div><strong>数据 → 决策</strong><span>从采集到洞察</span></div>
-		<div><strong>多端交付</strong><span>网站 / 小程序 / 应用</span></div>
 	</div>
 </section>

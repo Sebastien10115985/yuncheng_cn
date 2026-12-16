@@ -69,6 +69,63 @@ function yuncheng_set_default_options() {
 add_action( 'after_switch_theme', 'yuncheng_set_default_options' );
 
 /**
+ * 三个主要服务页定义（slug => 标题）
+ */
+function yuncheng_service_pages() {
+	return array(
+		'economic-analysis'   => '经济基本面分析',
+		'industrial-iot'      => '工业物联网',
+		'network-technology'  => '网络技术',
+	);
+}
+
+/**
+ * 获取服务详情页 URL；页面尚未创建时回退到首页对应的主题板块锚点
+ */
+function yuncheng_service_page_url( $slug ) {
+	$page = get_page_by_path( $slug );
+	if ( $page ) {
+		return get_permalink( $page );
+	}
+	return home_url( '/#' . $slug );
+}
+
+/**
+ * 自动创建三个服务详情页，并指定专用模板
+ */
+function yuncheng_create_service_pages() {
+	foreach ( yuncheng_service_pages() as $slug => $title ) {
+		$existing = get_page_by_path( $slug );
+		if ( $existing ) {
+			continue;
+		}
+		$page_id = wp_insert_post( array(
+			'post_title'    => $title,
+			'post_name'     => $slug,
+			'post_status'   => 'publish',
+			'post_type'     => 'page',
+			'page_template' => 'page-service.php',
+		) );
+		if ( $page_id && ! is_wp_error( $page_id ) ) {
+			update_post_meta( $page_id, '_wp_page_template', 'page-service.php' );
+		}
+	}
+}
+add_action( 'after_switch_theme', 'yuncheng_create_service_pages' );
+
+/**
+ * 主题已激活时，首次进入后台也补齐缺失的服务页，避免详情链接指向空页面
+ */
+function yuncheng_ensure_service_pages() {
+	if ( get_option( 'yuncheng_service_pages_created' ) ) {
+		return;
+	}
+	yuncheng_create_service_pages();
+	update_option( 'yuncheng_service_pages_created', 1 );
+}
+add_action( 'admin_init', 'yuncheng_ensure_service_pages' );
+
+/**
  * 加载样式与脚本（无阻塞、无多余依赖）
  */
 function yuncheng_enqueue_assets() {
@@ -88,12 +145,11 @@ function yuncheng_fallback_menu( $args = array() ) {
 	$menu_class = isset( $args['menu_class'] ) ? $args['menu_class'] : 'menu';
 
 	$items = array(
-		home_url( '/' )        => '首页',
-		home_url( '/#services' ) => '服务',
-		home_url( '/#miniapps' ) => '小程序',
-		home_url( '/#videos' )   => '视频',
-		home_url( '/#articles' ) => '文章',
-		home_url( '/#contact' )  => '联系',
+		home_url( '/' )                                  => '首页',
+		yuncheng_service_page_url( 'economic-analysis' ) => '经济基本面分析',
+		yuncheng_service_page_url( 'industrial-iot' )    => '工业物联网',
+		yuncheng_service_page_url( 'network-technology' ) => '网络技术',
+		home_url( '/#contact' )                          => '联系',
 	);
 
 	echo '<ul class="' . esc_attr( $menu_class ) . '">';
