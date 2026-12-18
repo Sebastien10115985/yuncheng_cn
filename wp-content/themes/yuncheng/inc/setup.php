@@ -48,8 +48,8 @@ add_action( 'after_setup_theme', 'yuncheng_setup' );
  * 只在字段为空或仍是 WordPress 初始值/英文默认副标题时覆盖，避免改动已有站点。
  */
 function yuncheng_set_default_options() {
-	$default_name = '允澄 - 经济基本面分析 · 工业物联网 · 信息采集软件';
-	$default_desc = '允澄提供经济基本面分析、工业物联网与信息采集软件服务，助力企业用数据驱动决策。';
+	$default_name = '允澄 - 经济数据分析 · 工业物联网 · 信息采集软件';
+	$default_desc = '允澄提供经济数据分析、工业物联网与信息采集软件服务，助力企业用数据驱动决策。';
 
 	$site_name = get_option( 'blogname' );
 	if ( ! $site_name || false !== strpos( $site_name, 'WordPress' ) ) {
@@ -73,7 +73,7 @@ add_action( 'after_switch_theme', 'yuncheng_set_default_options' );
  */
 function yuncheng_service_pages() {
 	return array(
-		'economic-analysis'   => '经济基本面分析',
+		'economic-analysis'   => '经济数据分析',
 		'industrial-iot'      => '工业物联网',
 		'network-technology'  => '网络技术',
 	);
@@ -91,7 +91,7 @@ function yuncheng_service_page_url( $slug ) {
 }
 
 /**
- * 经济基本面分析的演示与视频资源（首页和服务详情页共用）
+ * 经济数据分析的演示与视频资源（首页和服务详情页共用）
  */
 function yuncheng_economic_resources() {
 	return array(
@@ -216,6 +216,43 @@ function yuncheng_ensure_service_pages() {
 add_action( 'admin_init', 'yuncheng_ensure_service_pages' );
 
 /**
+ * 一次性迁移：把服务页标题与站点文案中的旧称改为“经济数据分析”
+ */
+function yuncheng_rename_economic_service() {
+	if ( get_option( 'yuncheng_economic_renamed' ) ) {
+		return;
+	}
+
+	$old = '经济基本面分析';
+	$new = '经济数据分析';
+
+	$page = get_page_by_path( 'economic-analysis' );
+	if ( $page && $old === $page->post_title ) {
+		wp_update_post( array(
+			'ID'         => $page->ID,
+			'post_title' => $new,
+		) );
+	}
+
+	foreach ( array( 'blogname', 'blogdescription' ) as $option ) {
+		$value = get_option( $option );
+		if ( is_string( $value ) && false !== strpos( $value, $old ) ) {
+			update_option( $option, str_replace( $old, $new, $value ) );
+		}
+	}
+
+	foreach ( array( 'seo_keywords', 'hero_title', 'hero_subtitle', 'footer_tagline' ) as $mod ) {
+		$value = get_theme_mod( $mod );
+		if ( is_string( $value ) && false !== strpos( $value, $old ) ) {
+			set_theme_mod( $mod, str_replace( $old, $new, $value ) );
+		}
+	}
+
+	update_option( 'yuncheng_economic_renamed', 1 );
+}
+add_action( 'admin_init', 'yuncheng_rename_economic_service' );
+
+/**
  * 加载样式与脚本（无阻塞、无多余依赖）
  */
 function yuncheng_enqueue_assets() {
@@ -236,7 +273,7 @@ function yuncheng_fallback_menu( $args = array() ) {
 
 	$items = array(
 		home_url( '/' )                                  => '首页',
-		yuncheng_service_page_url( 'economic-analysis' ) => '经济基本面分析',
+		yuncheng_service_page_url( 'economic-analysis' ) => '经济数据分析',
 		yuncheng_service_page_url( 'industrial-iot' )    => '工业物联网',
 		yuncheng_service_page_url( 'network-technology' ) => '网络技术',
 		home_url( '/#contact' )                          => '联系',

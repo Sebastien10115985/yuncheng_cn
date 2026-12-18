@@ -8,7 +8,7 @@
 $yc_services = array(
 	array(
 		'no'    => '01',
-		'title' => '经济基本面分析',
+		'title' => '经济数据分析',
 		'desc'  => '把宏观与行业数据整理成可跟踪的指标体系，输出清晰、可复核的分析结论。',
 		'items' => array( '指标监测', '周期与景气研判', '可视化报告' ),
 		'icon'  => 'chart',
@@ -34,7 +34,7 @@ $yc_services = array(
 		<div class="section-head">
 			<p class="eyebrow">核心服务 / WHAT WE DO</p>
 			<h2>把复杂数据，变成清晰决策</h2>
-			<p>围绕经济基本面分析、工业物联网与信息采集软件，提供从采集、治理到可视化交付的一体化能力。</p>
+			<p>围绕经济数据分析、工业物联网与信息采集软件，提供从采集、治理到可视化交付的一体化能力。</p>
 		</div>
 
 		<div class="card-grid three">

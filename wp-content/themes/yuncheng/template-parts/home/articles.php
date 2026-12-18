@@ -19,7 +19,7 @@ $yc_posts     = new WP_Query( array(
 			<div>
 				<p class="eyebrow">文章与洞察 / INSIGHTS</p>
 				<h2>最近写了什么</h2>
-				<p>关于经济基本面分析、工业物联网与信息采集软件的实践和思考。</p>
+				<p>关于经济数据分析、工业物联网与信息采集软件的实践和思考。</p>
 			</div>
 			<a class="text-link" href="<?php echo esc_url( $yc_blog_url ); ?>">查看全部 &rarr;</a>
 		</div>

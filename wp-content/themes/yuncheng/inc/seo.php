@@ -18,7 +18,7 @@ function yuncheng_get_meta_description() {
 	if ( is_front_page() ) {
 		$description = get_bloginfo( 'description', 'display' );
 		if ( ! $description ) {
-			$description = '允澄提供经济基本面分析、工业物联网与信息采集软件服务，助力企业用数据驱动决策。';
+			$description = '允澄提供经济数据分析、工业物联网与信息采集软件服务，助力企业用数据驱动决策。';
 		}
 	} elseif ( is_singular() ) {
 		$object_id   = get_queried_object_id();
@@ -46,7 +46,7 @@ function yuncheng_meta_tags() {
 		echo '<meta name="description" content="' . esc_attr( $description ) . '">' . "\n";
 	}
 
-	$keywords = yuncheng_get_option( 'seo_keywords', '允澄,经济基本面分析,工业物联网,信息采集软件,数据分析,小程序,Streamlit,ModelScope' );
+	$keywords = yuncheng_get_option( 'seo_keywords', '允澄,经济数据分析,工业物联网,信息采集软件,数据分析,小程序,Streamlit,ModelScope' );
 	echo '<meta name="keywords" content="' . esc_attr( $keywords ) . '">' . "\n";
 	echo '<meta name="robots" content="index,follow">' . "\n";
 }
@@ -143,7 +143,7 @@ function yuncheng_json_ld() {
 		'@id'         => home_url( '/#organization' ),
 		'name'        => '允澄',
 		'url'         => home_url( '/' ),
-		'description' => '经济基本面分析、工业物联网与信息采集软件服务。',
+		'description' => '经济数据分析、工业物联网与信息采集软件服务。',
 		'email'       => yuncheng_get_option( 'contact_email', 'contact@yunchengsoft.cn' ),
 	);
 

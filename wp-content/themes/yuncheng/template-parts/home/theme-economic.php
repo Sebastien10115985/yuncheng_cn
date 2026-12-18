@@ -1,6 +1,6 @@
 <?php
 /**
- * 主题板块一：经济基本面分析
+ * 主题板块一：经济数据分析
  *
  * @package Yuncheng
  */
@@ -10,7 +10,7 @@
 	<div class="container theme-grid">
 		<div class="theme-intro">
 			<span class="theme-no">01 / 核心服务</span>
-			<h2>经济基本面分析</h2>
+			<h2>经济数据分析</h2>
 			<p class="theme-lead">把宏观与行业数据整理成可跟踪的指标体系，输出清晰、可复核的分析结论，让数据真正服务于判断。</p>
 			<ul class="feature-list">
 				<li>宏观指标监测</li>

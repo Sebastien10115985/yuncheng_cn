@@ -70,7 +70,7 @@ function yuncheng_customize_register( $wp_customize ) {
 		'priority' => 31,
 	) );
 	$wp_customize->add_setting( 'seo_keywords', array(
-		'default'           => '允澄,经济基本面分析,工业物联网,信息采集软件,数据分析,小程序,Streamlit,ModelScope',
+		'default'           => '允澄,经济数据分析,工业物联网,信息采集软件,数据分析,小程序,Streamlit,ModelScope',
 		'sanitize_callback' => 'sanitize_text_field',
 		'transport'         => 'refresh',
 	) );
@@ -89,7 +89,7 @@ function yuncheng_customize_register( $wp_customize ) {
 
 	$home_fields = array(
 		'hero_title'     => array( '首屏标题', '用数据看清趋势，用软件连接现场', 'text' ),
-		'hero_subtitle'  => array( '首屏描述', '允澄专注经济基本面分析、工业物联网与信息采集软件，让数据成为可执行的决策依据。', 'textarea' ),
+		'hero_subtitle'  => array( '首屏描述', '允澄专注经济数据分析、工业物联网与信息采集软件，让数据成为可执行的决策依据。', 'textarea' ),
 		'footer_tagline' => array( '页脚标语', '数据驱动 · 连接现场 · 持续交付', 'text' ),
 	);
 

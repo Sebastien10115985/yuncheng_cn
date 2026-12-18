@@ -6,7 +6,7 @@
  */
 
 $yc_hero_title    = yuncheng_get_option( 'hero_title', '用数据看清趋势，用软件连接现场' );
-$yc_hero_subtitle = yuncheng_get_option( 'hero_subtitle', '允澄专注经济基本面分析、工业物联网与信息采集软件，让数据成为可执行的决策依据。' );
+$yc_hero_subtitle = yuncheng_get_option( 'hero_subtitle', '允澄专注经济数据分析、工业物联网与信息采集软件，让数据成为可执行的决策依据。' );
 ?>
 <section class="hero" id="hero">
 	<div class="container hero-grid">
@@ -19,7 +19,7 @@ $yc_hero_subtitle = yuncheng_get_option( 'hero_subtitle', '允澄专注经济基
 				<a class="btn btn-outline" href="#contact">联系我们</a>
 			</div>
 			<ul class="tag-list" aria-label="核心关键词">
-				<li>经济基本面分析</li>
+				<li>经济数据分析</li>
 				<li>工业物联网</li>
 				<li>信息采集软件</li>
 			</ul>

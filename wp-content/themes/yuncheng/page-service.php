@@ -16,10 +16,14 @@ get_header();
 			<?php
 			while ( have_posts() ) :
 				the_post();
+				$yc_page_title = get_the_title();
+				if ( 'economic-analysis' === get_post_field( 'post_name', get_the_ID() ) ) {
+					$yc_page_title = '经济数据分析';
+				}
 				?>
 				<header class="article-header">
 					<p class="eyebrow">服务项目 / SERVICE</p>
-					<h1><?php the_title(); ?></h1>
+					<h1><?php echo esc_html( $yc_page_title ); ?></h1>
 				</header>
 				<div class="article-content">
 					<?php

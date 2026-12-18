@@ -16,7 +16,7 @@ $yc_address   = yuncheng_get_option( 'contact_address' );
 		<div class="contact-copy">
 			<p class="eyebrow">联系我们 / GET IN TOUCH</p>
 			<h2>聊聊你的数据与软件需求</h2>
-			<p>无论是经济基本面分析、工业物联网改造，还是信息采集软件定制，欢迎通过以下方式联系。</p>
+			<p>无论是经济数据分析、工业物联网改造，还是信息采集软件定制，欢迎通过以下方式联系。</p>
 
 			<ul class="contact-list">
 				<?php if ( $yc_email ) : ?>
