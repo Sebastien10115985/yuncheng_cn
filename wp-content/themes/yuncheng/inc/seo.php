@@ -221,3 +221,11 @@ function yuncheng_json_ld() {
 	}
 }
 add_action( 'wp_head', 'yuncheng_json_ld', 8 );
+
+/**
+ * 兼容数据库中尚未迁移的旧站点副标题，避免页面标题出现旧称
+ */
+function yuncheng_filter_document_title( $title ) {
+	return str_replace( '经济基本面分析', '经济数据分析', $title );
+}
+add_filter( 'wp_get_document_title', 'yuncheng_filter_document_title' );
