@@ -46,12 +46,23 @@ get_header();
 						yuncheng_render_resource_cards( yuncheng_economic_resources() );
 					}
 
-					$yc_service_categories = array(
-						'economic-analysis'  => '经济数据分析',
-						'network-technology' => '网络技术',
+					$yc_service_terms = array(
+						'economic-analysis'  => array(
+							'taxonomy' => 'category',
+							'terms'    => '经济数据分析',
+						),
+						'industrial-iot'     => array(
+							'taxonomy' => 'post_tag',
+							'terms'    => '物联网',
+						),
+						'network-technology' => array(
+							'taxonomy' => 'category',
+							'terms'    => '网络技术',
+						),
 					);
-					if ( isset( $yc_service_categories[ $yc_page_slug ] ) ) {
-						yuncheng_render_latest_posts( 3, $yc_service_categories[ $yc_page_slug ] );
+					if ( isset( $yc_service_terms[ $yc_page_slug ] ) ) {
+						$yc_service_term = $yc_service_terms[ $yc_page_slug ];
+						yuncheng_render_latest_posts( 3, $yc_service_term['terms'], $yc_service_term['taxonomy'] );
 					}
 					?>
 				</div>

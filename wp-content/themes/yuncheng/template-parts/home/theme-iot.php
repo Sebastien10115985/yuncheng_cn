@@ -53,6 +53,8 @@ $yc_resources = array(
 					</a>
 				<?php endforeach; ?>
 			</div>
+
+			<?php yuncheng_render_latest_posts( 3, '物联网', 'post_tag' ); ?>
 		</div>
 	</div>
 </section>

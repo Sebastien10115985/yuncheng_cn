@@ -151,20 +151,20 @@ function yuncheng_render_resource_cards( $resources ) {
 }
 
 /**
- * 输出最新文章简短列表（首页和服务详情页共用）；可按分类名称限定板块。
+ * 输出最新文章简短列表（首页和服务详情页共用）；可按分类或标签名称限定板块。
  */
-function yuncheng_render_latest_posts( $limit = 3, $category = '' ) {
+function yuncheng_render_latest_posts( $limit = 3, $term = '', $taxonomy = 'category' ) {
 	$yc_args = array(
 		'posts_per_page'      => (int) $limit,
 		'no_found_rows'       => true,
 		'ignore_sticky_posts' => true,
 	);
-	if ( $category ) {
+	if ( $term ) {
 		$yc_args['tax_query'] = array(
 			array(
-				'taxonomy' => 'category',
+				'taxonomy' => $taxonomy,
 				'field'    => 'name',
-				'terms'    => (array) $category,
+				'terms'    => (array) $term,
 			),
 		);
 	}
