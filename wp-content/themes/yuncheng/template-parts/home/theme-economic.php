@@ -25,7 +25,7 @@
 			<h3>演示与资源</h3>
 			<?php yuncheng_render_resource_cards( yuncheng_economic_resources() ); ?>
 
-			<?php yuncheng_render_latest_posts( 3 ); ?>
+			<?php yuncheng_render_latest_posts( 3, '经济数据分析' ); ?>
 		</div>
 	</div>
 </section>

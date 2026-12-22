@@ -17,7 +17,8 @@ get_header();
 			while ( have_posts() ) :
 				the_post();
 				$yc_page_title = get_the_title();
-				if ( 'economic-analysis' === get_post_field( 'post_name', get_the_ID() ) ) {
+				$yc_page_slug  = get_post_field( 'post_name', get_the_ID() );
+				if ( 'economic-analysis' === $yc_page_slug ) {
 					$yc_page_title = '经济数据分析';
 				}
 				?>
@@ -38,12 +39,19 @@ get_header();
 						<?php
 					}
 
-					if ( 'economic-analysis' === get_post_field( 'post_name', get_the_ID() ) ) {
+					if ( 'economic-analysis' === $yc_page_slug ) {
 						?>
 						<h2>演示与资源</h2>
 						<?php
 						yuncheng_render_resource_cards( yuncheng_economic_resources() );
-						yuncheng_render_latest_posts( 3 );
+					}
+
+					$yc_service_categories = array(
+						'economic-analysis'  => '经济数据分析',
+						'network-technology' => '网络技术',
+					);
+					if ( isset( $yc_service_categories[ $yc_page_slug ] ) ) {
+						yuncheng_render_latest_posts( 3, $yc_service_categories[ $yc_page_slug ] );
 					}
 					?>
 				</div>

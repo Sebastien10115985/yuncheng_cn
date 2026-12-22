@@ -151,14 +151,24 @@ function yuncheng_render_resource_cards( $resources ) {
 }
 
 /**
- * 输出最新文章简短列表（首页和服务详情页共用）
+ * 输出最新文章简短列表（首页和服务详情页共用）；可按分类名称限定板块。
  */
-function yuncheng_render_latest_posts( $limit = 3 ) {
-	$yc_query = new WP_Query( array(
+function yuncheng_render_latest_posts( $limit = 3, $category = '' ) {
+	$yc_args = array(
 		'posts_per_page'      => (int) $limit,
 		'no_found_rows'       => true,
 		'ignore_sticky_posts' => true,
-	) );
+	);
+	if ( $category ) {
+		$yc_args['tax_query'] = array(
+			array(
+				'taxonomy' => 'category',
+				'field'    => 'name',
+				'terms'    => (array) $category,
+			),
+		);
+	}
+	$yc_query = new WP_Query( $yc_args );
 	echo '<div class="article-mini">';
 	echo '<h3>最新文章</h3>';
 	if ( $yc_query->have_posts() ) {
