@@ -212,7 +212,6 @@ function yuncheng_render_micro_module( $dark = false ) {
 		class="iot-micro-module"
 		src="<?php echo esc_url( $src ); ?>"
 		title="数据中心微模块程序化三维实时监控演示"
-		loading="lazy"
 	></iframe>
 	<?php
 }
@@ -301,6 +300,17 @@ function yuncheng_enqueue_assets() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'yuncheng_enqueue_assets' );
+
+/**
+ * 首页预加载齿轮背景图，减少滚动到工业板块时的等待
+ */
+function yuncheng_preload_industrial_bg() {
+	if ( ! is_front_page() ) {
+		return;
+	}
+	echo '<link rel="preload" as="image" href="' . esc_url( YUNCHENG_URI . '/assets/images/industrial-gears.webp' ) . '" type="image/webp">' . "\n";
+}
+add_action( 'wp_head', 'yuncheng_preload_industrial_bg', 1 );
 
 /**
  * 未设置菜单时的默认导航

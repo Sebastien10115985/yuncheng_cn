@@ -54,9 +54,24 @@ html[data-theme="dark"] .metric small{color:#b3c0cc}
 html[data-theme="dark"] .stage{background:radial-gradient(ellipse at 50% 48%, rgba(64,158,240,.32), rgba(16,26,38,.18) 66%, transparent 100%)}
 @media(max-width:440px){.layout{grid-template-columns:1fr}.stage,#canvas3d,#view2d{height:340px}}
 </style>
-<script>if(new URLSearchParams(location.search).get('theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}</script>
-<script type="importmap">
-{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}
+<script>
+if(new URLSearchParams(location.search).get('theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}
+window.__threeReady=(async()=>{
+  const CDN='https://unpkg.com/three@0.170.0/build/three.module.min.js';
+  let cdnOk=false;
+  try{
+    const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),2600);
+    const r=await fetch(CDN,{mode:'cors',signal:ctl.signal});
+    clearTimeout(timer);
+    if(r.ok){await r.arrayBuffer();cdnOk=true;}
+  }catch(e){}
+  const src=cdnOk?CDN:'./vendor/three-lite.min.js';
+  const im=document.createElement('script');im.type='importmap';
+  im.textContent=JSON.stringify({imports:{'three':src,'three/addons/':'./vendor/'}});
+  document.head.appendChild(im);
+  if(!cdnOk){const pl=document.createElement('link');pl.rel='modulepreload';pl.href=src;document.head.appendChild(pl);}
+  window.__threeCdn=cdnOk;
+})();
 </script>
 </head>
 <body>
@@ -96,8 +111,9 @@ html[data-theme="dark"] .stage{background:radial-gradient(ellipse at 50% 48%, rg
   <div class="foot">前端程序化几何体拼装 · 内置模拟器数据，不代表真实设备运行状态</div>
 </div>
 <script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/OrbitControls.js';
+await window.__threeReady;
+const THREE = await import('three');
+const { OrbitControls } = window.__threeCdn ? await import('./vendor/OrbitControls.js') : THREE;
 
 const N = 7, W = 0.6, D = 1.8, H = 2.0, BASE = 0.12;
 const canvas = document.getElementById('canvas3d');
