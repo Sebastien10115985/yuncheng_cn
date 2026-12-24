@@ -230,7 +230,7 @@
 		ctx.clearRect( 0, 0, w, h );
 
 		// 1) 终端网格
-		ctx.strokeStyle = 'rgba(79, 227, 193, 0.05)';
+		ctx.strokeStyle = 'rgba(14, 143, 127, 0.08)';
 		ctx.lineWidth = 1;
 		ctx.beginPath();
 		for ( var gx = 0; gx <= w; gx += 48 ) { ctx.moveTo( gx + 0.5, 0 ); ctx.lineTo( gx + 0.5, h ); }
@@ -251,7 +251,7 @@
 				if ( x < -cell || x > w + cell ) continue;
 				var idx = ( ( c + first ) % s.bytes.length + s.bytes.length ) % s.bytes.length;
 				var hi = idx === s.hi || idx % 17 === 0;
-				ctx.fillStyle = hi ? 'rgba(79, 227, 193, 0.22)' : 'rgba(150, 205, 220, 0.075)';
+				ctx.fillStyle = hi ? 'rgba(14, 143, 127, 0.34)' : 'rgba(60, 108, 122, 0.13)';
 				ctx.fillText( s.bytes[ idx ], x, s.y );
 			}
 		}
@@ -260,7 +260,7 @@
 		for ( var l = 0; l < links.length; l++ ) {
 			var n1 = nodes[ links[ l ].a ];
 			var n2 = nodes[ links[ l ].b ];
-			ctx.strokeStyle = 'rgba(79, 227, 193, 0.12)';
+			ctx.strokeStyle = 'rgba(14, 143, 127, 0.18)';
 			ctx.lineWidth = 1;
 			ctx.beginPath();
 			ctx.moveTo( n1.x, n1.y );
@@ -268,7 +268,7 @@
 			ctx.stroke();
 			if ( ! reduceMotion ) {
 				var p = ( t * 0.18 + links[ l ].phase ) % 1;
-				ctx.fillStyle = 'rgba(79, 227, 193, 0.75)';
+				ctx.fillStyle = 'rgba(14, 143, 127, 0.8)';
 				ctx.beginPath();
 				ctx.arc( n1.x + ( n2.x - n1.x ) * p, n1.y + ( n2.y - n1.y ) * p, 1.8, 0, Math.PI * 2 );
 				ctx.fill();
@@ -277,7 +277,7 @@
 		for ( var k = 0; k < nodes.length; k++ ) {
 			var nd = nodes[ k ];
 			var pulse = reduceMotion ? 0.5 : ( 0.5 + 0.5 * Math.sin( t * 1.4 + nd.phase ) );
-			ctx.fillStyle = 'rgba(79, 227, 193, ' + ( 0.25 + 0.35 * pulse ).toFixed( 3 ) + ')';
+			ctx.fillStyle = 'rgba(14, 143, 127, ' + ( 0.3 + 0.4 * pulse ).toFixed( 3 ) + ')';
 			ctx.beginPath();
 			ctx.arc( nd.x, nd.y, nd.r, 0, Math.PI * 2 );
 			ctx.fill();
@@ -285,7 +285,7 @@
 
 		// 4) 协议栈 / 加密标签水印
 		ctx.font = '10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-		ctx.fillStyle = 'rgba(79, 227, 193, 0.14)';
+		ctx.fillStyle = 'rgba(14, 143, 127, 0.22)';
 		for ( var m = 0; m < TAGS.length; m++ ) {
 			var ty = 40 + m * 30;
 			if ( ty < h - 20 ) ctx.fillText( '[' + TAGS[ m ] + ']', w - 130, ty );
