@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数据中心微模块 · 实时监控演示</title>
+<style>
+:root{--primary:#175fa8;--accent:#12a594;--ink:#17293b;--muted:#5c6b7a;--line:#e3eaf1;--soft:#f5f8fb;--card:#ffffff;--danger:#d9463e;--danger-bg:#fdecea;--success:#12a594;--success-bg:#e6f7f5;--radius:12px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--card);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;line-height:1.5}
+.mm{padding:14px 14px 12px}
+.mm-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.mm-head h1{margin:0;font-size:15px;font-weight:700}
+.mm-head .sub{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#e8f1fb;color:var(--primary);font-size:11px;font-weight:600;vertical-align:middle}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;font-size:12px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:5px 10px;border-radius:7px;transition:.15s}
+button:hover{border-color:var(--primary);color:var(--primary)}
+button.active{background:var(--primary);border-color:var(--primary);color:#fff}
+button.danger{color:var(--danger);border-color:#f3c6c2}
+button.danger:hover{background:var(--danger-bg)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 196px;gap:12px;align-items:start}
+.stage{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;height:420px}
+#canvas3d,#view2d{display:block;width:100%;height:420px}
+#view2d{padding:10px}
+.stage.plan #canvas3d{display:none}
+.stage.plan #view2d{display:block}
+.stage-tip{position:absolute;left:10px;bottom:10px;font-size:11px;color:var(--muted);background:rgba(255,255,255,.9);padding:3px 8px;border-radius:6px;pointer-events:none}
+.side{display:flex;flex-direction:column;gap:10px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+.panel h2{margin:0 0 8px;font-size:13px;font-weight:600}
+.kv{display:flex;justify-content:space-between;gap:6px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:12px}
+.kv:last-child{border-bottom:0}
+.kv span:first-child{color:var(--muted)}
+.kv code{font-size:11px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.metric{background:var(--soft);border-radius:9px;padding:8px 10px}
+.metric small{display:block;color:var(--muted);font-size:11px}
+.metric strong{display:block;font-size:16px;font-weight:600;margin-top:1px;white-space:nowrap}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
+.pill.ok{background:var(--success-bg);color:var(--success)}
+.pill.alarm{background:var(--danger-bg);color:var(--danger)}
+.note{font-size:11px;color:var(--muted)}
+.btn-alarm{width:100%;padding:7px 10px}
+.foot{margin-top:8px;color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:560px){.layout{grid-template-columns:1fr}.stage,#canvas3d,#view2d{height:340px}}
+</style>
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}
+</script>
+</head>
+<body>
+<div class="mm">
+  <div class="mm-head">
+    <h1>微模块实时监控演示<span class="sub">程序化 3D · 模拟数据</span></h1>
+    <div class="tools">
+      <button id="btn3d" class="active">3D 视图</button>
+      <button id="btn2d">2D 平面</button>
+      <button id="btnReset">重置视角</button>
+      <button id="btnAlarm" class="danger">模拟告警</button>
+    </div>
+  </div>
+  <div class="layout">
+    <div class="stage" id="stage">
+      <canvas id="canvas3d"></canvas>
+      <svg id="view2d" viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg" aria-label="微模块平面视图"></svg>
+      <div class="stage-tip" id="tip">拖拽旋转 · 滚轮缩放 · 点击机柜查看测点</div>
+    </div>
+    <div class="side">
+      <div class="panel">
+        <h2>设备实时状态</h2>
+        <div class="kv"><span>设备名称</span><strong id="devName">机柜 R4</strong></div>
+        <div class="kv"><span>device_id</span><code id="devId">MM01-R4</code></div>
+        <div class="kv"><span>运行状态</span><span class="pill ok" id="devStatus">运行正常</span></div>
+        <div class="metrics">
+          <div class="metric"><small>温度</small><strong id="temp">23.5 ℃</strong></div>
+          <div class="metric"><small>湿度</small><strong id="hum">48.2 %RH</strong></div>
+          <div class="metric"><small>电压</small><strong id="volt">220.4 V</strong></div>
+          <div class="metric"><small>功率</small><strong id="power">3.42 kW</strong></div>
+        </div>
+        <div class="note">告警阈值：温度 15 ~ 30 ℃ · 湿度 20 ~ 80 %RH</div>
+      </div>
+      <button id="btnAlarmSide" class="danger btn-alarm">模拟告警 / 清除</button>
+    </div>
+  </div>
+  <div class="foot">前端程序化几何体拼装 · 内置模拟器数据，不代表真实设备运行状态</div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/OrbitControls.js';
+
+const N = 7, W = 0.6, D = 1.8, H = 2.0, BASE = 0.12;
+const canvas = document.getElementById('canvas3d');
+const stage = document.getElementById('stage');
+const svg2d = document.getElementById('view2d');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(canvas.clientWidth, 420, false);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, canvas.clientWidth/420, 0.1, 100);
+const CAM0 = new THREE.Vector3(5.6, 4.3, 6.6);
+camera.position.copy(CAM0);
+const controls = new OrbitControls(camera, canvas);
+controls.target.set(0, 1.05, 0);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 4;
+controls.maxDistance = 14;
+controls.maxPolarAngle = Math.PI/2 - 0.05;
+controls.update();
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.1));
+const dir = new THREE.DirectionalLight(0xffffff, 1.5);
+dir.position.set(6, 9, 7);
+scene.add(dir);
+const fill = new THREE.DirectionalLight(0xcfe2f5, 0.6);
+fill.position.set(-6, 5, -4);
+scene.add(fill);
+
+const bodyMat = new THREE.MeshStandardMaterial({color:0x2d363e, metalness:0.55, roughness:0.48});
+const darkMat = new THREE.MeshStandardMaterial({color:0x1d252c, metalness:0.4, roughness:0.62});
+const frameMat = new THREE.MeshStandardMaterial({color:0x42505b, metalness:0.65, roughness:0.38});
+const glassMat = new THREE.MeshPhysicalMaterial({color:0x1d2b38, metalness:0.1, roughness:0.12, transparent:true, opacity:0.58});
+const topMat = new THREE.MeshStandardMaterial({color:0x3a454f, metalness:0.5, roughness:0.5});
+
+function meshTexture(){
+  const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+  const g = c.getContext('2d');
+  g.fillStyle = '#151c22'; g.fillRect(0,0,128,128);
+  g.strokeStyle = '#080d11'; g.lineWidth = 3;
+  for(let i=0;i<=128;i+=10){ g.beginPath(); g.moveTo(i,0); g.lineTo(i,128); g.stroke(); g.beginPath(); g.moveTo(0,i); g.lineTo(128,i); g.stroke(); }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 10);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+function hmiTexture(){
+  const c = document.createElement('canvas'); c.width = 128; c.height = 80;
+  const g = c.getContext('2d');
+  g.fillStyle = '#dce7f0'; g.fillRect(0,0,128,80);
+  g.fillStyle = '#175fa8'; g.fillRect(0,0,128,18);
+  g.fillStyle = '#12a594'; g.fillRect(8,28,52,26);
+  g.fillStyle = '#ffffff'; g.fillRect(68,28,52,10); g.fillRect(68,44,34,10);
+  g.fillStyle = '#5c6b7a'; g.fillRect(8,62,112,6);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const meshTex = meshTexture(), hmiTex = hmiTexture();
+
+const devices = [];
+const pickables = [];
+for(let i=0;i<N;i++){
+  const id = 'MM01-R' + (i+1);
+  const x = (i - (N-1)/2) * W;
+  const group = new THREE.Group(); group.position.x = x;
+  const box = new THREE.Mesh(new THREE.BoxGeometry(W-0.015, H, D), bodyMat);
+  box.position.y = BASE + H/2; box.userData.deviceId = id;
+  group.add(box); pickables.push(box);
+  const door = new THREE.Mesh(new THREE.PlaneGeometry(W-0.08, H-0.18),
+    new THREE.MeshStandardMaterial({map:meshTex, roughness:0.72, metalness:0.25}));
+  door.position.set(0, BASE + H/2 + 0.02, D/2 + 0.008);
+  door.userData.deviceId = id; group.add(door); pickables.push(door);
+  const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(W-0.075, H-0.175)),
+    new THREE.LineBasicMaterial({color:0x5d6c78}));
+  edge.position.set(0, BASE + H/2 + 0.02, D/2 + 0.012);
+  group.add(edge);
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(W-0.08, 0.04, 0.02),
+    new THREE.MeshBasicMaterial({color:0xff4d4f}));
+  bar.position.set(0, BASE + H - 0.12, D/2 + 0.02); bar.visible = false;
+  group.add(bar);
+  const handle = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.16, 0.025), frameMat);
+  handle.position.set(W/2 - 0.085, BASE + H*0.47, D/2 + 0.026);
+  group.add(handle);
+  const plinth = new THREE.Mesh(new THREE.BoxGeometry(W-0.015, BASE, D), darkMat);
+  plinth.position.y = BASE/2; group.add(plinth);
+  scene.add(group);
+  devices.push({id, name:'机柜 R'+(i+1), index:i,
+    temp:23+Math.random()*1.2, hum:47+Math.random()*2.5,
+    volt:219+Math.random()*2.5, power:3.2+Math.random()*0.6,
+    alarm:false, edge, bar});
+}
+
+const leftX = -(N*W)/2 - 0.008;
+for(let j=0;j<3;j++){
+  const z = (j-1)*0.6;
+  const panel = new THREE.Mesh(new THREE.PlaneGeometry(0.56, H-0.18),
+    j===1 ? glassMat : bodyMat);
+  panel.rotation.y = -Math.PI/2;
+  panel.position.set(leftX, BASE + H/2 + 0.02, z);
+  scene.add(panel);
+  const frame = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(0.56, H-0.18)),
+    new THREE.LineBasicMaterial({color:0x5d6c78}));
+  frame.rotation.y = -Math.PI/2; frame.position.copy(panel.position); frame.position.x -= 0.002;
+  scene.add(frame);
+  if(j===1){
+    const split = new THREE.Mesh(new THREE.BoxGeometry(0.015, H-0.2, 0.015), frameMat);
+    split.position.set(leftX-0.01, BASE + H/2 + 0.02, z); scene.add(split);
+    const h = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.18, 0.022), frameMat);
+    h.position.set(leftX-0.02, BASE + H*0.47, z+0.21); scene.add(h);
+  } else {
+    const hmi = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.115),
+      new THREE.MeshBasicMaterial({map:hmiTex}));
+    hmi.rotation.y = -Math.PI/2;
+    hmi.position.set(leftX-0.012, BASE + H*0.66, z);
+    scene.add(hmi);
+    const handle = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.16, 0.022), frameMat);
+    handle.position.set(leftX-0.02, BASE + H*0.47, z+0.21); scene.add(handle);
+    if(j===0){
+      const colors = [0x12a594, 0xf0a63a, 0x175fa8];
+      colors.forEach((col,k)=>{
+        const led = new THREE.Mesh(new THREE.SphereGeometry(0.012, 10, 10), new THREE.MeshBasicMaterial({color:col}));
+        led.position.set(leftX-0.014, BASE + H*0.56, z-0.09+k*0.07); scene.add(led);
+      });
+    }
+  }
+}
+
+const base = new THREE.Mesh(new THREE.BoxGeometry(N*W+0.08, BASE, D+0.08), darkMat);
+base.position.y = BASE/2; scene.add(base);
+for(let i=0;i<=N;i++){
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.07, D+0.06), frameMat);
+  beam.position.set(-N*W/2 + i*W, BASE + H + 0.035, 0); scene.add(beam);
+}
+for(let j=0;j<=3;j++){
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(N*W+0.06, 0.07, 0.045), frameMat);
+  beam.position.set(0, BASE + H + 0.035, -D/2 + j*D/3); scene.add(beam);
+}
+for(const [x0,z0] of [[-0.95,-0.3],[0.95,0.3]]){
+  const panel = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.025, 0.7), topMat);
+  panel.position.set(x0, BASE + H + 0.075, z0); scene.add(panel);
+}
+
+let selected = devices[3];
+const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
+canvas.addEventListener('pointerup', (e)=>{
+  if(e.target !== canvas) return;
+  const r = canvas.getBoundingClientRect();
+  pointer.x = ((e.clientX-r.left)/r.width)*2 - 1;
+  pointer.y = -((e.clientY-r.top)/r.height)*2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(pickables, false);
+  if(hits.length){ selected = devices.find(d=>d.id===hits[0].object.userData.deviceId); renderUI(); }
+});
+
+const $ = id => document.getElementById(id);
+function renderUI(){
+  $('devName').textContent = selected.name;
+  $('devId').textContent = selected.id;
+  $('temp').textContent = selected.temp.toFixed(1) + ' ℃';
+  $('hum').textContent = selected.hum.toFixed(1) + ' %RH';
+  $('volt').textContent = selected.volt.toFixed(1) + ' V';
+  $('power').textContent = selected.power.toFixed(2) + ' kW';
+  const st = $('devStatus');
+  st.textContent = selected.alarm ? '温度越限' : '运行正常';
+  st.className = 'pill ' + (selected.alarm ? 'alarm' : 'ok');
+  render2d();
+}
+function render2d(){
+  const cell = 62, x0 = 60, y0 = 62;
+  let s = '<rect x="32" y="40" width="500" height="360" rx="12" fill="#f5f8fb" stroke="#e3eaf1"/>';
+  for(let i=0;i<N;i++){
+    const d = devices[i], x = x0 + i*cell, y = y0 + 150;
+    const fc = d.alarm ? '#fdecea' : (d===selected ? '#e8f1fb' : '#ffffff');
+    const sc = d.alarm ? '#d9463e' : (d===selected ? '#175fa8' : '#c6d2de');
+    s += '<g style="cursor:pointer" data-id="'+d.id+'">';
+    s += '<rect x="'+x+'" y="'+y+'" width="'+(cell-6)+'" height="128" rx="4" fill="'+fc+'" stroke="'+sc+'" stroke-width="'+(d.alarm||d===selected?2:1)+'"/>';
+    s += '<text x="'+(x+(cell-6)/2)+'" y="'+(y+60)+'" text-anchor="middle" font-size="12" fill="#17293b">R'+(i+1)+'</text>';
+    s += '<text x="'+(x+(cell-6)/2)+'" y="'+(y+82)+'" text-anchor="middle" font-size="11" fill="'+(d.alarm?'#d9463e':'#5c6b7a')+'">'+d.temp.toFixed(1)+'℃</text>';
+    s += '</g>';
+  }
+  s += '<rect x="32" y="'+y0+'" width="'+(cell-6)+'" height="128" rx="4" fill="#e8f1fb" stroke="#175fa8"/>';
+  s += '<text x="'+(x0+(cell-6)/2)+'" y="'+(y0+64)+'" text-anchor="middle" font-size="11" fill="#175fa8">配电 / 通道</text>';
+  s += '<text x="280" y="35" text-anchor="middle" font-size="13" fill="#5c6b7a">微模块平面布局 · 演示数据</text>';
+  svg2d.innerHTML = s;
+  svg2d.querySelectorAll('[data-id]').forEach(g=>g.addEventListener('click',()=>{
+    selected = devices.find(d=>d.id===g.getAttribute('data-id')); renderUI();
+  }));
+}
+function tick(){
+  devices.forEach(d=>{
+    if(!d.alarm){
+      d.temp = 23 + Math.random()*1.4;
+      d.hum = 47 + Math.random()*2.6;
+      d.volt = 219 + Math.random()*2.6;
+      d.power = 3.1 + Math.random()*0.7;
+    }
+    d.edge.material.color.setHex(d.alarm ? 0xff4d4f : (d===selected ? 0x175fa8 : 0x5d6c78));
+    d.bar.visible = d.alarm;
+  });
+  renderUI();
+}
+function toggleAlarm(){
+  if(!selected.alarm){
+    selected.alarm = true; selected.temp = 32.4; selected.volt = 231.6; selected.power = 5.68;
+    $('btnAlarm').textContent = '清除告警';
+    $('btnAlarmSide').textContent = '清除告警';
+  } else {
+    selected.alarm = false; selected.temp = 23.5;
+    $('btnAlarm').textContent = '模拟告警';
+    $('btnAlarmSide').textContent = '模拟告警 / 清除';
+  }
+  tick();
+}
+$('btnAlarm').addEventListener('click', toggleAlarm);
+$('btnAlarmSide').addEventListener('click', toggleAlarm);
+$('btn3d').addEventListener('click',()=>{ stage.classList.remove('plan'); $('btn3d').classList.add('active'); $('btn2d').classList.remove('active'); $('tip').textContent = '拖拽旋转 · 滚轮缩放 · 点击机柜查看测点'; });
+$('btn2d').addEventListener('click',()=>{ stage.classList.add('plan'); $('btn2d').classList.add('active'); $('btn3d').classList.remove('active'); $('tip').textContent = '点击机柜查看实时测点'; });
+$('btnReset').addEventListener('click',()=>{ camera.position.copy(CAM0); controls.target.set(0,1.05,0); controls.update(); });
+window.addEventListener('resize',()=>{
+  const w = canvas.clientWidth, h = canvas.clientHeight || 420;
+  camera.aspect = w/h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false);
+});
+function animate(){ requestAnimationFrame(animate); controls.update(); renderer.render(scene, camera); }
+tick(); animate();
+</script>
+</body>
+</html>

@@ -1645,6 +1645,16 @@ code {
 	background: linear-gradient(135deg, #2f80ed, #17b6a6);
 }
 
+.iot-micro-module {
+	display: block;
+	width: 100%;
+	height: 560px;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	background: #fff;
+	box-shadow: 0 8px 28px rgba(20, 70, 120, 0.08);
+}
+
 .resource-card {
 	position: relative;
 	overflow: hidden;
@@ -1720,5 +1730,9 @@ code {
 @media (max-width: 900px) {
 	#economic-analysis .article-mini {
 		padding: 16px;
+	}
+
+	.iot-micro-module {
+		height: 500px;
 	}
 }

@@ -4,23 +4,6 @@
  *
  * @package Yuncheng
  */
-
-$yc_resources = array(
-	array(
-		'title' => '设备巡检助手（小程序）',
-		'desc'  => '现场巡检记录、异常上报与工单流转，数据自动汇总。',
-		'url'   => yuncheng_service_page_url( 'industrial-iot' ),
-		'label' => '了解小程序',
-		'kind'  => 'app',
-	),
-	array(
-		'title' => '信息上报工具（小程序）',
-		'desc'  => '标准化表单采集，支持离线填报与批量导入。',
-		'url'   => yuncheng_service_page_url( 'industrial-iot' ),
-		'label' => '了解小程序',
-		'kind'  => 'app',
-	),
-);
 ?>
 <section class="section section-theme section-theme-alt" id="industrial-iot">
 	<div class="container theme-grid theme-grid-reverse">
@@ -38,21 +21,13 @@ $yc_resources = array(
 		</div>
 
 		<div class="theme-resources">
-			<h3>相关小程序</h3>
-			<div class="resource-list">
-				<?php foreach ( $yc_resources as $resource ) : ?>
-					<a class="resource-card" href="<?php echo esc_url( $resource['url'] ); ?>">
-						<span class="resource-icon <?php echo esc_attr( $resource['kind'] ); ?>" aria-hidden="true">
-							<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="3" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="14" width="7" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-						</span>
-						<span class="resource-body">
-							<strong><?php echo esc_html( $resource['title'] ); ?></strong>
-							<span><?php echo esc_html( $resource['desc'] ); ?></span>
-							<em><?php echo esc_html( $resource['label'] ); ?> &rarr;</em>
-						</span>
-					</a>
-				<?php endforeach; ?>
-			</div>
+			<h3>微模块实时监控演示</h3>
+			<iframe
+				class="iot-micro-module"
+				src="<?php echo esc_url( YUNCHENG_URI . '/assets/micro-module/index.html' ); ?>"
+				title="数据中心微模块程序化三维实时监控演示"
+				loading="lazy"
+			></iframe>
 
 			<?php yuncheng_render_latest_posts( 3, '物联网', 'post_tag', yuncheng_service_page_url( 'industrial-iot' ) ); ?>
 		</div>
