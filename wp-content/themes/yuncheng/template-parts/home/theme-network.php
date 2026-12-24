@@ -4,16 +4,6 @@
  *
  * @package Yuncheng
  */
-
-$yc_resources = array(
-	array(
-		'title' => '虚拟化与网络技术实践',
-		'desc'  => '具体的案例与演示正在整理中，敬请期待。',
-		'url'   => yuncheng_service_page_url( 'network-technology' ),
-		'label' => '查看详情',
-		'kind'  => 'app',
-	),
-);
 ?>
 <section class="section section-theme" id="network-technology">
 	<canvas class="network-bg-canvas" aria-hidden="true"></canvas>
@@ -32,23 +22,7 @@ $yc_resources = array(
 		</div>
 
 		<div class="theme-resources">
-			<h3>相关资源</h3>
-			<div class="resource-list">
-				<?php foreach ( $yc_resources as $resource ) : ?>
-					<a class="resource-card" href="<?php echo esc_url( $resource['url'] ); ?>">
-						<span class="resource-icon <?php echo esc_attr( $resource['kind'] ); ?>" aria-hidden="true">
-							<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="5" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="5" cy="19" r="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="19" r="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.4 6.4l3.2 3.2m4.8 4.8l3.2 3.2m0-11.2l-3.2 3.2m-4.8 4.8l-3.2 3.2" stroke="currentColor" stroke-width="1.6"/></svg>
-						</span>
-						<span class="resource-body">
-							<strong><?php echo esc_html( $resource['title'] ); ?></strong>
-							<span><?php echo esc_html( $resource['desc'] ); ?></span>
-							<em><?php echo esc_html( $resource['label'] ); ?> &rarr;</em>
-						</span>
-					</a>
-				<?php endforeach; ?>
-			</div>
-
-			<?php yuncheng_render_latest_posts( 3, '网络技术', 'category', yuncheng_service_page_url( 'network-technology' ) ); ?>
+			<?php yuncheng_render_latest_posts( 5, '网络技术', 'category', yuncheng_service_page_url( 'network-technology' ) ); ?>
 		</div>
 	</div>
 </section>
