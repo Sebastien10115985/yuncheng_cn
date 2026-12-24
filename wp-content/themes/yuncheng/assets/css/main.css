@@ -1445,6 +1445,30 @@ code {
 	font-weight: 600;
 }
 
+.article-mini-heading {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.article-mini-title,
+.article-mini-more {
+	color: var(--muted);
+	text-decoration: none;
+}
+
+.article-mini-title:hover,
+.article-mini-more:hover {
+	color: var(--primary);
+}
+
+.article-mini-more {
+	font-size: 0.82rem;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
 .article-mini-list {
 	list-style: none;
 	margin: 0;

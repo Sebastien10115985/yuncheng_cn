@@ -62,7 +62,7 @@ get_header();
 					);
 					if ( isset( $yc_service_terms[ $yc_page_slug ] ) ) {
 						$yc_service_term = $yc_service_terms[ $yc_page_slug ];
-						yuncheng_render_latest_posts( 3, $yc_service_term['terms'], $yc_service_term['taxonomy'] );
+						yuncheng_render_latest_posts( -1, $yc_service_term['terms'], $yc_service_term['taxonomy'], '', '全部文章' );
 					}
 					?>
 				</div>

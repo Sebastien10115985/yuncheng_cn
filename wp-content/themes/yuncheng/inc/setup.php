@@ -151,9 +151,10 @@ function yuncheng_render_resource_cards( $resources ) {
 }
 
 /**
- * 输出最新文章简短列表（首页和服务详情页共用）；可按分类或标签名称限定板块。
+ * 输出文章简短列表（首页和服务详情页共用）；可按分类或标签名称限定板块。
+ * $limit 传 -1 表示不限数量；$more_url 用于首页标题处跳转到对应服务详情页。
  */
-function yuncheng_render_latest_posts( $limit = 3, $term = '', $taxonomy = 'category' ) {
+function yuncheng_render_latest_posts( $limit = 3, $term = '', $taxonomy = 'category', $more_url = '', $heading = '最新文章' ) {
 	$yc_args = array(
 		'posts_per_page'      => (int) $limit,
 		'no_found_rows'       => true,
@@ -170,7 +171,14 @@ function yuncheng_render_latest_posts( $limit = 3, $term = '', $taxonomy = 'cate
 	}
 	$yc_query = new WP_Query( $yc_args );
 	echo '<div class="article-mini">';
-	echo '<h3>最新文章</h3>';
+	echo '<h3 class="article-mini-heading">';
+	if ( $more_url ) {
+		echo '<a class="article-mini-title" href="' . esc_url( $more_url ) . '">' . esc_html( $heading ) . '</a>';
+		echo '<a class="article-mini-more" href="' . esc_url( $more_url ) . '">查看全部 &rarr;</a>';
+	} else {
+		echo '<span class="article-mini-title">' . esc_html( $heading ) . '</span>';
+	}
+	echo '</h3>';
 	if ( $yc_query->have_posts() ) {
 		echo '<ul class="article-mini-list">';
 		while ( $yc_query->have_posts() ) {

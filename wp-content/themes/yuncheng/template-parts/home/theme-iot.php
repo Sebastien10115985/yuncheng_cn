@@ -54,7 +54,7 @@ $yc_resources = array(
 				<?php endforeach; ?>
 			</div>
 
-			<?php yuncheng_render_latest_posts( 3, '物联网', 'post_tag' ); ?>
+			<?php yuncheng_render_latest_posts( 3, '物联网', 'post_tag', yuncheng_service_page_url( 'industrial-iot' ) ); ?>
 		</div>
 	</div>
 </section>

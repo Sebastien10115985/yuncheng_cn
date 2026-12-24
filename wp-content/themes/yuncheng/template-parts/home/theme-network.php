@@ -47,7 +47,7 @@ $yc_resources = array(
 				<?php endforeach; ?>
 			</div>
 
-			<?php yuncheng_render_latest_posts( 3, '网络技术' ); ?>
+			<?php yuncheng_render_latest_posts( 3, '网络技术', 'category', yuncheng_service_page_url( 'network-technology' ) ); ?>
 		</div>
 	</div>
 </section>
