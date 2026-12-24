@@ -1309,59 +1309,60 @@ code {
 /* 工业物联网板块：暗黑机械齿轮金属质感背景 */
 #industrial-iot {
 	position: relative;
-	background-color: #14171a;
-	background-image: linear-gradient(180deg, rgba(12, 14, 17, 0.58), rgba(12, 14, 17, 0.72)), url("../images/industrial-gears.png");
+	background-color: #4a5561;
+	background-image: linear-gradient(180deg, rgba(154, 168, 184, 0.5), rgba(122, 136, 152, 0.58)), url("../images/industrial-gears.png");
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
-	border-top: 1px solid rgba(240, 166, 58, 0.35);
-	border-bottom: 1px solid rgba(240, 166, 58, 0.35);
+	border-top: 1px solid rgba(240, 166, 58, 0.45);
+	border-bottom: 1px solid rgba(240, 166, 58, 0.45);
 }
 
 #industrial-iot .theme-no {
-	color: #f0a63a;
+	color: #ffd18a;
 }
 
 #industrial-iot .theme-intro h2 {
-	color: #f4f6f8;
+	color: #ffffff;
+	text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
 }
 
 #industrial-iot .theme-lead {
-	color: #c2ccd6;
+	color: #e4ebf2;
 }
 
 #industrial-iot .feature-list li {
-	color: #e6ecf2;
-	background: rgba(255, 255, 255, 0.08);
-	border: 1px solid rgba(255, 255, 255, 0.14);
+	color: #f0f5fa;
+	background: rgba(20, 28, 36, 0.34);
+	border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 #industrial-iot .theme-resources h3 {
-	color: #e6ecf2;
+	color: #f0f5fa;
 }
 
 #industrial-iot .article-mini h3,
 #industrial-iot .article-mini-title,
 #industrial-iot .article-mini-more {
-	color: #e6ecf2;
+	color: #f0f5fa;
 }
 
 #industrial-iot .article-mini-title:hover,
 #industrial-iot .article-mini-more:hover {
-	color: #f0a63a;
+	color: #ffd18a;
 }
 
 #industrial-iot .article-mini-list li {
-	border-bottom-color: rgba(255, 255, 255, 0.14);
+	border-bottom-color: rgba(255, 255, 255, 0.2);
 }
 
 #industrial-iot .article-mini-list a {
-	color: #eef3f8;
+	color: #ffffff;
 }
 
 #industrial-iot .article-mini-list time,
 #industrial-iot .article-mini-empty {
-	color: #a9b6c2;
+	color: #d6e0ea;
 }
 
 .theme-grid {

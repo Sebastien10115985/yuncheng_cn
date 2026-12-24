@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'YUNCHENG_VERSION', '1.0.6' );
+define( 'YUNCHENG_VERSION', '1.0.7' );
 define( 'YUNCHENG_DIR', get_template_directory() );
 define( 'YUNCHENG_URI', get_template_directory_uri() );
 

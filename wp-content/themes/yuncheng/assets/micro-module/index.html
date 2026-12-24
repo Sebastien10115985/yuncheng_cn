@@ -120,25 +120,26 @@ controls.maxPolarAngle = Math.PI/2 - 0.05;
 controls.update();
 
 const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, isDark ? 1.45 : 1.1));
-const dir = new THREE.DirectionalLight(0xffffff, isDark ? 1.9 : 1.5);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, isDark ? 1.05 : 1.1));
+const dir = new THREE.DirectionalLight(0xffffff, isDark ? 1.35 : 1.5);
 dir.position.set(6, 9, 7);
 scene.add(dir);
-const fill = new THREE.DirectionalLight(0xcfe2f5, isDark ? 0.95 : 0.6);
+const fill = new THREE.DirectionalLight(0xcfe2f5, isDark ? 0.7 : 0.6);
 fill.position.set(-6, 5, -4);
 scene.add(fill);
 
-const bodyMat = new THREE.MeshStandardMaterial({color:0x2d363e, metalness:0.55, roughness:0.48});
-const darkMat = new THREE.MeshStandardMaterial({color:0x1d252c, metalness:0.4, roughness:0.62});
-const frameMat = new THREE.MeshStandardMaterial({color:0x42505b, metalness:0.65, roughness:0.38});
-const glassMat = new THREE.MeshPhysicalMaterial({color:0x1d2b38, metalness:0.1, roughness:0.12, transparent:true, opacity:0.58});
-const topMat = new THREE.MeshStandardMaterial({color:0x3a454f, metalness:0.5, roughness:0.5});
+// 深色齿轮背景用浅钛银机身 + 科技蓝高光；浅色详情页仍用深灰机柜
+const bodyMat = new THREE.MeshStandardMaterial({color:isDark?0xd3dde6:0x2d363e, metalness:isDark?0.35:0.55, roughness:isDark?0.42:0.48});
+const darkMat = new THREE.MeshStandardMaterial({color:isDark?0x8fa0b0:0x1d252c, metalness:0.4, roughness:isDark?0.55:0.62});
+const frameMat = new THREE.MeshStandardMaterial({color:isDark?0x9fb4c7:0x42505b, metalness:isDark?0.5:0.65, roughness:0.38});
+const glassMat = new THREE.MeshPhysicalMaterial({color:isDark?0x2a6fa8:0x1d2b38, metalness:0.1, roughness:0.12, transparent:true, opacity:isDark?0.42:0.58});
+const topMat = new THREE.MeshStandardMaterial({color:isDark?0xb8c6d4:0x3a454f, metalness:isDark?0.4:0.5, roughness:0.5});
 
 function meshTexture(){
   const c = document.createElement('canvas'); c.width = 128; c.height = 128;
   const g = c.getContext('2d');
-  g.fillStyle = '#151c22'; g.fillRect(0,0,128,128);
-  g.strokeStyle = '#080d11'; g.lineWidth = 3;
+  g.fillStyle = isDark ? '#b7c6d4' : '#151c22'; g.fillRect(0,0,128,128);
+  g.strokeStyle = isDark ? '#6f8396' : '#080d11'; g.lineWidth = 3;
   for(let i=0;i<=128;i+=10){ g.beginPath(); g.moveTo(i,0); g.lineTo(i,128); g.stroke(); g.beginPath(); g.moveTo(0,i); g.lineTo(128,i); g.stroke(); }
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 10);
@@ -167,11 +168,11 @@ for(let i=0;i<N;i++){
   box.position.y = BASE + H/2; box.userData.deviceId = id;
   group.add(box); pickables.push(box);
   const door = new THREE.Mesh(new THREE.PlaneGeometry(W-0.08, H-0.18),
-    new THREE.MeshStandardMaterial({map:meshTex, roughness:0.72, metalness:0.25}));
+    new THREE.MeshStandardMaterial({map:meshTex, roughness:isDark?0.55:0.72, metalness:isDark?0.35:0.25}));
   door.position.set(0, BASE + H/2 + 0.02, D/2 + 0.008);
   door.userData.deviceId = id; group.add(door); pickables.push(door);
   const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(W-0.075, H-0.175)),
-    new THREE.LineBasicMaterial({color:isDark?0x8ea0b0:0x5d6c78}));
+    new THREE.LineBasicMaterial({color:isDark?0x4f6d88:0x5d6c78}));
   edge.position.set(0, BASE + H/2 + 0.02, D/2 + 0.012);
   group.add(edge);
   const bar = new THREE.Mesh(new THREE.BoxGeometry(W-0.08, 0.04, 0.02),
@@ -305,7 +306,7 @@ function tick(){
       d.volt  = drift(d.volt,  230.0, 233.0, 0.4);
       d.power = drift(d.power, 5.40, 5.95, 0.12);
     }
-    d.edge.material.color.setHex(d.alarm ? 0xff4d4f : (d===selected ? (isDark?0xf0a63a:0x175fa8) : (isDark?0x8ea0b0:0x5d6c78)));
+    d.edge.material.color.setHex(d.alarm ? 0xff4d4f : (d===selected ? (isDark?0x2f80ed:0x175fa8) : (isDark?0x4f6d88:0x5d6c78)));
     d.bar.visible = d.alarm;
   });
   renderUI();
