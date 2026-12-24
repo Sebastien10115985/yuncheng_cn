@@ -19,7 +19,7 @@
 			</ul>
 			<a class="btn btn-primary" href="<?php echo esc_url( yuncheng_service_page_url( 'industrial-iot' ) ); ?>">了解详情 &rarr;</a>
 
-			<?php yuncheng_render_latest_posts( 3, '物联网', 'post_tag', yuncheng_service_page_url( 'industrial-iot' ) ); ?>
+			<?php yuncheng_render_latest_posts( 3, '物联网', array( 'category', 'post_tag' ), yuncheng_service_page_url( 'industrial-iot' ) ); ?>
 		</div>
 
 		<div class="theme-resources">

@@ -58,10 +58,10 @@ get_header();
 							'taxonomy' => 'category',
 							'terms'    => '经济数据分析',
 						),
-						'industrial-iot'     => array(
-							'taxonomy' => 'post_tag',
-							'terms'    => '物联网',
-						),
+					'industrial-iot'     => array(
+						'taxonomy' => array( 'category', 'post_tag' ),
+						'terms'    => '物联网',
+					),
 						'network-technology' => array(
 							'taxonomy' => 'category',
 							'terms'    => '网络技术',

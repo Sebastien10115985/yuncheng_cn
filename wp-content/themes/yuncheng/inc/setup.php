@@ -161,13 +161,25 @@ function yuncheng_render_latest_posts( $limit = 3, $term = '', $taxonomy = 'cate
 		'ignore_sticky_posts' => true,
 	);
 	if ( $term ) {
-		$yc_args['tax_query'] = array(
-			array(
-				'taxonomy' => $taxonomy,
-				'field'    => 'name',
-				'terms'    => (array) $term,
-			),
-		);
+		$yc_taxonomies = (array) $taxonomy;
+		if ( count( $yc_taxonomies ) > 1 ) {
+			$yc_args['tax_query'] = array( 'relation' => 'OR' );
+			foreach ( $yc_taxonomies as $yc_tax ) {
+				$yc_args['tax_query'][] = array(
+					'taxonomy' => $yc_tax,
+					'field'    => 'name',
+					'terms'    => (array) $term,
+				);
+			}
+		} else {
+			$yc_args['tax_query'] = array(
+				array(
+					'taxonomy' => $yc_taxonomies[0],
+					'field'    => 'name',
+					'terms'    => (array) $term,
+				),
+			);
+		}
 	}
 	$yc_query = new WP_Query( $yc_args );
 	echo '<div class="article-mini">';
