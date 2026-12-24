@@ -1306,39 +1306,63 @@ code {
 	background: var(--soft);
 }
 
-/* 工业物联网板块：硬工业风（工程网格 + 金属拉丝 + 黄黑警示条 + 深钢边框） */
+/* 工业物联网板块：暗黑机械齿轮金属质感背景 */
 #industrial-iot {
 	position: relative;
-	background-color: #dbe2e8;
-	background-image:
-		repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0 1px, transparent 1px 5px),
-		linear-gradient(rgba(38, 50, 61, 0.07) 1px, transparent 1px),
-		linear-gradient(90deg, rgba(38, 50, 61, 0.07) 1px, transparent 1px),
-		linear-gradient(160deg, #eef2f6 0%, #dce4eb 52%, #ccd6df 100%);
-	background-size: auto, 40px 40px, 40px 40px, 100% 100%;
-	border-top: 5px solid #26323d;
-	border-bottom: 5px solid #26323d;
-	box-shadow: inset 0 0 60px rgba(38, 50, 61, 0.12);
+	background-color: #14171a;
+	background-image: linear-gradient(180deg, rgba(12, 14, 17, 0.58), rgba(12, 14, 17, 0.72)), url("../images/industrial-gears.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	border-top: 1px solid rgba(240, 166, 58, 0.35);
+	border-bottom: 1px solid rgba(240, 166, 58, 0.35);
 }
 
-#industrial-iot::before,
-#industrial-iot::after {
-	content: "";
-	position: absolute;
-	left: 0;
-	right: 0;
-	height: 8px;
-	background: repeating-linear-gradient(
-		-45deg,
-		#f0a63a 0, #f0a63a 14px,
-		#26323d 14px, #26323d 28px
-	);
-	opacity: 0.9;
-	pointer-events: none;
+#industrial-iot .theme-no {
+	color: #f0a63a;
 }
 
-#industrial-iot::before { top: 0; }
-#industrial-iot::after { bottom: 0; }
+#industrial-iot .theme-intro h2 {
+	color: #f4f6f8;
+}
+
+#industrial-iot .theme-lead {
+	color: #c2ccd6;
+}
+
+#industrial-iot .feature-list li {
+	color: #e6ecf2;
+	background: rgba(255, 255, 255, 0.08);
+	border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+#industrial-iot .theme-resources h3 {
+	color: #e6ecf2;
+}
+
+#industrial-iot .article-mini h3,
+#industrial-iot .article-mini-title,
+#industrial-iot .article-mini-more {
+	color: #e6ecf2;
+}
+
+#industrial-iot .article-mini-title:hover,
+#industrial-iot .article-mini-more:hover {
+	color: #f0a63a;
+}
+
+#industrial-iot .article-mini-list li {
+	border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+#industrial-iot .article-mini-list a {
+	color: #eef3f8;
+}
+
+#industrial-iot .article-mini-list time,
+#industrial-iot .article-mini-empty {
+	color: #a9b6c2;
+}
 
 .theme-grid {
 	display: grid;

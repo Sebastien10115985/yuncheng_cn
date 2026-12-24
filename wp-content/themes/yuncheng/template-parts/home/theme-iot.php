@@ -24,7 +24,7 @@
 
 		<div class="theme-resources">
 			<h3>微模块实时监控演示</h3>
-			<?php yuncheng_render_micro_module(); ?>
+			<?php yuncheng_render_micro_module( true ); ?>
 		</div>
 	</div>
 </section>

@@ -42,8 +42,19 @@ button.danger:hover{background:var(--danger-bg)}
 .note{font-size:11px;color:var(--muted)}
 .btn-alarm{width:100%;padding:7px 10px}
 .foot{margin-top:8px;color:var(--muted);font-size:11px;text-align:center}
+html[data-theme="dark"]{--primary:#f0a63a;--ink:#eef3f8;--muted:#b3c0cc;--line:rgba(255,255,255,.18);--soft:rgba(255,255,255,.08);--card:rgba(26,31,37,.72);--danger:#ff6b63;--danger-bg:rgba(217,70,62,.24);--success:#2fd0b4;--success-bg:rgba(18,165,148,.22)}
+html[data-theme="dark"] .mm-head .sub{background:rgba(240,166,58,.18);color:#f6c073}
+html[data-theme="dark"] button{background:rgba(26,31,37,.72);border-color:rgba(255,255,255,.22);color:#eef3f8}
+html[data-theme="dark"] button:hover{border-color:#f0a63a;color:#f0a63a}
+html[data-theme="dark"] button.active{background:#f0a63a;border-color:#f0a63a;color:#14171a}
+html[data-theme="dark"] button.danger{color:#ff6b63;border-color:rgba(255,107,99,.5)}
+html[data-theme="dark"] button.danger:hover{background:rgba(217,70,62,.24)}
+html[data-theme="dark"] .stage-tip{background:rgba(14,17,20,.72);color:#c2ccd6}
+html[data-theme="dark"] .metric small{color:#b3c0cc}
+html[data-theme="dark"] .stage{background:radial-gradient(ellipse at 50% 48%, rgba(96,132,170,.28), rgba(12,15,18,.22) 68%, transparent 100%)}
 @media(max-width:560px){.layout{grid-template-columns:1fr}.stage,#canvas3d,#view2d{height:340px}}
 </style>
+<script>if(new URLSearchParams(location.search).get('theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}</script>
 <script type="importmap">
 {"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}
 </script>
@@ -108,11 +119,12 @@ controls.maxDistance = 14;
 controls.maxPolarAngle = Math.PI/2 - 0.05;
 controls.update();
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 1.1));
-const dir = new THREE.DirectionalLight(0xffffff, 1.5);
+const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, isDark ? 1.45 : 1.1));
+const dir = new THREE.DirectionalLight(0xffffff, isDark ? 1.9 : 1.5);
 dir.position.set(6, 9, 7);
 scene.add(dir);
-const fill = new THREE.DirectionalLight(0xcfe2f5, 0.6);
+const fill = new THREE.DirectionalLight(0xcfe2f5, isDark ? 0.95 : 0.6);
 fill.position.set(-6, 5, -4);
 scene.add(fill);
 
@@ -159,7 +171,7 @@ for(let i=0;i<N;i++){
   door.position.set(0, BASE + H/2 + 0.02, D/2 + 0.008);
   door.userData.deviceId = id; group.add(door); pickables.push(door);
   const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(W-0.075, H-0.175)),
-    new THREE.LineBasicMaterial({color:0x5d6c78}));
+    new THREE.LineBasicMaterial({color:isDark?0x8ea0b0:0x5d6c78}));
   edge.position.set(0, BASE + H/2 + 0.02, D/2 + 0.012);
   group.add(edge);
   const bar = new THREE.Mesh(new THREE.BoxGeometry(W-0.08, 0.04, 0.02),
@@ -187,7 +199,7 @@ for(let j=0;j<3;j++){
   panel.position.set(leftX, BASE + H/2 + 0.02, z);
   scene.add(panel);
   const frame = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(0.56, H-0.18)),
-    new THREE.LineBasicMaterial({color:0x5d6c78}));
+    new THREE.LineBasicMaterial({color:isDark?0x8ea0b0:0x5d6c78}));
   frame.rotation.y = -Math.PI/2; frame.position.copy(panel.position); frame.position.x -= 0.002;
   scene.add(frame);
   if(j===1){
@@ -254,21 +266,25 @@ function renderUI(){
   render2d();
 }
 function render2d(){
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const P = dark
+    ? {bg:'rgba(26,31,37,.55)', stroke:'rgba(255,255,255,.14)', sel:'rgba(240,166,58,.18)', selStroke:'#f0a63a', alarm:'rgba(217,70,62,.28)', alarmStroke:'#ff6b63', ink:'#eef3f8', muted:'#b3c0cc', accent:'#f0a63a', idle:'rgba(255,255,255,.08)'}
+    : {bg:'#f5f8fb', stroke:'#e3eaf1', sel:'#e8f1fb', selStroke:'#175fa8', alarm:'#fdecea', alarmStroke:'#d9463e', ink:'#17293b', muted:'#5c6b7a', accent:'#175fa8', idle:'#ffffff'};
   const cell = 62, x0 = 60, y0 = 62;
-  let s = '<rect x="32" y="40" width="500" height="360" rx="12" fill="#f5f8fb" stroke="#e3eaf1"/>';
+  let s = '<rect x="32" y="40" width="500" height="360" rx="12" fill="'+P.bg+'" stroke="'+P.stroke+'"/>';
   for(let i=0;i<N;i++){
     const d = devices[i], x = x0 + i*cell, y = y0 + 150;
-    const fc = d.alarm ? '#fdecea' : (d===selected ? '#e8f1fb' : '#ffffff');
-    const sc = d.alarm ? '#d9463e' : (d===selected ? '#175fa8' : '#c6d2de');
+    const fc = d.alarm ? P.alarm : (d===selected ? P.sel : P.idle);
+    const sc = d.alarm ? P.alarmStroke : (d===selected ? P.selStroke : P.stroke);
     s += '<g style="cursor:pointer" data-id="'+d.id+'">';
     s += '<rect x="'+x+'" y="'+y+'" width="'+(cell-6)+'" height="128" rx="4" fill="'+fc+'" stroke="'+sc+'" stroke-width="'+(d.alarm||d===selected?2:1)+'"/>';
-    s += '<text x="'+(x+(cell-6)/2)+'" y="'+(y+60)+'" text-anchor="middle" font-size="12" fill="#17293b">R'+(i+1)+'</text>';
-    s += '<text x="'+(x+(cell-6)/2)+'" y="'+(y+82)+'" text-anchor="middle" font-size="11" fill="'+(d.alarm?'#d9463e':'#5c6b7a')+'">'+d.temp.toFixed(1)+'℃</text>';
+    s += '<text x="'+(x+(cell-6)/2)+'" y="'+(y+60)+'" text-anchor="middle" font-size="12" fill="'+P.ink+'">R'+(i+1)+'</text>';
+    s += '<text x="'+(x+(cell-6)/2)+'" y="'+(y+82)+'" text-anchor="middle" font-size="11" fill="'+(d.alarm?P.alarmStroke:P.muted)+'">'+d.temp.toFixed(1)+'℃</text>';
     s += '</g>';
   }
-  s += '<rect x="32" y="'+y0+'" width="'+(cell-6)+'" height="128" rx="4" fill="#e8f1fb" stroke="#175fa8"/>';
-  s += '<text x="'+(x0+(cell-6)/2)+'" y="'+(y0+64)+'" text-anchor="middle" font-size="11" fill="#175fa8">配电 / 通道</text>';
-  s += '<text x="280" y="35" text-anchor="middle" font-size="13" fill="#5c6b7a">微模块平面布局 · 演示数据</text>';
+  s += '<rect x="32" y="'+y0+'" width="'+(cell-6)+'" height="128" rx="4" fill="'+P.sel+'" stroke="'+P.selStroke+'"/>';
+  s += '<text x="'+(x0+(cell-6)/2)+'" y="'+(y0+64)+'" text-anchor="middle" font-size="11" fill="'+P.accent+'">配电 / 通道</text>';
+  s += '<text x="280" y="35" text-anchor="middle" font-size="13" fill="'+P.muted+'">微模块平面布局 · 演示数据</text>';
   svg2d.innerHTML = s;
   svg2d.querySelectorAll('[data-id]').forEach(g=>g.addEventListener('click',()=>{
     selected = devices.find(d=>d.id===g.getAttribute('data-id')); renderUI();
@@ -289,7 +305,7 @@ function tick(){
       d.volt  = drift(d.volt,  230.0, 233.0, 0.4);
       d.power = drift(d.power, 5.40, 5.95, 0.12);
     }
-    d.edge.material.color.setHex(d.alarm ? 0xff4d4f : (d===selected ? 0x175fa8 : 0x5d6c78));
+    d.edge.material.color.setHex(d.alarm ? 0xff4d4f : (d===selected ? (isDark?0xf0a63a:0x175fa8) : (isDark?0x8ea0b0:0x5d6c78)));
     d.bar.visible = d.alarm;
   });
   renderUI();

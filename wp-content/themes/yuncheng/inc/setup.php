@@ -200,12 +200,17 @@ function yuncheng_render_latest_posts( $limit = 3, $term = '', $taxonomy = 'cate
 
 /**
  * 输出工业物联网微模块程序化三维实时监控演示（首页与详情页共用）
+ * $dark 为 true 时启用深色主题，适配首页暗黑齿轮背景
  */
-function yuncheng_render_micro_module() {
+function yuncheng_render_micro_module( $dark = false ) {
+	$src = YUNCHENG_URI . '/assets/micro-module/index.html?ver=' . YUNCHENG_VERSION;
+	if ( $dark ) {
+		$src .= '&theme=dark';
+	}
 	?>
 	<iframe
 		class="iot-micro-module"
-		src="<?php echo esc_url( YUNCHENG_URI . '/assets/micro-module/index.html?ver=' . YUNCHENG_VERSION ); ?>"
+		src="<?php echo esc_url( $src ); ?>"
 		title="数据中心微模块程序化三维实时监控演示"
 		loading="lazy"
 	></iframe>
