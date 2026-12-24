@@ -163,7 +163,7 @@ for(let i=0;i<N;i++){
   edge.position.set(0, BASE + H/2 + 0.02, D/2 + 0.012);
   group.add(edge);
   const bar = new THREE.Mesh(new THREE.BoxGeometry(W-0.08, 0.04, 0.02),
-    new THREE.MeshBasicMaterial({color:0xff4d4f}));
+    new THREE.MeshBasicMaterial({color:0xff4d4f, transparent:true, opacity:1}));
   bar.position.set(0, BASE + H - 0.12, D/2 + 0.02); bar.visible = false;
   group.add(bar);
   const handle = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.16, 0.025), frameMat);
@@ -274,13 +274,20 @@ function render2d(){
     selected = devices.find(d=>d.id===g.getAttribute('data-id')); renderUI();
   }));
 }
+function clamp(v, lo, hi){ return Math.min(hi, Math.max(lo, v)); }
+function drift(v, lo, hi, step){ return clamp(v + (Math.random()*2 - 1)*step, lo, hi); }
 function tick(){
   devices.forEach(d=>{
     if(!d.alarm){
-      d.temp = 23 + Math.random()*1.4;
-      d.hum = 47 + Math.random()*2.6;
-      d.volt = 219 + Math.random()*2.6;
-      d.power = 3.1 + Math.random()*0.7;
+      d.temp  = drift(d.temp,  22.6, 24.9, 0.22);
+      d.hum   = drift(d.hum,   46.2, 50.4, 0.45);
+      d.volt  = drift(d.volt,  218.0, 222.0, 0.45);
+      d.power = drift(d.power, 3.05, 4.05, 0.14);
+    } else {
+      d.temp  = drift(d.temp,  31.6, 33.4, 0.20);
+      d.hum   = drift(d.hum,   46.2, 50.4, 0.45);
+      d.volt  = drift(d.volt,  230.0, 233.0, 0.4);
+      d.power = drift(d.power, 5.40, 5.95, 0.12);
     }
     d.edge.material.color.setHex(d.alarm ? 0xff4d4f : (d===selected ? 0x175fa8 : 0x5d6c78));
     d.bar.visible = d.alarm;
@@ -308,8 +315,18 @@ window.addEventListener('resize',()=>{
   const w = canvas.clientWidth, h = canvas.clientHeight || 420;
   camera.aspect = w/h; camera.updateProjectionMatrix(); renderer.setSize(w, h, false);
 });
-function animate(){ requestAnimationFrame(animate); controls.update(); renderer.render(scene, camera); }
-tick(); animate();
+let pulse = 0;
+function animate(){
+  requestAnimationFrame(animate);
+  pulse += 0.08;
+  const glow = 0.55 + 0.45 * Math.sin(pulse);
+  devices.forEach(d=>{ if(d.alarm) d.bar.material.opacity = glow; });
+  controls.update();
+  renderer.render(scene, camera);
+}
+tick();
+setInterval(tick, 1000);
+animate();
 </script>
 </body>
 </html>

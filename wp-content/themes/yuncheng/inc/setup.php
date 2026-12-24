@@ -205,7 +205,7 @@ function yuncheng_render_micro_module() {
 	?>
 	<iframe
 		class="iot-micro-module"
-		src="<?php echo esc_url( YUNCHENG_URI . '/assets/micro-module/index.html' ); ?>"
+		src="<?php echo esc_url( YUNCHENG_URI . '/assets/micro-module/index.html?ver=' . YUNCHENG_VERSION ); ?>"
 		title="数据中心微模块程序化三维实时监控演示"
 		loading="lazy"
 	></iframe>
