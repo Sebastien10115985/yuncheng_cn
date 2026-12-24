@@ -18,18 +18,13 @@
 				<li>巡检与工单流转</li>
 			</ul>
 			<a class="btn btn-primary" href="<?php echo esc_url( yuncheng_service_page_url( 'industrial-iot' ) ); ?>">了解详情 &rarr;</a>
+
+			<?php yuncheng_render_latest_posts( 3, '物联网', 'post_tag', yuncheng_service_page_url( 'industrial-iot' ) ); ?>
 		</div>
 
 		<div class="theme-resources">
 			<h3>微模块实时监控演示</h3>
-			<iframe
-				class="iot-micro-module"
-				src="<?php echo esc_url( YUNCHENG_URI . '/assets/micro-module/index.html' ); ?>"
-				title="数据中心微模块程序化三维实时监控演示"
-				loading="lazy"
-			></iframe>
-
-			<?php yuncheng_render_latest_posts( 3, '物联网', 'post_tag', yuncheng_service_page_url( 'industrial-iot' ) ); ?>
+			<?php yuncheng_render_micro_module(); ?>
 		</div>
 	</div>
 </section>

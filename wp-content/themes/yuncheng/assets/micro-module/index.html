@@ -7,8 +7,8 @@
 <style>
 :root{--primary:#175fa8;--accent:#12a594;--ink:#17293b;--muted:#5c6b7a;--line:#e3eaf1;--soft:#f5f8fb;--card:#ffffff;--danger:#d9463e;--danger-bg:#fdecea;--success:#12a594;--success-bg:#e6f7f5;--radius:12px}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--card);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;line-height:1.5}
-.mm{padding:14px 14px 12px}
+html,body{margin:0;background:transparent;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;line-height:1.5}
+.mm{padding:0}
 .mm-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .mm-head h1{margin:0;font-size:15px;font-weight:700}
 .mm-head .sub{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#e8f1fb;color:var(--primary);font-size:11px;font-weight:600;vertical-align:middle}
@@ -19,14 +19,14 @@ button.active{background:var(--primary);border-color:var(--primary);color:#fff}
 button.danger{color:var(--danger);border-color:#f3c6c2}
 button.danger:hover{background:var(--danger-bg)}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 196px;gap:12px;align-items:start}
-.stage{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;height:420px}
+.stage{position:relative;background:transparent;border:0;border-radius:var(--radius);overflow:hidden;height:420px}
 #canvas3d,#view2d{display:block;width:100%;height:420px}
 #view2d{padding:10px}
 .stage.plan #canvas3d{display:none}
 .stage.plan #view2d{display:block}
-.stage-tip{position:absolute;left:10px;bottom:10px;font-size:11px;color:var(--muted);background:rgba(255,255,255,.9);padding:3px 8px;border-radius:6px;pointer-events:none}
+.stage-tip{position:absolute;left:10px;bottom:10px;font-size:11px;color:var(--muted);background:rgba(255,255,255,.6);padding:3px 8px;border-radius:6px;pointer-events:none}
 .side{display:flex;flex-direction:column;gap:10px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+.panel{background:transparent;border:0;border-radius:var(--radius);padding:12px}
 .panel h2{margin:0 0 8px;font-size:13px;font-weight:600}
 .kv{display:flex;justify-content:space-between;gap:6px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:12px}
 .kv:last-child{border-bottom:0}

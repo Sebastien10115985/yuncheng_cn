@@ -46,6 +46,13 @@ get_header();
 						yuncheng_render_resource_cards( yuncheng_economic_resources() );
 					}
 
+					if ( 'industrial-iot' === $yc_page_slug ) {
+						?>
+						<h2>微模块实时监控演示</h2>
+						<?php
+						yuncheng_render_micro_module();
+					}
+
 					$yc_service_terms = array(
 						'economic-analysis'  => array(
 							'taxonomy' => 'category',

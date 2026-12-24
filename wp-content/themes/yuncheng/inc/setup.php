@@ -199,6 +199,20 @@ function yuncheng_render_latest_posts( $limit = 3, $term = '', $taxonomy = 'cate
 }
 
 /**
+ * 输出工业物联网微模块程序化三维实时监控演示（首页与详情页共用）
+ */
+function yuncheng_render_micro_module() {
+	?>
+	<iframe
+		class="iot-micro-module"
+		src="<?php echo esc_url( YUNCHENG_URI . '/assets/micro-module/index.html' ); ?>"
+		title="数据中心微模块程序化三维实时监控演示"
+		loading="lazy"
+	></iframe>
+	<?php
+}
+
+/**
  * 自动创建三个服务详情页，并指定专用模板
  */
 function yuncheng_create_service_pages() {
