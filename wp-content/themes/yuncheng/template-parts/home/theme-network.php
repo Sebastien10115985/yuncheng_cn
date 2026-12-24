@@ -16,6 +16,7 @@ $yc_resources = array(
 );
 ?>
 <section class="section section-theme" id="network-technology">
+	<canvas class="network-bg-canvas" aria-hidden="true"></canvas>
 	<div class="container theme-grid">
 		<div class="theme-intro">
 			<span class="theme-no">03 / 核心服务</span>
