@@ -114,7 +114,7 @@ function yuncheng_economic_resources() {
 		array(
 			'title' => '视频介绍：行业景气度与流动性分析设计原理',
 			'desc'  => '从数据口径到解读方法，演示一套可复用的分析流程。',
-			'url'   => 'https://yunchengsoft.cn/wp-content/uploads/2026/12/industry-boom-dashboard-intro.mp4',
+			'url'   => home_url( '/wp-content/uploads/2026/12/industry-boom-dashboard-intro.mp4' ),
 			'label' => '观看视频',
 			'kind'  => 'video',
 		),
@@ -122,32 +122,49 @@ function yuncheng_economic_resources() {
 }
 
 /**
- * 输出资源卡片列表
+ * 输出资源卡片列表；视频类型以内嵌播放器呈现，其余以卡片呈现
  */
 function yuncheng_render_resource_cards( $resources ) {
-	echo '<div class="resource-list">';
+	$yc_videos = array();
+	$yc_cards  = array();
 	foreach ( $resources as $resource ) {
+		if ( 'video' === $resource['kind'] ) {
+			$yc_videos[] = $resource;
+		} else {
+			$yc_cards[] = $resource;
+		}
+	}
+
+	foreach ( $yc_videos as $resource ) {
 		?>
-		<a class="resource-card" href="<?php echo esc_url( $resource['url'] ); ?>" target="_blank" rel="noopener noreferrer">
-			<span class="resource-icon <?php echo esc_attr( $resource['kind'] ); ?>" aria-hidden="true">
-				<?php if ( 'video' === $resource['kind'] ) : ?>
-					<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-				<?php else : ?>
-					<svg viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m5 16v-7m5 7V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-				<?php endif; ?>
-			</span>
-			<span class="resource-body">
-				<?php if ( ! empty( $resource['badge'] ) ) : ?>
-					<span class="resource-badge"><?php echo esc_html( $resource['badge'] ); ?></span>
-				<?php endif; ?>
-				<strong><?php echo esc_html( $resource['title'] ); ?></strong>
-				<span><?php echo esc_html( $resource['desc'] ); ?></span>
-				<em><?php echo esc_html( $resource['label'] ); ?> &nearr;</em>
-			</span>
-		</a>
+		<figure class="video-embed">
+			<video controls preload="metadata" playsinline src="<?php echo esc_url( $resource['url'] ); ?>" title="<?php echo esc_attr( $resource['title'] ); ?>"></video>
+			<figcaption><strong><?php echo esc_html( $resource['title'] ); ?></strong><span><?php echo esc_html( $resource['desc'] ); ?></span></figcaption>
+		</figure>
 		<?php
 	}
-	echo '</div>';
+
+	if ( $yc_cards ) {
+		echo '<div class="resource-list">';
+		foreach ( $yc_cards as $resource ) {
+			?>
+			<a class="resource-card" href="<?php echo esc_url( $resource['url'] ); ?>" target="_blank" rel="noopener noreferrer">
+				<span class="resource-icon <?php echo esc_attr( $resource['kind'] ); ?>" aria-hidden="true">
+					<svg viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m5 16v-7m5 7V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+				</span>
+				<span class="resource-body">
+					<?php if ( ! empty( $resource['badge'] ) ) : ?>
+						<span class="resource-badge"><?php echo esc_html( $resource['badge'] ); ?></span>
+					<?php endif; ?>
+					<strong><?php echo esc_html( $resource['title'] ); ?></strong>
+					<span><?php echo esc_html( $resource['desc'] ); ?></span>
+					<em><?php echo esc_html( $resource['label'] ); ?> &nearr;</em>
+				</span>
+			</a>
+			<?php
+		}
+		echo '</div>';
+	}
 }
 
 /**

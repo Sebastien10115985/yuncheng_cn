@@ -1532,6 +1532,37 @@ code {
 	gap: 14px;
 }
 
+.video-embed {
+	margin: 0 0 16px;
+}
+
+.video-embed video {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	border-radius: var(--radius);
+	border: 1px solid var(--line);
+	background: #000;
+	box-shadow: var(--shadow);
+}
+
+.video-embed figcaption {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin-top: 10px;
+}
+
+.video-embed figcaption strong {
+	font-size: 0.95rem;
+	color: var(--ink);
+}
+
+.video-embed figcaption span {
+	font-size: 0.85rem;
+	color: var(--muted);
+}
+
 .resource-card {
 	display: flex;
 	align-items: flex-start;
