@@ -43,6 +43,7 @@ get_header();
 						?>
 						<h2>演示与资源</h2>
 						<?php
+						yuncheng_render_video_embeds( yuncheng_economic_resources() );
 						yuncheng_render_resource_cards( yuncheng_economic_resources() );
 					}
 

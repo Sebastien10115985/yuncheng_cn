@@ -18,6 +18,7 @@
 				<li>流动性与周期分析</li>
 				<li>可视化报告与看板</li>
 			</ul>
+			<?php yuncheng_render_video_embeds( yuncheng_economic_resources() ); ?>
 			<a class="btn btn-primary" href="<?php echo esc_url( yuncheng_service_page_url( 'economic-analysis' ) ); ?>">了解详情 &rarr;</a>
 		</div>
 

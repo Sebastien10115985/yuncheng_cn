@@ -122,20 +122,13 @@ function yuncheng_economic_resources() {
 }
 
 /**
- * 输出资源卡片列表；视频类型以内嵌播放器呈现，其余以卡片呈现
+ * 输出视频介绍的内嵌播放器
  */
-function yuncheng_render_resource_cards( $resources ) {
-	$yc_videos = array();
-	$yc_cards  = array();
+function yuncheng_render_video_embeds( $resources ) {
 	foreach ( $resources as $resource ) {
-		if ( 'video' === $resource['kind'] ) {
-			$yc_videos[] = $resource;
-		} else {
-			$yc_cards[] = $resource;
+		if ( 'video' !== $resource['kind'] ) {
+			continue;
 		}
-	}
-
-	foreach ( $yc_videos as $resource ) {
 		?>
 		<figure class="video-embed">
 			<video controls preload="metadata" playsinline src="<?php echo esc_url( $resource['url'] ); ?>" title="<?php echo esc_attr( $resource['title'] ); ?>"></video>
@@ -143,28 +136,42 @@ function yuncheng_render_resource_cards( $resources ) {
 		</figure>
 		<?php
 	}
+}
 
-	if ( $yc_cards ) {
-		echo '<div class="resource-list">';
-		foreach ( $yc_cards as $resource ) {
-			?>
-			<a class="resource-card" href="<?php echo esc_url( $resource['url'] ); ?>" target="_blank" rel="noopener noreferrer">
-				<span class="resource-icon <?php echo esc_attr( $resource['kind'] ); ?>" aria-hidden="true">
-					<svg viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m5 16v-7m5 7V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-				</span>
-				<span class="resource-body">
-					<?php if ( ! empty( $resource['badge'] ) ) : ?>
-						<span class="resource-badge"><?php echo esc_html( $resource['badge'] ); ?></span>
-					<?php endif; ?>
-					<strong><?php echo esc_html( $resource['title'] ); ?></strong>
-					<span><?php echo esc_html( $resource['desc'] ); ?></span>
-					<em><?php echo esc_html( $resource['label'] ); ?> &nearr;</em>
-				</span>
-			</a>
-			<?php
+/**
+ * 输出资源卡片列表（跳过视频类型，视频由 yuncheng_render_video_embeds 单独输出）
+ */
+function yuncheng_render_resource_cards( $resources ) {
+	$yc_cards = array();
+	foreach ( $resources as $resource ) {
+		if ( 'video' !== $resource['kind'] ) {
+			$yc_cards[] = $resource;
 		}
-		echo '</div>';
 	}
+
+	if ( ! $yc_cards ) {
+		return;
+	}
+
+	echo '<div class="resource-list">';
+	foreach ( $yc_cards as $resource ) {
+		?>
+		<a class="resource-card" href="<?php echo esc_url( $resource['url'] ); ?>" target="_blank" rel="noopener noreferrer">
+			<span class="resource-icon <?php echo esc_attr( $resource['kind'] ); ?>" aria-hidden="true">
+				<svg viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m5 16v-7m5 7V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+			</span>
+			<span class="resource-body">
+				<?php if ( ! empty( $resource['badge'] ) ) : ?>
+					<span class="resource-badge"><?php echo esc_html( $resource['badge'] ); ?></span>
+				<?php endif; ?>
+				<strong><?php echo esc_html( $resource['title'] ); ?></strong>
+				<span><?php echo esc_html( $resource['desc'] ); ?></span>
+				<em><?php echo esc_html( $resource['label'] ); ?> &nearr;</em>
+			</span>
+		</a>
+		<?php
+	}
+	echo '</div>';
 }
 
 /**
