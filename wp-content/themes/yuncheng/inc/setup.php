@@ -398,7 +398,7 @@ add_filter( 'body_class', 'yuncheng_body_classes' );
  * 跳过后台、AJAX、cron、REST 与常见爬虫，避免污染统计。
  */
 function yuncheng_track_visit() {
-	if ( is_admin() || wp_doing_ajax() || wp_doing_cron() || wp_is_json_request() ) {
+	if ( is_admin() || wp_doing_ajax() || wp_doing_cron() || wp_is_json_request() || is_user_logged_in() ) {
 		return;
 	}
 
