@@ -5,15 +5,16 @@
  * @package Yuncheng
  */
 
-$yc_hero_title    = yuncheng_get_option( 'hero_title', '用数据看清趋势，用软件连接现场' );
-$yc_hero_subtitle = yuncheng_get_option( 'hero_subtitle', '允澄专注经济数据分析、工业物联网与信息采集软件，让数据成为可执行的决策依据。' );
+$yc_hero_title   = yuncheng_get_option( 'hero_title', '用数据看清趋势，用软件连接现场' );
+$yc_hero_lines   = preg_split( '/[，,]/u', $yc_hero_title );
+$yc_hero_line1   = trim( isset( $yc_hero_lines[0] ) ? $yc_hero_lines[0] : $yc_hero_title );
+$yc_hero_line2   = trim( isset( $yc_hero_lines[1] ) ? $yc_hero_lines[1] : '' );
 ?>
 <section class="hero" id="hero">
 	<div class="container hero-grid">
 		<div class="hero-copy">
 			<p class="eyebrow">允澄 · YUNCHENG　/　数据与分析软件服务</p>
-			<h1><?php echo esc_html( $yc_hero_title ); ?></h1>
-			<p class="hero-lead"><?php echo esc_html( $yc_hero_subtitle ); ?></p>
+			<h1><?php echo esc_html( $yc_hero_line1 ); ?><?php if ( $yc_hero_line2 ) : ?><br><span class="hero-title-indent"><?php echo esc_html( $yc_hero_line2 ); ?></span><?php endif; ?></h1>
 			<div class="hero-actions">
 				<a class="btn btn-primary" href="#economic-analysis">查看服务</a>
 				<a class="btn btn-outline" href="#contact">联系我们</a>

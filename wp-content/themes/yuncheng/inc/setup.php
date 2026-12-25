@@ -112,7 +112,7 @@ function yuncheng_economic_resources() {
 			'badge' => '允澄作品',
 		),
 		array(
-			'title' => '视频介绍：行业景气度与流动性分析',
+			'title' => '视频介绍：行业景气度与流动性分析设计原理',
 			'desc'  => '从数据口径到解读方法，演示一套可复用的分析流程。',
 			'url'   => 'https://yunchengsoft.cn/wp-content/uploads/2026/12/industry-boom-dashboard-intro.mp4',
 			'label' => '观看视频',

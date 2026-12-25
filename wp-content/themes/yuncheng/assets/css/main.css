@@ -358,7 +358,7 @@ code {
 
 /* -------------------- 首屏 -------------------- */
 .hero {
-	padding: 60px 0 56px;
+	padding: 36px 0 32px;
 	background: linear-gradient(180deg, #f7fbff 0%, #ffffff 100%);
 	border-bottom: 1px solid var(--line);
 }
@@ -371,10 +371,15 @@ code {
 }
 
 .hero-copy h1 {
-	font-size: clamp(2.1rem, 4.4vw, 3.4rem);
-	line-height: 1.22;
+	font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+	line-height: 1.26;
 	letter-spacing: -0.02em;
-	margin-bottom: 22px;
+	margin-bottom: 18px;
+}
+
+.hero-title-indent {
+	display: inline-block;
+	padding-left: 2.2em;
 }
 
 .hero-lead {
@@ -388,7 +393,7 @@ code {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 14px;
-	margin-bottom: 36px;
+	margin-bottom: 24px;
 }
 
 .tag-list {
@@ -1250,7 +1255,7 @@ code {
 	}
 
 	.hero {
-		padding-top: 56px;
+		padding-top: 36px;
 	}
 
 	.card-grid.three {
