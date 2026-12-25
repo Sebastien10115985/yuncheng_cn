@@ -15,15 +15,15 @@ $yc_hero_line2   = trim( isset( $yc_hero_lines[1] ) ? $yc_hero_lines[1] : '' );
 		<div class="hero-copy">
 			<p class="eyebrow">允澄 · YUNCHENG　/　数据与分析软件服务</p>
 			<h1><?php echo esc_html( $yc_hero_line1 ); ?><?php if ( $yc_hero_line2 ) : ?><br><span class="hero-title-indent"><?php echo esc_html( $yc_hero_line2 ); ?></span><?php endif; ?></h1>
-			<div class="hero-actions">
-				<a class="btn btn-primary" href="#economic-analysis">查看服务</a>
-				<a class="btn btn-outline" href="#contact">联系我们</a>
-			</div>
 			<ul class="tag-list" aria-label="核心关键词">
 				<li>经济数据分析</li>
 				<li>工业物联网</li>
 				<li>信息采集软件</li>
 			</ul>
+			<div class="hero-actions">
+				<a class="btn btn-primary" href="#economic-analysis">查看服务</a>
+				<a class="btn btn-outline" href="#contact">联系我们</a>
+			</div>
 		</div>
 
 		<div class="hero-visual" aria-hidden="true">
