@@ -61,6 +61,7 @@ $yc_brand_logo = yuncheng_get_option( 'brand_logo', YUNCHENG_URI . '/assets/imag
 			<?php if ( $yc_icp ) : ?>
 				<p><?php echo esc_html( $yc_icp ); ?></p>
 			<?php endif; ?>
+			<?php yuncheng_render_visit_stats(); ?>
 		</div>
 	</footer>
 

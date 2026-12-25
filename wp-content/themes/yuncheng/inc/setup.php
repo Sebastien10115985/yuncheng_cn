@@ -392,3 +392,41 @@ function yuncheng_body_classes( $classes ) {
 	return $classes;
 }
 add_filter( 'body_class', 'yuncheng_body_classes' );
+
+/**
+ * 记录前台页面访问量（总计 + 每日），供管理员在页脚查看。
+ * 跳过后台、AJAX、cron、REST 与常见爬虫，避免污染统计。
+ */
+function yuncheng_track_visit() {
+	if ( is_admin() || wp_doing_ajax() || wp_doing_cron() || wp_is_json_request() ) {
+		return;
+	}
+
+	$ua = isset( $_SERVER['HTTP_USER_AGENT'] ) ? (string) $_SERVER['HTTP_USER_AGENT'] : '';
+	if ( preg_match( '/(bot|crawl|spider|slurp|bingbot|googlebot|baiduspider|sogou|bytespider)/i', $ua ) ) {
+		return;
+	}
+
+	$total = (int) get_option( 'yuncheng_visit_total', 0 );
+	update_option( 'yuncheng_visit_total', $total + 1, false );
+
+	$day = wp_date( 'Y-m-d' );
+	$key = 'yuncheng_visit_' . $day;
+	$daily = (int) get_option( $key, 0 );
+	update_option( $key, $daily + 1, false );
+}
+add_action( 'wp', 'yuncheng_track_visit' );
+
+/**
+ * 输出访问量统计（仅管理员可见）
+ */
+function yuncheng_render_visit_stats() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+
+	$total = (int) get_option( 'yuncheng_visit_total', 0 );
+	$today = (int) get_option( 'yuncheng_visit_' . wp_date( 'Y-m-d' ), 0 );
+
+	echo '<p class="visit-stats">今日访问 <strong>' . esc_html( number_format_i18n( $today ) ) . '</strong> · 累计访问 <strong>' . esc_html( number_format_i18n( $total ) ) . '</strong></p>';
+}

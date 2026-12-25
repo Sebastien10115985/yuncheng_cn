@@ -994,6 +994,15 @@ code {
 	margin: 0;
 }
 
+.footer-bottom .visit-stats {
+	color: #7e93a6;
+}
+
+.footer-bottom .visit-stats strong {
+	color: #c7d6e2;
+	font-weight: 600;
+}
+
 /* -------------------- 内页 -------------------- */
 .inner-page {
 	padding-top: 72px;
