@@ -57,7 +57,12 @@ def parse_line(line):
 
 
 def classify_ua(ua):
-    """返回 (大类, 细分标签)。"""
+    """返回 (大类, 细分标签)。
+
+    浏览器 UA 再按是否含 Gecko 细分：
+    - 含 Gecko（如 "(KHTML, like Gecko)" 或 "Gecko/20100101"）：完整浏览器 UA，认定为真人
+    - 缺 Gecko：精简/伪造 UA，认定为伪装脚本
+    """
     if not ua or ua == '-':
         return '无UA', '-'
     low = ua.lower()
@@ -66,7 +71,9 @@ def classify_ua(ua):
             if k in low:
                 return '爬虫/工具', group
     if any(k in low for k in BROWSER_KEYS):
-        return '浏览器UA(含真人+伪装)', '浏览器'
+        if 'gecko' in low:
+            return '真人(完整浏览器UA)', '真人'
+        return '伪装(缺Gecko精简UA)', '伪装/脚本'
     return '其它/未知', '-'
 
 
@@ -86,6 +93,7 @@ def main():
     path_counter = Counter()
     day_counter = Counter()
     status_counter = Counter()
+    human_ips = Counter()   # 真人 IP 的请求次数
     probe = 0
     total = 0
     day_re = re.compile(r'\[(\d{2}/[A-Za-z]{3}/\d{4})')
@@ -106,6 +114,8 @@ def main():
             ip_counter[ip] += 1
             path_counter[path] += 1
             status_counter[status] += 1
+            if big == '真人(完整浏览器UA)':
+                human_ips[ip] += 1
             if PROBE_PATH_RE.search(path):
                 probe += 1
             m = day_re.search(line)
@@ -125,6 +135,18 @@ def main():
     print('\n=== 2. 细分标签 ===')
     for k, v in sub.most_common():
         print(f'  {k:16s} {v:7d}  {pct(v)}')
+
+    human_pv = cat['真人(完整浏览器UA)']
+    print('\n=== 2b. 真人访问量估算（含 Gecko 的完整浏览器 UA）===')
+    print(f'  真人请求数(PV)：{human_pv}  ({pct(human_pv)})')
+    print(f'  去重真人 IP 数(UV 估算)：{len(human_ips)}')
+    if human_ips:
+        print(f'  人均请求数：{human_pv / len(human_ips):.1f}')
+        print(f'  仅访问 1 次的 IP：{sum(1 for v in human_ips.values() if v == 1)}')
+        print('  真人 TOP IP：')
+        for ip, v in human_ips.most_common(args.top):
+            print(f'    {v:6d}  {ip}')
+    print('  注：同一 IP 可能是多人（NAT/运营商），或一人多 IP；UV 为粗略估算。')
 
     print('\n=== 3. 明确爬虫/工具 UA（TOP 15）===')
     for ua, v in ua_counter.most_common():
