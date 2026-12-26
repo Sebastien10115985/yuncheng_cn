@@ -25,6 +25,9 @@
 		<div class="theme-resources">
 			<h3><?php yc_e( '微模块实时监控演示' ); ?></h3>
 			<?php yuncheng_render_micro_module( true ); ?>
+
+			<h3 class="theme-resources-sub"><?php yc_e( '在线演示' ); ?></h3>
+			<?php yuncheng_render_resource_cards( yuncheng_iot_resources() ); ?>
 		</div>
 	</div>
 </section>

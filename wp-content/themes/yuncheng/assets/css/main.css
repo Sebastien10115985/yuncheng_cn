@@ -1913,6 +1913,10 @@ code {
 	background: linear-gradient(135deg, #2f80ed, #17b6a6);
 }
 
+.theme-resources .theme-resources-sub {
+	margin-top: 26px;
+}
+
 .iot-micro-module {
 	display: block;
 	width: 100%;

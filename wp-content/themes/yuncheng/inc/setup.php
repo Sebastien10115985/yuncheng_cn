@@ -122,6 +122,29 @@ function yuncheng_economic_resources() {
 }
 
 /**
+ * 工业物联网在线演示地址
+ */
+function yuncheng_iot_demo_url() {
+	return 'https://iot.yunchengsoft.cn/#/dashboard';
+}
+
+/**
+ * 工业物联网在线演示资源卡片（首页板块与详情页共用）
+ */
+function yuncheng_iot_resources() {
+	return array(
+		array(
+			'title' => yc_t( '工业物联网在线演示：设备监控看板' ),
+			'desc'  => yc_t( '允澄部署的工业物联网实时数据看板，可在线查看设备接入、状态监测与分析。' ),
+			'url'   => yuncheng_iot_demo_url(),
+			'label' => yc_t( '打开演示' ),
+			'kind'  => 'demo',
+			'badge' => yc_t( '允澄作品' ),
+		),
+	);
+}
+
+/**
  * 输出视频介绍的内嵌播放器
  */
 function yuncheng_render_video_embeds( $resources ) {

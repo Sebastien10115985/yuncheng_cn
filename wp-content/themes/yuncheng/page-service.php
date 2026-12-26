@@ -52,6 +52,10 @@ get_header();
 						<h2><?php yc_e( '微模块实时监控演示' ); ?></h2>
 						<?php
 						yuncheng_render_micro_module();
+						?>
+						<h2><?php yc_e( '在线演示' ); ?></h2>
+						<?php
+						yuncheng_render_resource_cards( yuncheng_iot_resources() );
 					}
 
 					$yc_service_terms = array(
