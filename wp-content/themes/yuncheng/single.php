@@ -27,10 +27,10 @@ get_header();
 
 			<div class="article-content"><?php the_content(); ?></div>
 
-			<?php the_tags( '<div class="tag-list">标签：', ' ', '</div>' ); ?>
+			<?php the_tags( '<div class="tag-list">' . esc_html( yc_t( '标签：' ) ), ' ', '</div>' ); ?>
 		</article>
 
-		<nav class="post-navigation" aria-label="文章导航">
+		<nav class="post-navigation" aria-label="<?php yc_attr( '文章导航' ); ?>">
 			<div class="nav-previous"><?php previous_post_link( '%link', '&larr; %title' ); ?></div>
 			<div class="nav-next"><?php next_post_link( '%link', '%title &rarr;' ); ?></div>
 		</nav>

@@ -324,6 +324,30 @@ code {
 	gap: 12px;
 }
 
+.lang-switch {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 40px;
+	height: 34px;
+	padding: 0 12px;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	color: var(--ink);
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	line-height: 1;
+	white-space: nowrap;
+	transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.lang-switch:hover {
+	border-color: var(--primary);
+	color: var(--primary);
+	background: rgba(111, 177, 255, 0.10);
+}
+
 .menu-toggle {
 	display: none;
 	width: 40px;

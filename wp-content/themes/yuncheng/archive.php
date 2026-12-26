@@ -9,7 +9,7 @@ get_header();
 ?>
 <div class="container inner-page">
 	<header class="page-header">
-		<p class="eyebrow">归档 / ARCHIVE</p>
+		<p class="eyebrow"><?php yc_e( '归档 / ARCHIVE' ); ?></p>
 		<h1><?php the_archive_title(); ?></h1>
 		<?php the_archive_description( '<div class="archive-description">', '</div>' ); ?>
 	</header>
@@ -27,8 +27,8 @@ get_header();
 		<?php
 		the_posts_pagination( array(
 			'mid_size'  => 2,
-			'prev_text' => '&larr; 上一页',
-			'next_text' => '下一页 &rarr;',
+			'prev_text' => yc_t( '&larr; 上一页' ),
+			'next_text' => yc_t( '下一页 &rarr;' ),
 		) );
 		?>
 	<?php else : ?>

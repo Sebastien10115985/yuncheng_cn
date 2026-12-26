@@ -1,6 +1,8 @@
 (function () {
 	'use strict';
 
+	var I18N = window.YC_I18N || { menuOpen: '展开菜单', menuClose: '收起菜单', videoTitle: '视频播放' };
+
 	/* 头部滚动状态 */
 	var header = document.getElementById( 'site-header' );
 
@@ -20,14 +22,14 @@
 		toggle.addEventListener( 'click', function () {
 			var open = nav.classList.toggle( 'is-open' );
 			toggle.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
-			toggle.setAttribute( 'aria-label', open ? '收起菜单' : '展开菜单' );
+			toggle.setAttribute( 'aria-label', open ? I18N.menuClose : I18N.menuOpen );
 		} );
 
 		nav.addEventListener( 'click', function ( event ) {
 			if ( event.target.closest( 'a' ) ) {
 				nav.classList.remove( 'is-open' );
 				toggle.setAttribute( 'aria-expanded', 'false' );
-				toggle.setAttribute( 'aria-label', '展开菜单' );
+				toggle.setAttribute( 'aria-label', I18N.menuOpen );
 			}
 		} );
 	}
@@ -96,7 +98,7 @@
 		} else {
 			media = document.createElement( 'iframe' );
 			media.src = url;
-			media.title = '视频播放';
+			media.title = I18N.videoTitle;
 			media.allow = 'autoplay; encrypted-media; picture-in-picture';
 			media.allowFullscreen = true;
 		}

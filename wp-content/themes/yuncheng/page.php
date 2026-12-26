@@ -17,7 +17,7 @@ get_header();
 				<h1><?php the_title(); ?></h1>
 			</header>
 			<div class="article-content"><?php the_content(); ?></div>
-			<?php edit_post_link( '编辑此页', '<p class="edit-link">', '</p>' ); ?>
+			<?php edit_post_link( yc_t( '编辑此页' ), '<p class="edit-link">', '</p>' ); ?>
 		</article>
 
 		<?php

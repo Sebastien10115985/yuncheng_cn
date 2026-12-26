@@ -10,9 +10,9 @@ global $wp_query;
 ?>
 <div class="container inner-page">
 	<header class="page-header">
-		<p class="eyebrow">搜索 / SEARCH</p>
-		<h1>搜索：<?php echo esc_html( get_search_query() ); ?></h1>
-		<p>找到 <?php echo esc_html( $wp_query->found_posts ); ?> 条结果</p>
+		<p class="eyebrow"><?php yc_e( '搜索 / SEARCH' ); ?></p>
+		<h1><?php yc_e( '搜索：' ); ?><?php echo esc_html( get_search_query() ); ?></h1>
+		<p><?php yc_e( '找到' ); ?> <?php echo esc_html( $wp_query->found_posts ); ?> <?php yc_e( '条结果' ); ?></p>
 	</header>
 
 	<?php if ( have_posts() ) : ?>
@@ -28,8 +28,8 @@ global $wp_query;
 		<?php
 		the_posts_pagination( array(
 			'mid_size'  => 2,
-			'prev_text' => '&larr; 上一页',
-			'next_text' => '下一页 &rarr;',
+			'prev_text' => yc_t( '&larr; 上一页' ),
+			'next_text' => yc_t( '下一页 &rarr;' ),
 		) );
 		?>
 	<?php else : ?>

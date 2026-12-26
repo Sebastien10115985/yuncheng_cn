@@ -4,6 +4,49 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>数据中心微模块 · 实时监控演示</title>
+<script>
+const MM_LANG = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+const MM_EN = {
+  '数据中心微模块 · 实时监控演示': 'Data Center Micro-module · Real-time Monitoring Demo',
+  '微模块实时监控演示': 'Micro-module Real-time Monitoring Demo',
+  '程序化 3D · 模拟数据': 'Procedural 3D · Simulated Data',
+  '3D 视图': '3D View',
+  '2D 平面': '2D Plan',
+  '重置视角': 'Reset View',
+  '模拟告警': 'Simulate Alarm',
+  '清除告警': 'Clear Alarm',
+  '模拟告警 / 清除': 'Simulate / Clear Alarm',
+  '微模块平面视图': 'Micro-module Plan View',
+  '拖拽旋转 · 滚轮缩放 · 点击机柜查看测点': 'Drag to rotate · Scroll to zoom · Click a cabinet for metrics',
+  '点击机柜查看实时测点': 'Click a cabinet for live metrics',
+  '设备实时状态': 'Live Device Status',
+  '设备名称': 'Device Name',
+  '机柜 R': 'Cabinet R',
+  '机柜 R4': 'Cabinet R4',
+  'device_id': 'Device ID',
+  '运行状态': 'Status',
+  '运行正常': 'Normal',
+  '温度越限': 'Temperature Exceeded',
+  '温度': 'Temperature',
+  '湿度': 'Humidity',
+  '电压': 'Voltage',
+  '功率': 'Power',
+  '告警阈值：温度 15 ~ 30 ℃ · 湿度 20 ~ 80 %RH': 'Alarm thresholds: Temp 15~30 ℃ · Humidity 20~80 %RH',
+  '配电 / 通道': 'Power / Aisle',
+  '微模块平面布局 · 演示数据': 'Micro-module Floor Plan · Demo Data',
+  '前端程序化几何体拼装 · 内置模拟器数据，不代表真实设备运行状态': 'Procedural 3D geometry with built-in simulator data; not a representation of real equipment.'
+};
+const t = k => (MM_LANG === 'en' && MM_EN[k]) ? MM_EN[k] : k;
+if (MM_LANG === 'en') document.documentElement.lang = 'en';
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-attr]').forEach(el => {
+    const pairs = el.dataset.i18nAttr.split('|');
+    pairs.forEach(p => { const [a, k] = p.split(':'); if (a && k) el.setAttribute(a, t(k)); });
+  });
+  if (MM_LANG === 'en') document.title = t('数据中心微模块 · 实时监控演示');
+});
+</script>
 <style>
 :root{--primary:#175fa8;--accent:#12a594;--ink:#17293b;--muted:#5c6b7a;--line:#e3eaf1;--soft:#f5f8fb;--card:#ffffff;--danger:#d9463e;--danger-bg:#fdecea;--success:#12a594;--success-bg:#e6f7f5;--radius:12px}
 *{box-sizing:border-box}
@@ -77,38 +120,38 @@ window.__threeReady=(async()=>{
 <body>
 <div class="mm">
   <div class="mm-head">
-    <h1>微模块实时监控演示<span class="sub">程序化 3D · 模拟数据</span></h1>
+    <h1><span data-i18n="微模块实时监控演示">微模块实时监控演示</span><span class="sub" data-i18n="程序化 3D · 模拟数据">程序化 3D · 模拟数据</span></h1>
     <div class="tools">
-      <button id="btn3d" class="active">3D 视图</button>
-      <button id="btn2d">2D 平面</button>
-      <button id="btnReset">重置视角</button>
-      <button id="btnAlarm" class="danger">模拟告警</button>
+      <button id="btn3d" class="active" data-i18n="3D 视图">3D 视图</button>
+      <button id="btn2d" data-i18n="2D 平面">2D 平面</button>
+      <button id="btnReset" data-i18n="重置视角">重置视角</button>
+      <button id="btnAlarm" class="danger" data-i18n="模拟告警">模拟告警</button>
     </div>
   </div>
   <div class="layout">
     <div class="stage" id="stage">
       <canvas id="canvas3d"></canvas>
-      <svg id="view2d" viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg" aria-label="微模块平面视图"></svg>
-      <div class="stage-tip" id="tip">拖拽旋转 · 滚轮缩放 · 点击机柜查看测点</div>
+      <svg id="view2d" viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg" data-i18n-attr="aria-label:微模块平面视图" aria-label="微模块平面视图"></svg>
+      <div class="stage-tip" id="tip" data-i18n="拖拽旋转 · 滚轮缩放 · 点击机柜查看测点">拖拽旋转 · 滚轮缩放 · 点击机柜查看测点</div>
     </div>
     <div class="side">
       <div class="panel">
-        <h2>设备实时状态</h2>
-        <div class="kv"><span>设备名称</span><strong id="devName">机柜 R4</strong></div>
-        <div class="kv"><span>device_id</span><code id="devId">MM01-R4</code></div>
-        <div class="kv"><span>运行状态</span><span class="pill ok" id="devStatus">运行正常</span></div>
+        <h2 data-i18n="设备实时状态">设备实时状态</h2>
+        <div class="kv"><span data-i18n="设备名称">设备名称</span><strong id="devName" data-i18n="机柜 R4">机柜 R4</strong></div>
+        <div class="kv"><span data-i18n="device_id">device_id</span><code id="devId">MM01-R4</code></div>
+        <div class="kv"><span data-i18n="运行状态">运行状态</span><span class="pill ok" id="devStatus" data-i18n="运行正常">运行正常</span></div>
         <div class="metrics">
-          <div class="metric"><small>温度</small><strong id="temp">23.5 ℃</strong></div>
-          <div class="metric"><small>湿度</small><strong id="hum">48.2 %RH</strong></div>
-          <div class="metric"><small>电压</small><strong id="volt">220.4 V</strong></div>
-          <div class="metric"><small>功率</small><strong id="power">3.42 kW</strong></div>
+          <div class="metric"><small data-i18n="温度">温度</small><strong id="temp">23.5 ℃</strong></div>
+          <div class="metric"><small data-i18n="湿度">湿度</small><strong id="hum">48.2 %RH</strong></div>
+          <div class="metric"><small data-i18n="电压">电压</small><strong id="volt">220.4 V</strong></div>
+          <div class="metric"><small data-i18n="功率">功率</small><strong id="power">3.42 kW</strong></div>
         </div>
-        <div class="note">告警阈值：温度 15 ~ 30 ℃ · 湿度 20 ~ 80 %RH</div>
+        <div class="note" data-i18n="告警阈值：温度 15 ~ 30 ℃ · 湿度 20 ~ 80 %RH">告警阈值：温度 15 ~ 30 ℃ · 湿度 20 ~ 80 %RH</div>
       </div>
-      <button id="btnAlarmSide" class="danger btn-alarm">模拟告警 / 清除</button>
+      <button id="btnAlarmSide" class="danger btn-alarm" data-i18n="模拟告警 / 清除">模拟告警 / 清除</button>
     </div>
   </div>
-  <div class="foot">前端程序化几何体拼装 · 内置模拟器数据，不代表真实设备运行状态</div>
+  <div class="foot" data-i18n="前端程序化几何体拼装 · 内置模拟器数据，不代表真实设备运行状态">前端程序化几何体拼装 · 内置模拟器数据，不代表真实设备运行状态</div>
 </div>
 <script type="module">
 await window.__threeReady;
@@ -201,7 +244,7 @@ for(let i=0;i<N;i++){
   const plinth = new THREE.Mesh(new THREE.BoxGeometry(W-0.015, BASE, D), darkMat);
   plinth.position.y = BASE/2; group.add(plinth);
   scene.add(group);
-  devices.push({id, name:'机柜 R'+(i+1), index:i,
+  devices.push({id, name:t('机柜 R')+(i+1), index:i,
     temp:23+Math.random()*1.2, hum:47+Math.random()*2.5,
     volt:219+Math.random()*2.5, power:3.2+Math.random()*0.6,
     alarm:false, edge, bar});
@@ -278,7 +321,7 @@ function renderUI(){
   $('volt').textContent = selected.volt.toFixed(1) + ' V';
   $('power').textContent = selected.power.toFixed(2) + ' kW';
   const st = $('devStatus');
-  st.textContent = selected.alarm ? '温度越限' : '运行正常';
+  st.textContent = selected.alarm ? t('温度越限') : t('运行正常');
   st.className = 'pill ' + (selected.alarm ? 'alarm' : 'ok');
   render2d();
 }
@@ -300,8 +343,8 @@ function render2d(){
     s += '</g>';
   }
   s += '<rect x="32" y="'+y0+'" width="'+(cell-6)+'" height="128" rx="4" fill="'+P.sel+'" stroke="'+P.selStroke+'"/>';
-  s += '<text x="'+(x0+(cell-6)/2)+'" y="'+(y0+64)+'" text-anchor="middle" font-size="11" fill="'+P.accent+'">配电 / 通道</text>';
-  s += '<text x="280" y="35" text-anchor="middle" font-size="13" fill="'+P.muted+'">微模块平面布局 · 演示数据</text>';
+  s += '<text x="'+(x0+(cell-6)/2)+'" y="'+(y0+64)+'" text-anchor="middle" font-size="11" fill="'+P.accent+'">'+t('配电 / 通道')+'</text>';
+  s += '<text x="280" y="35" text-anchor="middle" font-size="13" fill="'+P.muted+'">'+t('微模块平面布局 · 演示数据')+'</text>';
   svg2d.innerHTML = s;
   svg2d.querySelectorAll('[data-id]').forEach(g=>g.addEventListener('click',()=>{
     selected = devices.find(d=>d.id===g.getAttribute('data-id')); renderUI();
@@ -330,19 +373,19 @@ function tick(){
 function toggleAlarm(){
   if(!selected.alarm){
     selected.alarm = true; selected.temp = 32.4; selected.volt = 231.6; selected.power = 5.68;
-    $('btnAlarm').textContent = '清除告警';
-    $('btnAlarmSide').textContent = '清除告警';
+    $('btnAlarm').textContent = t('清除告警');
+    $('btnAlarmSide').textContent = t('清除告警');
   } else {
     selected.alarm = false; selected.temp = 23.5;
-    $('btnAlarm').textContent = '模拟告警';
-    $('btnAlarmSide').textContent = '模拟告警 / 清除';
+    $('btnAlarm').textContent = t('模拟告警');
+    $('btnAlarmSide').textContent = t('模拟告警 / 清除');
   }
   tick();
 }
 $('btnAlarm').addEventListener('click', toggleAlarm);
 $('btnAlarmSide').addEventListener('click', toggleAlarm);
-$('btn3d').addEventListener('click',()=>{ stage.classList.remove('plan'); $('btn3d').classList.add('active'); $('btn2d').classList.remove('active'); $('tip').textContent = '拖拽旋转 · 滚轮缩放 · 点击机柜查看测点'; });
-$('btn2d').addEventListener('click',()=>{ stage.classList.add('plan'); $('btn2d').classList.add('active'); $('btn3d').classList.remove('active'); $('tip').textContent = '点击机柜查看实时测点'; });
+$('btn3d').addEventListener('click',()=>{ stage.classList.remove('plan'); $('btn3d').classList.add('active'); $('btn2d').classList.remove('active'); $('tip').textContent = t('拖拽旋转 · 滚轮缩放 · 点击机柜查看测点'); });
+$('btn2d').addEventListener('click',()=>{ stage.classList.add('plan'); $('btn2d').classList.add('active'); $('btn3d').classList.remove('active'); $('tip').textContent = t('点击机柜查看实时测点'); });
 $('btnReset').addEventListener('click',()=>{ camera.position.copy(CAM0); controls.target.set(0,1.05,0); controls.update(); });
 window.addEventListener('resize',()=>{
   const w = canvas.clientWidth, h = canvas.clientHeight || 420;

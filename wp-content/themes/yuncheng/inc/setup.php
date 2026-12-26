@@ -96,26 +96,26 @@ function yuncheng_service_page_url( $slug ) {
 function yuncheng_economic_resources() {
 	return array(
 		array(
-			'title' => '作品在线演示：行业景气与流动性分析',
-			'desc'  => '允澄完成的可交互作品，支持查看重点指标与趋势，国内/国外双入口。',
+			'title' => yc_t( '作品在线演示：行业景气与流动性分析' ),
+			'desc'  => yc_t( '允澄完成的可交互作品，支持查看重点指标与趋势，国内/国外双入口。' ),
 			'url'   => 'https://sebastienkwg-industryboom-and-liquidityanalysis-of.ms.show',
-			'label' => '打开演示',
+			'label' => yc_t( '打开演示' ),
 			'kind'  => 'demo',
-			'badge' => '允澄作品',
+			'badge' => yc_t( '允澄作品' ),
 		),
 		array(
-			'title' => '作品在线演示：资源优选展示',
-			'desc'  => '允澄部署的资源优选展示服务，可在线查看。',
+			'title' => yc_t( '作品在线演示：资源优选展示' ),
+			'desc'  => yc_t( '允澄部署的资源优选展示服务，可在线查看。' ),
 			'url'   => 'https://resource.yunchengsoft.cn/showcase',
-			'label' => '打开展示',
+			'label' => yc_t( '打开展示' ),
 			'kind'  => 'demo',
-			'badge' => '允澄作品',
+			'badge' => yc_t( '允澄作品' ),
 		),
 		array(
-			'title' => '视频介绍：行业景气度与流动性分析设计原理',
-			'desc'  => '从数据口径到解读方法，演示一套可复用的分析流程。',
+			'title' => yc_t( '视频介绍：行业景气度与流动性分析设计原理' ),
+			'desc'  => yc_t( '从数据口径到解读方法，演示一套可复用的分析流程。' ),
 			'url'   => home_url( '/wp-content/uploads/2026/12/industry-boom-dashboard-intro.mp4' ),
-			'label' => '观看视频',
+			'label' => yc_t( '观看视频' ),
 			'kind'  => 'video',
 		),
 	);
@@ -178,7 +178,8 @@ function yuncheng_render_resource_cards( $resources ) {
  * 输出文章简短列表（首页和服务详情页共用）；可按分类或标签名称限定板块。
  * $limit 传 -1 表示不限数量；$more_url 用于首页标题处跳转到对应服务详情页。
  */
-function yuncheng_render_latest_posts( $limit = 3, $term = '', $taxonomy = 'category', $more_url = '', $heading = '最新文章' ) {
+function yuncheng_render_latest_posts( $limit = 3, $term = '', $taxonomy = 'category', $more_url = '', $heading = '' ) {
+	$heading = $heading ? yc_t( $heading ) : yc_t( '最新文章' );
 	$yc_args = array(
 		'posts_per_page'      => (int) $limit,
 		'no_found_rows'       => true,
@@ -210,7 +211,7 @@ function yuncheng_render_latest_posts( $limit = 3, $term = '', $taxonomy = 'cate
 	echo '<h3 class="article-mini-heading">';
 	if ( $more_url ) {
 		echo '<a class="article-mini-title" href="' . esc_url( $more_url ) . '">' . esc_html( $heading ) . '</a>';
-		echo '<a class="article-mini-more" href="' . esc_url( $more_url ) . '">查看全部 &rarr;</a>';
+		echo '<a class="article-mini-more" href="' . esc_url( $more_url ) . '">' . esc_html( yc_t( '查看全部 &rarr;' ) ) . '</a>';
 	} else {
 		echo '<span class="article-mini-title">' . esc_html( $heading ) . '</span>';
 	}
@@ -228,7 +229,7 @@ function yuncheng_render_latest_posts( $limit = 3, $term = '', $taxonomy = 'cate
 		}
 		echo '</ul>';
 	} else {
-		echo '<p class="article-mini-empty">文章正在整理中，敬请期待。</p>';
+		echo '<p class="article-mini-empty">' . esc_html( yc_t( '文章正在整理中，敬请期待。' ) ) . '</p>';
 	}
 	wp_reset_postdata();
 	echo '</div>';
@@ -239,7 +240,7 @@ function yuncheng_render_latest_posts( $limit = 3, $term = '', $taxonomy = 'cate
  * $dark 为 true 时启用深色主题，适配首页暗黑齿轮背景
  */
 function yuncheng_render_micro_module( $dark = false ) {
-	$src = YUNCHENG_URI . '/assets/micro-module/index.html?ver=' . YUNCHENG_VERSION;
+	$src = YUNCHENG_URI . '/assets/micro-module/index.html?ver=' . YUNCHENG_VERSION . '&lang=' . yc_lang();
 	if ( $dark ) {
 		$src .= '&theme=dark';
 	}
@@ -247,7 +248,7 @@ function yuncheng_render_micro_module( $dark = false ) {
 	<iframe
 		class="iot-micro-module"
 		src="<?php echo esc_url( $src ); ?>"
-		title="数据中心微模块程序化三维实时监控演示"
+		title="<?php yc_attr( '数据中心微模块程序化三维实时监控演示' ); ?>"
 	></iframe>
 	<?php
 }
@@ -355,11 +356,11 @@ function yuncheng_fallback_menu( $args = array() ) {
 	$menu_class = isset( $args['menu_class'] ) ? $args['menu_class'] : 'menu';
 
 	$items = array(
-		home_url( '/' )                                  => '首页',
-		yuncheng_service_page_url( 'economic-analysis' ) => '经济数据分析',
-		yuncheng_service_page_url( 'industrial-iot' )    => '工业物联网',
-		yuncheng_service_page_url( 'network-technology' ) => '网络技术',
-		home_url( '/#contact' )                          => '联系',
+		home_url( '/' )                                   => yc_t( '首页' ),
+		yuncheng_service_page_url( 'economic-analysis' )  => yc_t( '经济数据分析' ),
+		yuncheng_service_page_url( 'industrial-iot' )     => yc_t( '工业物联网' ),
+		yuncheng_service_page_url( 'network-technology' ) => yc_t( '网络技术' ),
+		home_url( '/#contact' )                           => yc_t( '联系' ),
 	);
 
 	echo '<ul class="' . esc_attr( $menu_class ) . '">';
@@ -428,5 +429,5 @@ function yuncheng_render_visit_stats() {
 	$total = (int) get_option( 'yuncheng_visit_total', 0 );
 	$today = (int) get_option( 'yuncheng_visit_' . wp_date( 'Y-m-d' ), 0 );
 
-	echo '<p class="visit-stats">今日访问 <strong>' . esc_html( number_format_i18n( $today ) ) . '</strong> · 累计访问 <strong>' . esc_html( number_format_i18n( $total ) ) . '</strong></p>';
+	echo '<p class="visit-stats">' . esc_html( yc_t( '今日访问' ) ) . ' <strong>' . esc_html( number_format_i18n( $today ) ) . '</strong> · ' . esc_html( yc_t( '累计访问' ) ) . ' <strong>' . esc_html( number_format_i18n( $total ) ) . '</strong></p>';
 }

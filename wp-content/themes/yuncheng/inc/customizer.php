@@ -13,6 +13,15 @@ if ( ! defined( 'ABSPATH' ) ) {
  * 读取主题配置项
  */
 function yuncheng_get_option( $key, $default = '' ) {
+	if ( function_exists( 'yc_is_en' ) && yc_is_en() ) {
+		$en = get_theme_mod( $key . '_en', '' );
+		if ( is_string( $en ) && '' !== $en ) {
+			return $en;
+		}
+		if ( '' !== $default ) {
+			return yc_t( $default );
+		}
+	}
 	return get_theme_mod( $key, $default );
 }
 

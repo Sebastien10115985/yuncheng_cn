@@ -17,11 +17,11 @@ $yc_posts     = new WP_Query( array(
 	<div class="container">
 		<div class="section-head section-head-row">
 			<div>
-				<p class="eyebrow">文章与洞察 / INSIGHTS</p>
-				<h2>最近写了什么</h2>
-				<p>关于经济数据分析、工业物联网与信息采集软件的实践和思考。</p>
+				<p class="eyebrow"><?php yc_e( '文章与洞察 / INSIGHTS' ); ?></p>
+				<h2><?php yc_e( '最近写了什么' ); ?></h2>
+				<p><?php yc_e( '关于经济数据分析、工业物联网与信息采集软件的实践和思考。' ); ?></p>
 			</div>
-			<a class="text-link" href="<?php echo esc_url( $yc_blog_url ); ?>">查看全部 &rarr;</a>
+			<a class="text-link" href="<?php echo esc_url( $yc_blog_url ); ?>"><?php yc_e( '查看全部 &rarr;' ); ?></a>
 		</div>
 
 		<?php if ( $yc_posts->have_posts() ) : ?>
@@ -37,14 +37,14 @@ $yc_posts     = new WP_Query( array(
 							<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'Y-m-d' ) ); ?></time>
 							<h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
 							<p><?php the_excerpt(); ?></p>
-							<a class="read-more" href="<?php the_permalink(); ?>">阅读全文 &rarr;</a>
+							<a class="read-more" href="<?php the_permalink(); ?>"><?php yc_e( '阅读全文 &rarr;' ); ?></a>
 						</div>
 					</article>
 				<?php endwhile; ?>
 			</div>
 		<?php else : ?>
 			<div class="empty-state">
-				<p>还没有发布文章。在 WordPress 后台「文章 &rarr; 写文章」发布后，首页会自动展示最新 3 篇。</p>
+				<p><?php yc_e( '还没有发布文章。在 WordPress 后台「文章 &rarr; 写文章」发布后，首页会自动展示最新 3 篇。' ); ?></p>
 			</div>
 		<?php endif; ?>
 		<?php wp_reset_postdata(); ?>

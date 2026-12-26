@@ -18,7 +18,7 @@ function yuncheng_get_meta_description() {
 	if ( is_front_page() ) {
 		$description = get_bloginfo( 'description', 'display' );
 		if ( ! $description ) {
-			$description = '允澄提供经济数据分析、工业物联网与信息采集软件服务，助力企业用数据驱动决策。';
+			$description = yc_t( '允澄提供经济数据分析、工业物联网与信息采集软件服务，助力企业用数据驱动决策。' );
 		}
 	} elseif ( is_singular() ) {
 		$object_id   = get_queried_object_id();
@@ -94,7 +94,7 @@ function yuncheng_open_graph() {
 	$title       = wp_get_document_title();
 	$description = yuncheng_get_meta_description();
 	$url         = is_singular() ? get_permalink() : home_url( '/' );
-	$locale      = get_locale();
+	$locale      = yc_is_en() ? 'en_US' : get_locale();
 	$type        = is_singular( 'post' ) ? 'article' : 'website';
 
 	echo '<meta property="og:type" content="' . esc_attr( $type ) . '">' . "\n";
@@ -136,16 +136,16 @@ function yuncheng_json_ld() {
 		'url'         => home_url( '/' ),
 		'name'        => get_bloginfo( 'name' ),
 		'description' => yuncheng_get_meta_description(),
-		'inLanguage'  => 'zh-CN',
+		'inLanguage'  => yc_is_en() ? 'en-US' : 'zh-CN',
 		'publisher'   => array( '@id' => home_url( '/#organization' ) ),
 	);
 
 	$schema['@graph'][] = array(
 		'@type'       => 'Organization',
 		'@id'         => home_url( '/#organization' ),
-		'name'        => '允澄',
+		'name'        => yc_t( '允澄' ),
 		'url'         => home_url( '/' ),
-		'description' => '经济数据分析、工业物联网与信息采集软件服务。',
+		'description' => yc_t( '经济数据分析、工业物联网与信息采集软件服务。' ),
 		'email'       => yuncheng_get_option( 'contact_email', 'contact@yunchengsoft.cn' ),
 	);
 
@@ -159,9 +159,9 @@ function yuncheng_json_ld() {
 				'@type' => 'WebPage',
 				'@id'   => get_permalink(),
 			),
-			'author'           => array( '@type' => 'Organization', 'name' => '允澄' ),
+			'author'           => array( '@type' => 'Organization', 'name' => yc_t( '允澄' ) ),
 			'publisher'        => array( '@id' => home_url( '/#organization' ) ),
-			'inLanguage'       => 'zh-CN',
+			'inLanguage'       => yc_is_en() ? 'en-US' : 'zh-CN',
 		);
 		if ( has_post_thumbnail() ) {
 			$article['image'] = get_the_post_thumbnail_url( null, 'full' );
@@ -174,8 +174,8 @@ function yuncheng_json_ld() {
 			array(
 				'@type'    => 'ListItem',
 				'position' => 1,
-				'name'     => '首页',
-				'item'     => home_url( '/' ),
+					'name'     => yc_t( '首页' ),
+					'item'     => home_url( '/' ),
 			),
 		);
 		$position = 2;
@@ -197,13 +197,13 @@ function yuncheng_json_ld() {
 			$crumbs[] = array(
 				'@type'    => 'ListItem',
 				'position' => $position,
-				'name'     => '搜索：' . get_search_query(),
+				'name'     => yc_t( '搜索：' ) . get_search_query(),
 			);
 		} elseif ( is_404() ) {
 			$crumbs[] = array(
 				'@type'    => 'ListItem',
 				'position' => $position,
-				'name'     => '页面未找到',
+				'name'     => yc_t( '页面未找到' ),
 			);
 		}
 

@@ -21,6 +21,6 @@
 		</div>
 		<h2 class="entry-title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
 		<div class="entry-summary"><?php the_excerpt(); ?></div>
-		<a class="read-more" href="<?php the_permalink(); ?>">阅读全文 &rarr;</a>
+		<a class="read-more" href="<?php the_permalink(); ?>"><?php yc_e( '阅读全文 &rarr;' ); ?></a>
 	</div>
 </article>

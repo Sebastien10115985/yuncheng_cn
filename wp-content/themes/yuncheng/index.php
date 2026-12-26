@@ -10,8 +10,8 @@ get_header();
 <div class="container inner-page">
 	<?php if ( have_posts() ) : ?>
 		<header class="page-header">
-			<p class="eyebrow">文章 / ARTICLES</p>
-			<h1>文章与洞察</h1>
+			<p class="eyebrow"><?php yc_e( '文章 / ARTICLES' ); ?></p>
+			<h1><?php yc_e( '文章与洞察' ); ?></h1>
 		</header>
 
 		<div class="entry-list">
@@ -26,8 +26,8 @@ get_header();
 		<?php
 		the_posts_pagination( array(
 			'mid_size' => 2,
-			'prev_text' => '&larr; 上一页',
-			'next_text' => '下一页 &rarr;',
+			'prev_text' => yc_t( '&larr; 上一页' ),
+			'next_text' => yc_t( '下一页 &rarr;' ),
 		) );
 		?>
 	<?php else : ?>
