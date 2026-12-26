@@ -1983,6 +1983,31 @@ code {
 	padding: 3px 10px;
 }
 
+/* 工业物联网深色板块：在线演示卡片改为深色玻璃质感，融入齿轮背景 */
+#industrial-iot .resource-card {
+	background: rgba(20, 28, 36, 0.52);
+	border-color: rgba(255, 255, 255, 0.18);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+	backdrop-filter: blur(8px);
+}
+
+#industrial-iot .resource-card:hover {
+	border-color: rgba(255, 209, 138, 0.55);
+	box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+}
+
+#industrial-iot .resource-body strong {
+	color: #ffffff;
+}
+
+#industrial-iot .resource-body span {
+	color: #d6e0ea;
+}
+
+#industrial-iot .resource-body em {
+	color: #ffd18a;
+}
+
 #economic-analysis .article-mini {
 	background: #fff;
 	border: 1px solid #e2ecf6;
