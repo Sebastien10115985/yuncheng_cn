@@ -1332,8 +1332,7 @@ code {
 	}
 
 	.site-nav .menu .menu-divider span {
-		width: 100%;
-		height: 1px;
+		display: none;
 	}
 
 	.hero-grid,
