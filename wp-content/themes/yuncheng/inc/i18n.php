@@ -56,6 +56,15 @@ function yc_is_overseas_site() {
 }
 
 /**
+ * 当前请求是否来自合作顾问子域名 dental-sourcing.yunchengsoft.cn
+ */
+function yc_is_partner_subdomain() {
+	$host = isset( $_SERVER['HTTP_HOST'] ) ? strtolower( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
+	$host = preg_replace( '/:\d+$/', '', $host );
+	return 'dental-sourcing.yunchengsoft.cn' === $host;
+}
+
+/**
  * 检测到 ?lang= 时写入 Cookie 并立即生效（需在输出前执行）
  */
 function yc_maybe_set_lang_cookie() {
@@ -342,6 +351,7 @@ function yc_en_strings() {
 		'直接发送邮件'                                 => 'Send by email',
 		'身份说明'                                     => 'Scope of Service',
 		'隐私说明：您提交的信息仅用于评估合作与回复，不会用于其它用途。' => 'Privacy: your details are used only to evaluate partnership and reply to you.',
+		'点击提交将打开您的默认邮件工具，内容已自动填好，收件人为' => 'Submitting opens your default email app with the details filled in, addressed to',
 		'合作流程'                                     => 'How We Work',
 		'需求梳理'                                     => 'Discovery',
 		'了解您的产品范围、材料偏好、病例量与质量要求，明确合作边界。' => 'We review your product range, material preferences, case volume and quality requirements to define the scope of cooperation.',

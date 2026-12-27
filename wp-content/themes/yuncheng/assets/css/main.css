@@ -486,8 +486,48 @@ code {
 }
 
 .hero-visual {
+	position: relative;
 	max-width: 400px;
 	justify-self: center;
+}
+
+/* 海外站首屏：柱状图右侧的义齿徽章，点击进入 China Sourcing Partner 详情页 */
+.hero-dental-badge {
+	position: absolute;
+	right: -16px;
+	bottom: 18px;
+	width: 96px;
+	padding: 10px 8px 8px;
+	border-radius: 14px;
+	background: radial-gradient(circle at 50% 30%, #123a6b 0%, #071a38 78%);
+	border: 1px solid rgba(94, 234, 212, 0.35);
+	box-shadow: 0 12px 28px rgba(8, 27, 58, 0.24);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+	text-align: center;
+	transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-dental-badge:hover {
+	transform: translateY(-3px);
+	border-color: rgba(94, 234, 212, 0.75);
+	box-shadow: 0 18px 36px rgba(8, 27, 58, 0.34);
+}
+
+.hero-dental-badge img {
+	width: 58px;
+	height: 58px;
+	display: block;
+}
+
+.hero-dental-badge span {
+	color: #e6f6ff;
+	font-size: 0.6rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	line-height: 1.25;
 }
 
 .hero-visual svg {
@@ -1345,6 +1385,18 @@ code {
 		order: -1;
 		max-width: 340px;
 		justify-self: center;
+	}
+
+	.hero-dental-badge {
+		right: -4px;
+		bottom: 8px;
+		width: 84px;
+		padding: 8px 6px 6px;
+	}
+
+	.hero-dental-badge img {
+		width: 48px;
+		height: 48px;
 	}
 
 	.hero {

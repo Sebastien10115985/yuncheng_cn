@@ -9,7 +9,9 @@ if ( ! yc_is_overseas_site() ) {
 	return;
 }
 
-$yc_tooth_svg = YUNCHENG_URI . '/assets/images/dental-sourcing-tooth.svg';
+$yc_tooth_svg         = YUNCHENG_URI . '/assets/images/dental-sourcing-tooth.svg';
+$yc_partner_page_url  = yuncheng_partner_page_url();
+$yc_partner_form_url  = $yc_partner_page_url . '#partner-detail-inquiry';
 ?>
 <section class="section section-partner" id="china-sourcing-partner">
 	<div class="container">
@@ -29,8 +31,8 @@ $yc_tooth_svg = YUNCHENG_URI . '/assets/images/dental-sourcing-tooth.svg';
 				</ul>
 
 				<div class="partner-actions">
-					<a class="btn btn-primary partner-cta" href="#partner-inquiry"><?php yc_e( '与我合作' ); ?></a>
-					<a class="btn btn-outline" href="<?php echo esc_url( yuncheng_partner_page_url() ); ?>"><?php yc_e( '了解合作流程' ); ?></a>
+					<a class="btn btn-primary partner-cta" href="<?php echo esc_url( $yc_partner_form_url ); ?>"><?php yc_e( '与我合作' ); ?></a>
+					<a class="btn btn-outline" href="<?php echo esc_url( $yc_partner_page_url ); ?>"><?php yc_e( '了解合作流程' ); ?></a>
 				</div>
 
 				<div class="partner-disclaimer">
@@ -44,14 +46,10 @@ $yc_tooth_svg = YUNCHENG_URI . '/assets/images/dental-sourcing-tooth.svg';
 					<img src="<?php echo esc_url( $yc_tooth_svg ); ?>" alt="<?php yc_attr( '中国供应链合作顾问' ); ?>" loading="lazy">
 					<div class="partner-visual-caption">
 						<span>China Sourcing Partner</span>
-						<a class="btn btn-primary" href="#partner-inquiry"><?php yc_e( '提交合作意向' ); ?></a>
+						<a class="btn btn-primary" href="<?php echo esc_url( $yc_partner_form_url ); ?>"><?php yc_e( '提交合作意向' ); ?></a>
 					</div>
 				</div>
 			</div>
-		</div>
-
-		<div class="partner-inquiry-block">
-			<?php yuncheng_render_partner_form( 'partner-inquiry' ); ?>
 		</div>
 	</div>
 </section>

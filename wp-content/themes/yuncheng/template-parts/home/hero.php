@@ -26,8 +26,8 @@ $yc_hero_line2   = trim( isset( $yc_hero_lines[1] ) ? $yc_hero_lines[1] : '' );
 			</div>
 		</div>
 
-		<div class="hero-visual" aria-hidden="true">
-			<svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg">
+		<div class="hero-visual">
+			<svg viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 				<defs>
 					<linearGradient id="yc-bar" x1="0" y1="0" x2="0" y2="1">
 						<stop offset="0%" stop-color="#2f80ed"/>
@@ -60,6 +60,12 @@ $yc_hero_line2   = trim( isset( $yc_hero_lines[1] ) ? $yc_hero_lines[1] : '' );
 				</g>
 				<circle cx="430" cy="75" r="12" fill="#17b6a6" opacity=".18"/>
 			</svg>
+			<?php if ( yc_is_overseas_site() ) : ?>
+			<a class="hero-dental-badge" href="<?php echo esc_url( yuncheng_partner_page_url() ); ?>" aria-label="<?php yc_attr( '中国供应链合作顾问' ); ?>" title="China Sourcing Partner">
+				<img src="<?php echo esc_url( YUNCHENG_URI . '/assets/images/dental-sourcing-tooth.svg' ); ?>" alt="">
+				<span>China Sourcing Partner</span>
+			</a>
+			<?php endif; ?>
 		</div>
 	</div>
 </section>

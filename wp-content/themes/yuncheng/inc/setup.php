@@ -91,15 +91,37 @@ function yuncheng_service_page_url( $slug ) {
 }
 
 /**
- * 海外站「China Sourcing Partner」详情页 URL；未创建时回退到首页板块锚点
+ * 海外站「China Sourcing Partner」详情页 URL
+ * 优先使用专用子域名 dental-sourcing.yunchengsoft.cn，未配置时回退到站内详情页
  */
 function yuncheng_partner_page_url() {
-	$page = get_page_by_path( 'china-sourcing-partner' );
-	if ( $page ) {
-		return get_permalink( $page );
-	}
-	return home_url( '/#china-sourcing-partner' );
+	return 'https://dental-sourcing.yunchengsoft.cn/';
 }
+
+/**
+ * 访问 dental-sourcing.yunchengsoft.cn 首页时，直接呈现 China Sourcing Partner 详情页
+ */
+function yuncheng_partner_subdomain_template( $template ) {
+	if ( yc_is_partner_subdomain() && is_front_page() ) {
+		$partner_template = YUNCHENG_DIR . '/page-china-sourcing-partner.php';
+		if ( file_exists( $partner_template ) ) {
+			return $partner_template;
+		}
+	}
+	return $template;
+}
+add_filter( 'template_include', 'yuncheng_partner_subdomain_template', 99 );
+
+/**
+ * 子域名首页避免被 WordPress 规范化重定向回主站
+ */
+function yuncheng_partner_subdomain_canonical( $redirect_url ) {
+	if ( yc_is_partner_subdomain() ) {
+		return false;
+	}
+	return $redirect_url;
+}
+add_filter( 'redirect_canonical', 'yuncheng_partner_subdomain_canonical' );
 
 /**
  * 经济数据分析的演示与视频资源（首页和服务详情页共用）
