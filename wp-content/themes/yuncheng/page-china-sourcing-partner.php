@@ -78,7 +78,11 @@ get_header();
 		</div>
 
 		<div class="partner-articles-block">
-			<?php yuncheng_render_latest_posts( -1, '中国供应链合作', 'category', '', '合作文章与条款' ); ?>
+			<?php yuncheng_render_latest_posts( -1, '中国供应链合作', 'category', '', '服务范围、费用与权责' ); ?>
+		</div>
+
+		<div class="partner-articles-block">
+			<?php yuncheng_render_latest_posts( -1, '义齿技术与材料', 'category', '', '技术文章：设计、制造与材料' ); ?>
 		</div>
 
 		<div class="partner-inquiry-block">

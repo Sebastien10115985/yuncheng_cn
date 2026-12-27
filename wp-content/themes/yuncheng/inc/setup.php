@@ -376,7 +376,8 @@ function yuncheng_ensure_partner_page() {
 add_action( 'admin_init', 'yuncheng_ensure_partner_page' );
 
 /**
- * 仅海外站自动创建「中国供应链合作」文章分类，供后台发布技术文章、服务范围、费用、合同权责等内容
+ * 仅海外站自动创建「中国供应链合作」与「义齿技术与材料」两个文章分类
+ * 前者放商务条款（服务范围、费用、权责），后者放义齿设计/制造/材料等技术文章
  */
 function yuncheng_create_partner_category() {
 	if ( ! yc_is_overseas_site() ) {
@@ -385,14 +386,29 @@ function yuncheng_create_partner_category() {
 	$old = get_term_by( 'name', '牙科供应链合作', 'category' );
 	if ( $old ) {
 		wp_update_term( $old->term_id, 'category', array( 'name' => '中国供应链合作' ) );
-		return;
 	}
-	$term = get_term_by( 'name', '中国供应链合作', 'category' );
-	if ( ! $term ) {
-		$result = wp_insert_term( '中国供应链合作', 'category', array( 'slug' => 'china-sourcing-partner' ) );
-		if ( ! is_wp_error( $result ) ) {
-			update_term_meta( $result['term_id'], '_yc_name_en', 'China Sourcing Partner' );
-			update_term_meta( $result['term_id'], '_yc_description_en', 'Technical articles, scope of service, fees and contractual terms for China dental sourcing coordination.' );
+
+	$categories = array(
+		'中国供应链合作' => array(
+			'slug'        => 'china-sourcing-partner',
+			'name_en'     => 'China Sourcing Partner',
+			'desc_en'     => 'Scope of services, fee structure, payment terms, remakes, liability and contractual terms.',
+		),
+		'义齿技术与材料' => array(
+			'slug'        => 'dental-technical-articles',
+			'name_en'     => 'Dental Technology & Materials',
+			'desc_en'     => 'Technical articles on dental prosthetics design, manufacturing processes and materials.',
+		),
+	);
+
+	foreach ( $categories as $name => $info ) {
+		$term = get_term_by( 'name', $name, 'category' );
+		if ( ! $term ) {
+			$result = wp_insert_term( $name, 'category', array( 'slug' => $info['slug'] ) );
+			if ( ! is_wp_error( $result ) ) {
+				update_term_meta( $result['term_id'], '_yc_name_en', $info['name_en'] );
+				update_term_meta( $result['term_id'], '_yc_description_en', $info['desc_en'] );
+			}
 		}
 	}
 }
