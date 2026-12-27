@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="Abstract geometric dental tooth motif">
+  <defs>
+    <linearGradient id="yc-dental-outline" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4de3d0"/>
+      <stop offset="55%" stop-color="#00b4e6"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="yc-dental-mesh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <filter id="yc-dental-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 外轮廓：抽象牙齿 / 义齿形态 -->
+  <path d="M96 74 C96 54 114 44 132 52 C142 57 158 57 168 52 C186 44 204 54 204 74 C204 104 216 128 208 158 L186 238 C183 254 170 258 166 242 L152 190 L148 190 L134 242 C130 258 117 254 114 238 L92 158 C84 128 96 104 96 74 Z"
+        fill="none" stroke="url(#yc-dental-outline)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#yc-dental-glow)"/>
+
+  <!-- 内部几何三角网格 -->
+  <g fill="none" stroke="url(#yc-dental-mesh)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+    <polyline points="96,74 124,116 92,158"/>
+    <polyline points="132,52 124,116 150,132 150,57"/>
+    <polyline points="150,57 150,132 176,116 168,52"/>
+    <polyline points="204,74 176,116 208,158"/>
+    <line x1="124" y1="116" x2="176" y2="116"/>
+    <polyline points="92,158 124,116 150,190 114,238"/>
+    <polyline points="208,158 176,116 150,190 186,238"/>
+    <line x1="150" y1="132" x2="150" y2="190"/>
+    <polyline points="114,238 134,242 150,190 166,242 186,238"/>
+  </g>
+
+  <!-- 网格节点 -->
+  <g fill="#5eead4">
+    <circle cx="96" cy="74" r="3.2"/>
+    <circle cx="132" cy="52" r="3.2"/>
+    <circle cx="150" cy="57" r="3.2"/>
+    <circle cx="168" cy="52" r="3.2"/>
+    <circle cx="204" cy="74" r="3.2"/>
+    <circle cx="92" cy="158" r="3.2"/>
+    <circle cx="208" cy="158" r="3.2"/>
+    <circle cx="114" cy="238" r="3.2"/>
+    <circle cx="134" cy="242" r="3.2"/>
+    <circle cx="166" cy="242" r="3.2"/>
+    <circle cx="186" cy="238" r="3.2"/>
+    <circle cx="150" cy="190" r="3.2"/>
+    <circle cx="124" cy="116" r="3.2"/>
+    <circle cx="176" cy="116" r="3.2"/>
+    <circle cx="150" cy="132" r="3.2"/>
+  </g>
+
+  <!-- 关键节点高亮 -->
+  <g fill="#00b4e6" stroke="#e6fbff" stroke-width="1.6">
+    <circle cx="124" cy="116" r="5"/>
+    <circle cx="176" cy="116" r="5"/>
+    <circle cx="150" cy="190" r="5"/>
+  </g>
+</svg>

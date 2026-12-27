@@ -41,6 +41,21 @@ function yc_is_en() {
 }
 
 /**
+ * 是否为海外站点。
+ * 主题代码由国内/海外共用，新增的「China Sourcing Partner」板块仅面向海外站展示。
+ */
+function yc_is_overseas_site() {
+	$host = isset( $_SERVER['HTTP_HOST'] ) ? strtolower( wp_unslash( $_SERVER['HTTP_HOST'] ) ) : '';
+	$host = preg_replace( '/:\d+$/', '', $host );
+	$hosts = array( 'oversea.yunchengsoft.cn', 'dental-sourcing.yunchengsoft.cn' );
+	if ( in_array( $host, $hosts, true ) ) {
+		return true;
+	}
+	$home_host = strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	return in_array( $home_host, $hosts, true );
+}
+
+/**
  * 检测到 ?lang= 时写入 Cookie 并立即生效（需在输出前执行）
  */
 function yc_maybe_set_lang_cookie() {
@@ -93,6 +108,7 @@ add_filter( 'language_attributes', 'yc_language_attributes' );
  */
 function yc_body_lang_class( $classes ) {
 	$classes[] = 'yc-lang-' . yc_lang();
+	$classes[] = yc_is_overseas_site() ? 'yc-overseas' : 'yc-domestic';
 	return $classes;
 }
 add_filter( 'body_class', 'yc_body_lang_class' );
@@ -287,6 +303,55 @@ function yc_en_strings() {
 		'经济数据分析、工业物联网与信息采集软件服务。' => 'Economic data analysis, industrial IoT and data acquisition software services.',
 		'允澄 - 经济数据分析 · 工业物联网 · 信息采集软件' => 'Yuncheng - Economic Data Analysis · Industrial IoT · Data Acquisition Software',
 		'允澄,经济数据分析,工业物联网,信息采集软件,数据分析,小程序,Streamlit,ModelScope' => 'Yuncheng,economic data analysis,industrial IoT,data acquisition software,data analytics,mini programs,Streamlit,ModelScope',
+
+		/* 海外站：China Sourcing Partner（牙科供应链协调） */
+		'04 / 独立业务'                                => '04 / Independent Practice',
+		'中国供应链合作顾问'                           => 'China Sourcing Partner',
+		'您的中国牙科供应链协调顾问'                   => 'Your China Dental Supply Chain Coordinator',
+		'中国供应链协调 — 为海外牙科专业人士提供寻源、技术沟通、跟进与质检协调。' => 'China Supply Chain Coordination — sourcing, technical communication, follow-up and QC coordination for overseas dental professionals.',
+		'我帮助美国与欧洲的牙科专业人士和技工所与经过筛选的中国制造伙伴沟通、协调病例，并执行结构化的出货前质量检查——让您减少追着工厂跑、处理本可避免的错误的时间。' => 'I help dental professionals and laboratories in the US and EU communicate with vetted Chinese manufacturing partners, coordinate cases, and run structured pre-shipment quality checks—so you spend less time chasing factories and resolving avoidable mistakes.',
+		'我以服务费的名义提供寻源协调、技术沟通、项目跟进与质检支持。我不是牙科技工所、制造商、销售主体、进口商、临床服务提供方或法规审批机构。' => 'I provide sourcing coordination, technical communication, project follow-up and QC support for a service fee. I am not a dental laboratory, manufacturer, seller of record, importer, clinical provider, or regulatory approval body.',
+		'寻源与工厂筛选'                               => 'Sourcing & Supplier Vetting',
+		'技术沟通与病例协调'                           => 'Technical Communication & Case Coordination',
+		'生产跟进与进度管理'                           => 'Project Follow-up & Production Tracking',
+		'出货前质量检查协调'                           => 'Pre-shipment QC Coordination',
+		'与我合作'                                     => 'Partner with us',
+		'提交合作意向'                                 => 'Become a partner',
+		'了解合作流程'                                 => 'How It Works',
+		'商业合作意向表'                               => 'Partnership Inquiry',
+		'面向牙科诊所、技工所与经销商'                 => 'For dental clinics, laboratories and distributors',
+		'公司名称'                                     => 'Company Name',
+		'国家 / 地区'                                  => 'Country / Region',
+		'客户类型'                                     => 'Customer Type',
+		'诊所'                                         => 'Clinic',
+		'技工所 / 实验室'                              => 'Laboratory',
+		'经销商'                                       => 'Distributor',
+		'请选择客户类型'                               => 'Select customer type',
+		'感兴趣的产品'                                 => 'Interested Products',
+		'例如：氧化锆全瓷冠、贴面、种植体基台、活动义齿等' => 'E.g. zirconia crowns, veneers, implant abutments, removable dentures',
+		'月订单量或预计病例量'                         => 'Monthly Order / Estimated Case Volume',
+		'例如：每月 100–300 颗冠，或 20 例全口修复'    => 'E.g. 100–300 crowns/month, or 20 full-arch cases/month',
+		'主要材料与修复类型'                           => 'Main Materials & Restoration Types',
+		'例如：氧化锆、二硅酸锂、钛、PFM；冠、桥、嵌体、义齿' => 'E.g. zirconia, lithium disilicate, titanium, PFM; crowns, bridges, inlays, dentures',
+		'现有合作工厂或痛点'                           => 'Existing Factory Partners or Pain Points',
+		'例如：沟通时差与语言障碍、质量不稳定、交期延误、缺乏出货前检验' => 'E.g. language & time-zone gaps, inconsistent quality, delayed lead times, no pre-shipment inspection',
+		'发送合作意向'                                 => 'Send Partnership Inquiry',
+		'请填写必填项并重试。'                         => 'Please complete the required fields and try again.',
+		'已收到您的合作意向，我们会尽快通过邮件与您联系。' => 'Thank you — your inquiry has been sent. We will reply by email shortly.',
+		'提交失败，请稍后重试或直接发送邮件。'         => 'We could not send your inquiry. Please try again or email us directly.',
+		'直接发送邮件'                                 => 'Send by email',
+		'身份说明'                                     => 'Scope of Service',
+		'隐私说明：您提交的信息仅用于评估合作与回复，不会用于其它用途。' => 'Privacy: your details are used only to evaluate partnership and reply to you.',
+		'合作流程'                                     => 'How We Work',
+		'需求梳理'                                     => 'Discovery',
+		'了解您的产品范围、材料偏好、病例量与质量要求，明确合作边界。' => 'We review your product range, material preferences, case volume and quality requirements to define the scope of cooperation.',
+		'工厂匹配'                                     => 'Supplier Matching',
+		'结合需求筛选并推荐具备相应资质与产能的中国制造伙伴。' => 'We shortlist and recommend Chinese manufacturing partners with the right qualifications and capacity.',
+		'技术沟通与跟进'                               => 'Technical Coordination & Follow-up',
+		'协助规格确认、工艺沟通、打样与生产进度跟踪，减少信息失真。' => 'We help with specification review, technical communication, sample approval and production tracking to reduce miscommunication.',
+		'出货前质检协调'                               => 'Pre-shipment QC Coordination',
+		'按约定标准组织结构化出货前检查并反馈结果，降低到货争议。' => 'We coordinate structured pre-shipment checks against agreed standards and report findings before dispatch.',
+		'中国牙科供应链协调与项目管理顾问'             => 'China Dental Supply Chain Coordination & Project Management',
 	);
 }
 

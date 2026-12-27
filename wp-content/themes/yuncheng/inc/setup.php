@@ -91,6 +91,17 @@ function yuncheng_service_page_url( $slug ) {
 }
 
 /**
+ * 海外站「China Sourcing Partner」详情页 URL；未创建时回退到首页板块锚点
+ */
+function yuncheng_partner_page_url() {
+	$page = get_page_by_path( 'china-sourcing-partner' );
+	if ( $page ) {
+		return get_permalink( $page );
+	}
+	return home_url( '/#china-sourcing-partner' );
+}
+
+/**
  * 经济数据分析的演示与视频资源（首页和服务详情页共用）
  */
 function yuncheng_economic_resources() {
@@ -312,6 +323,36 @@ function yuncheng_ensure_service_pages() {
 add_action( 'admin_init', 'yuncheng_ensure_service_pages' );
 
 /**
+ * 仅海外站自动创建「China Sourcing Partner」详情页（使用专用模板）
+ */
+function yuncheng_create_partner_page() {
+	if ( ! yc_is_overseas_site() || get_page_by_path( 'china-sourcing-partner' ) ) {
+		return;
+	}
+	$page_id = wp_insert_post( array(
+		'post_title'    => 'China Sourcing Partner',
+		'post_name'     => 'china-sourcing-partner',
+		'post_status'   => 'publish',
+		'post_type'     => 'page',
+		'page_template' => 'page-china-sourcing-partner.php',
+	) );
+	if ( $page_id && ! is_wp_error( $page_id ) ) {
+		update_post_meta( $page_id, '_wp_page_template', 'page-china-sourcing-partner.php' );
+		update_post_meta( $page_id, '_yc_title_en', 'China Sourcing Partner' );
+	}
+}
+add_action( 'after_switch_theme', 'yuncheng_create_partner_page' );
+
+function yuncheng_ensure_partner_page() {
+	if ( get_option( 'yuncheng_partner_page_created' ) ) {
+		return;
+	}
+	yuncheng_create_partner_page();
+	update_option( 'yuncheng_partner_page_created', 1 );
+}
+add_action( 'admin_init', 'yuncheng_ensure_partner_page' );
+
+/**
  * 一次性迁移：把服务页标题与站点文案中的旧称改为“经济数据分析”
  */
 function yuncheng_rename_economic_service() {
@@ -383,15 +424,35 @@ function yuncheng_fallback_menu( $args = array() ) {
 		yuncheng_service_page_url( 'economic-analysis' )  => yc_t( '经济数据分析' ),
 		yuncheng_service_page_url( 'industrial-iot' )     => yc_t( '工业物联网' ),
 		yuncheng_service_page_url( 'network-technology' ) => yc_t( '网络技术' ),
-		home_url( '/#contact' )                           => yc_t( '联系' ),
 	);
 
 	echo '<ul class="' . esc_attr( $menu_class ) . '">';
 	foreach ( $items as $url => $label ) {
 		echo '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>';
 	}
+	if ( yc_is_overseas_site() ) {
+		echo '<li class="menu-divider" aria-hidden="true"><span></span></li>';
+		echo '<li class="menu-partner"><a href="' . esc_url( yuncheng_partner_page_url() ) . '">China Sourcing Partner</a></li>';
+	}
+	echo '<li><a href="' . esc_url( home_url( '/#contact' ) ) . '">' . esc_html( yc_t( '联系' ) ) . '</a></li>';
 	echo '</ul>';
 }
+
+/**
+ * 海外站若使用 WP 自定义菜单，也在主导航末尾追加分隔线与「China Sourcing Partner」
+ */
+function yuncheng_append_partner_nav_item( $items, $args ) {
+	if ( empty( $args->theme_location ) || 'primary' !== $args->theme_location || ! yc_is_overseas_site() ) {
+		return $items;
+	}
+	if ( false !== strpos( $items, 'menu-partner' ) ) {
+		return $items;
+	}
+	$items .= '<li class="menu-divider" aria-hidden="true"><span></span></li>';
+	$items .= '<li class="menu-partner"><a href="' . esc_url( yuncheng_partner_page_url() ) . '">China Sourcing Partner</a></li>';
+	return $items;
+}
+add_filter( 'wp_nav_menu_items', 'yuncheng_append_partner_nav_item', 10, 2 );
 
 /**
  * 摘要长度与省略符

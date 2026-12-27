@@ -318,6 +318,30 @@ code {
 	color: var(--primary);
 }
 
+/* 海外站主导航：独立业务与软件咨询之间的分隔竖杠 */
+.site-nav .menu .menu-divider {
+	display: flex;
+	align-items: center;
+	height: 20px;
+}
+
+.site-nav .menu .menu-divider span {
+	display: block;
+	width: 1px;
+	height: 18px;
+	background: var(--line);
+}
+
+.site-nav .menu .menu-partner a {
+	color: #6ee7d8;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.site-nav .menu .menu-partner a:hover {
+	color: #a7f3e8;
+}
+
 .header-actions {
 	display: flex;
 	align-items: center;
@@ -462,8 +486,8 @@ code {
 }
 
 .hero-visual {
-	max-width: 380px;
-	justify-self: end;
+	max-width: 400px;
+	justify-self: center;
 }
 
 .hero-visual svg {
@@ -1301,6 +1325,16 @@ code {
 		padding: 12px 0;
 	}
 
+	.site-nav .menu .menu-divider {
+		height: auto;
+		padding: 6px 0;
+	}
+
+	.site-nav .menu .menu-divider span {
+		width: 100%;
+		height: 1px;
+	}
+
 	.hero-grid,
 	.contact-grid,
 	.footer-grid {
@@ -2029,5 +2063,391 @@ code {
 
 	.iot-micro-module {
 		height: 500px;
+	}
+}
+
+/* ==========================================================================
+   海外站专属：China Sourcing Partner（牙科供应链协调）
+   ========================================================================== */
+.section-partner {
+	position: relative;
+	background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 45%, #eef5fc 100%);
+	border-top: 1px solid #e3edf7;
+	padding: 84px 0;
+}
+
+.partner-hero {
+	display: grid;
+	grid-template-columns: 1.1fr 0.9fr;
+	gap: 56px;
+	align-items: center;
+}
+
+.partner-eyebrow {
+	font-size: 0.92rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: #0e8f9e;
+	margin: 0 0 10px;
+}
+
+.partner-intro h2 {
+	font-size: clamp(1.9rem, 3.4vw, 2.65rem);
+	line-height: 1.25;
+	color: #0a2342;
+	margin-bottom: 16px;
+}
+
+.partner-intro h2::after {
+	content: "";
+	display: block;
+	width: 68px;
+	height: 4px;
+	margin-top: 14px;
+	border-radius: 4px;
+	background: linear-gradient(90deg, #00b4e6, #4de3d0);
+}
+
+.partner-lead {
+	font-size: 1.12rem;
+	font-weight: 600;
+	color: #163a5f;
+	line-height: 1.7;
+	margin-bottom: 14px;
+}
+
+.partner-subheadline {
+	font-size: 1rem;
+	color: #47637d;
+	line-height: 1.85;
+	margin-bottom: 24px;
+}
+
+.partner-features li {
+	background: #fff;
+	border: 1px solid #d3e6f4;
+	color: #126785;
+	box-shadow: 0 2px 8px rgba(16, 56, 96, 0.05);
+}
+
+.partner-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 14px;
+	margin-bottom: 26px;
+}
+
+.section-partner .btn-primary {
+	background: linear-gradient(90deg, #0ea5e9, #0e8f9e);
+	border: 0;
+	box-shadow: 0 8px 20px rgba(14, 165, 233, 0.24);
+}
+
+.section-partner .btn-primary:hover {
+	background: linear-gradient(90deg, #0284c7, #0b7a88);
+	color: #fff;
+}
+
+.partner-disclaimer {
+	border-left: 3px solid #94c8e8;
+	background: rgba(255, 255, 255, 0.78);
+	padding: 14px 18px;
+	border-radius: 0 10px 10px 0;
+}
+
+.partner-disclaimer strong {
+	display: block;
+	font-size: 0.8rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #126785;
+	margin-bottom: 6px;
+}
+
+.partner-disclaimer p {
+	margin: 0;
+	font-size: 0.86rem;
+	line-height: 1.7;
+	color: #5b738a;
+}
+
+/* 右侧深蓝视觉卡片：呼应参考图的白 / 深蓝双色与蓝色几何牙齿网格 */
+.partner-visual-card {
+	position: relative;
+	background: radial-gradient(circle at 50% 38%, #123a6b 0%, #081b3a 68%, #050f26 100%);
+	border-radius: 20px;
+	padding: 44px 32px 32px;
+	box-shadow: 0 24px 56px rgba(8, 27, 58, 0.24);
+	border: 1px solid rgba(94, 234, 212, 0.22);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 28px;
+	overflow: hidden;
+}
+
+.partner-visual-card::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image: radial-gradient(rgba(94, 234, 212, 0.22) 1px, transparent 1px);
+	background-size: 26px 26px;
+	opacity: 0.45;
+	pointer-events: none;
+}
+
+.partner-visual-card img {
+	position: relative;
+	width: min(100%, 300px);
+	height: auto;
+	display: block;
+}
+
+.partner-visual-caption {
+	position: relative;
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+	text-align: center;
+}
+
+.partner-visual-caption span {
+	color: #e6f6ff;
+	font-size: 1.15rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+}
+
+.partner-visual-caption .btn {
+	min-width: 200px;
+}
+
+/* 合作意向表单 */
+.partner-inquiry-block {
+	margin-top: 56px;
+	background: #fff;
+	border: 1px solid #dceaf6;
+	border-radius: 18px;
+	padding: 36px 40px;
+	box-shadow: 0 14px 40px rgba(16, 56, 96, 0.07);
+}
+
+.partner-form-head {
+	margin-bottom: 24px;
+}
+
+.partner-form-head h3 {
+	font-size: 1.35rem;
+	color: #0a2342;
+	margin-bottom: 6px;
+}
+
+.partner-form-head p {
+	color: #5b738a;
+	font-size: 0.92rem;
+	margin: 0;
+}
+
+.partner-form {
+	display: grid;
+	gap: 16px;
+}
+
+.partner-field-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 16px;
+}
+
+.partner-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.partner-field > span {
+	font-size: 0.88rem;
+	font-weight: 600;
+	color: #17324d;
+}
+
+.partner-field em {
+	color: #e05a5a;
+	font-style: normal;
+}
+
+.partner-field input,
+.partner-field select,
+.partner-field textarea {
+	width: 100%;
+	border: 1px solid #d4e3f0;
+	border-radius: 8px;
+	padding: 10px 12px;
+	font: inherit;
+	font-size: 0.94rem;
+	color: #17324d;
+	background: #fbfdff;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.partner-field input:focus,
+.partner-field select:focus,
+.partner-field textarea:focus {
+	outline: none;
+	border-color: #0ea5e9;
+	box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.14);
+	background: #fff;
+}
+
+.partner-field textarea {
+	resize: vertical;
+	min-height: 84px;
+}
+
+.partner-field input::placeholder,
+.partner-field textarea::placeholder {
+	color: #9ab0c4;
+}
+
+.partner-hp {
+	position: absolute !important;
+	left: -9999px !important;
+	width: 1px !important;
+	height: 1px !important;
+	opacity: 0 !important;
+}
+
+.partner-form-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 16px;
+	margin-top: 4px;
+}
+
+.partner-privacy {
+	margin: 0;
+	font-size: 0.82rem;
+	color: #7189a0;
+	flex: 1 1 280px;
+}
+
+.partner-notice {
+	padding: 12px 16px;
+	border-radius: 8px;
+	margin-bottom: 20px;
+	font-size: 0.92rem;
+	line-height: 1.6;
+}
+
+.partner-notice-ok {
+	background: #e8f8f2;
+	border: 1px solid #bce8d8;
+	color: #126b54;
+}
+
+.partner-notice-err {
+	background: #fff2f0;
+	border: 1px solid #f6cfc9;
+	color: #a33b32;
+}
+
+.partner-notice-err a {
+	text-decoration: underline;
+	margin-left: 6px;
+}
+
+@media (max-width: 900px) {
+	.partner-hero {
+		grid-template-columns: 1fr;
+		gap: 36px;
+	}
+
+	.partner-visual-card {
+		padding: 32px 24px 28px;
+	}
+}
+
+@media (max-width: 640px) {
+	.section-partner {
+		padding: 60px 0;
+	}
+
+	.partner-inquiry-block {
+		padding: 24px 20px;
+	}
+
+	.partner-field-row {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* 详情页：合作流程与深蓝视觉卡片衔接 */
+.section-partner-alt {
+	background: #f4f9ff;
+	border-top: 1px solid #e3edf7;
+	padding: 72px 0;
+}
+
+.partner-process-title {
+	font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+	color: #0a2342;
+	margin-bottom: 32px;
+	text-align: center;
+}
+
+.partner-process-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 20px;
+	margin-bottom: 56px;
+}
+
+.partner-step {
+	background: #fff;
+	border: 1px solid #dceaf6;
+	border-radius: 14px;
+	padding: 26px 22px;
+	box-shadow: 0 8px 24px rgba(16, 56, 96, 0.05);
+}
+
+.partner-step-no {
+	display: inline-grid;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 10px;
+	background: linear-gradient(135deg, #0ea5e9, #0e8f9e);
+	color: #fff;
+	font-weight: 700;
+	font-size: 0.95rem;
+	margin-bottom: 14px;
+}
+
+.partner-step h3 {
+	font-size: 1.05rem;
+	color: #0a2342;
+	margin-bottom: 10px;
+}
+
+.partner-step p {
+	margin: 0;
+	font-size: 0.9rem;
+	color: #5b738a;
+	line-height: 1.75;
+}
+
+@media (max-width: 900px) {
+	.partner-process-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 640px) {
+	.partner-process-grid {
+		grid-template-columns: 1fr;
 	}
 }
