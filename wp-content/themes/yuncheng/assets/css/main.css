@@ -432,8 +432,13 @@ code {
 
 /* 英文版首屏标题：放宽左栏、略缩字号与缩进，避免第二行换行 */
 .yc-lang-en .hero-grid {
-	grid-template-columns: 1.15fr 0.85fr;
-	gap: 20px;
+	grid-template-columns: 1.05fr 0.95fr;
+	gap: 12px;
+}
+
+.yc-lang-en .hero-visual {
+	max-width: 520px;
+	justify-self: start;
 }
 
 .yc-lang-en .hero-copy h1 {
@@ -452,7 +457,7 @@ code {
 
 @media (max-width: 1080px) and (min-width: 901px) {
 	.yc-lang-en .hero-grid {
-		gap: 16px;
+		gap: 10px;
 	}
 }
 
@@ -488,7 +493,7 @@ code {
 /* 海外站首屏：柱状图与义齿方形卡片并排，点击进入 China Sourcing Partner 详情页 */
 .hero-visual {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) 132px;
+	grid-template-columns: minmax(0, 1fr) 152px;
 	gap: 14px;
 	align-items: center;
 	max-width: 460px;
@@ -497,10 +502,10 @@ code {
 
 .hero-dental-badge {
 	position: static;
-	width: 132px;
-	height: 132px;
+	width: 152px;
+	height: 152px;
 	aspect-ratio: 1;
-	padding: 12px 10px;
+	padding: 14px 10px;
 	border-radius: 20px;
 	background: radial-gradient(circle at 50% 30%, #123a6b 0%, #071a38 78%);
 	border: 1px solid rgba(94, 234, 212, 0.35);
@@ -521,8 +526,8 @@ code {
 }
 
 .hero-dental-badge img {
-	width: 68px;
-	height: 68px;
+	width: 80px;
+	height: 80px;
 	display: block;
 }
 
@@ -2542,4 +2547,16 @@ code {
 	.partner-articles-block {
 		padding: 24px 20px;
 	}
+}
+
+/* 首页义齿大图可点击跳转至详情页 */
+.partner-visual-img-link {
+	display: block;
+	width: min(100%, 300px);
+	margin: 0 auto;
+	transition: transform 0.25s ease;
+}
+
+.partner-visual-img-link:hover {
+	transform: scale(1.04);
 }

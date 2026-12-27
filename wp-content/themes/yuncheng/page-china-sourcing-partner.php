@@ -78,7 +78,7 @@ get_header();
 		</div>
 
 		<div class="partner-articles-block">
-			<?php yuncheng_render_latest_posts( -1, '牙科供应链合作', 'category', '', '合作文章与条款' ); ?>
+			<?php yuncheng_render_latest_posts( -1, '中国供应链合作', 'category', '', '合作文章与条款' ); ?>
 		</div>
 
 		<div class="partner-inquiry-block">

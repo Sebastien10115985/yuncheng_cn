@@ -31,7 +31,9 @@ $yc_partner_form_url  = $yc_partner_page_url . '#partner-detail-inquiry';
 
 			<div class="partner-visual">
 				<div class="partner-visual-card">
-					<img src="<?php echo esc_url( $yc_tooth_svg ); ?>" alt="<?php yc_attr( '中国供应链合作顾问' ); ?>" loading="lazy">
+					<a class="partner-visual-img-link" href="<?php echo esc_url( $yc_partner_page_url ); ?>" aria-label="<?php yc_attr( '中国供应链合作顾问' ); ?>">
+						<img src="<?php echo esc_url( $yc_tooth_svg ); ?>" alt="<?php yc_attr( '中国供应链合作顾问' ); ?>" loading="lazy">
+					</a>
 					<div class="partner-visual-caption">
 						<span>China Sourcing Partner</span>
 						<a class="btn btn-primary" href="<?php echo esc_url( $yc_partner_form_url ); ?>"><?php yc_e( '提交合作意向' ); ?></a>
