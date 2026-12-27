@@ -36,11 +36,6 @@ get_header();
 					<a class="btn btn-primary partner-cta" href="#partner-detail-inquiry"><?php yc_e( '与我合作' ); ?></a>
 					<a class="btn btn-outline" href="<?php echo esc_url( home_url( '/' ) . ( yc_is_en() ? '?lang=en' : '' ) ); ?>"><?php yc_e( '&larr; 返回首页' ); ?></a>
 				</div>
-
-				<div class="partner-disclaimer">
-					<strong><?php yc_e( '身份说明' ); ?></strong>
-					<p><?php yc_e( '我以服务费的名义提供寻源协调、技术沟通、项目跟进与质检支持。我不是牙科技工所、制造商、销售主体、进口商、临床服务提供方或法规审批机构。' ); ?></p>
-				</div>
 			</div>
 
 			<div class="partner-visual">
@@ -80,6 +75,10 @@ get_header();
 				<h3><?php yc_e( '出货前质检协调' ); ?></h3>
 				<p><?php yc_e( '按约定标准组织结构化出货前检查并反馈结果，降低到货争议。' ); ?></p>
 			</div>
+		</div>
+
+		<div class="partner-articles-block">
+			<?php yuncheng_render_latest_posts( -1, '牙科供应链合作', 'category', '', '合作文章与条款' ); ?>
 		</div>
 
 		<div class="partner-inquiry-block">

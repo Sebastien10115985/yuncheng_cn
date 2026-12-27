@@ -27,11 +27,6 @@ $yc_partner_form_url  = $yc_partner_page_url . '#partner-detail-inquiry';
 					<a class="btn btn-primary partner-cta" href="<?php echo esc_url( $yc_partner_form_url ); ?>"><?php yc_e( '与我合作' ); ?></a>
 					<a class="btn btn-outline" href="<?php echo esc_url( $yc_partner_page_url ); ?>"><?php yc_e( '了解合作流程' ); ?></a>
 				</div>
-
-				<div class="partner-disclaimer">
-					<strong><?php yc_e( '身份说明' ); ?></strong>
-					<p><?php yc_e( '我以服务费的名义提供寻源协调、技术沟通、项目跟进与质检支持。我不是牙科技工所、制造商、销售主体、进口商、临床服务提供方或法规审批机构。' ); ?></p>
-				</div>
 			</div>
 
 			<div class="partner-visual">

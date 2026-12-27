@@ -432,8 +432,8 @@ code {
 
 /* 英文版首屏标题：放宽左栏、略缩字号与缩进，避免第二行换行 */
 .yc-lang-en .hero-grid {
-	grid-template-columns: 1.35fr 0.65fr;
-	gap: 36px;
+	grid-template-columns: 1.15fr 0.85fr;
+	gap: 20px;
 }
 
 .yc-lang-en .hero-copy h1 {
@@ -452,7 +452,7 @@ code {
 
 @media (max-width: 1080px) and (min-width: 901px) {
 	.yc-lang-en .hero-grid {
-		gap: 28px;
+		gap: 16px;
 	}
 }
 
@@ -485,21 +485,22 @@ code {
 	font-weight: 600;
 }
 
-/* 海外站首屏：柱状图与义齿卡片并排，等高协调，点击进入 China Sourcing Partner 详情页 */
+/* 海外站首屏：柱状图与义齿方形卡片并排，点击进入 China Sourcing Partner 详情页 */
 .hero-visual {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) 108px;
+	grid-template-columns: minmax(0, 1fr) 132px;
 	gap: 14px;
-	align-items: stretch;
+	align-items: center;
 	max-width: 460px;
 	justify-self: center;
 }
 
 .hero-dental-badge {
 	position: static;
-	width: auto;
-	height: 100%;
-	padding: 16px 10px;
+	width: 132px;
+	height: 132px;
+	aspect-ratio: 1;
+	padding: 12px 10px;
 	border-radius: 20px;
 	background: radial-gradient(circle at 50% 30%, #123a6b 0%, #071a38 78%);
 	border: 1px solid rgba(94, 234, 212, 0.35);
@@ -508,7 +509,7 @@ code {
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: 12px;
+	gap: 8px;
 	text-align: center;
 	transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
@@ -520,8 +521,8 @@ code {
 }
 
 .hero-dental-badge img {
-	width: 92px;
-	height: 92px;
+	width: 68px;
+	height: 68px;
 	display: block;
 }
 
@@ -1387,20 +1388,26 @@ code {
 
 	.hero-visual {
 		order: -1;
-		grid-template-columns: minmax(0, 1fr) 88px;
+		grid-template-columns: minmax(0, 1fr) 104px;
 		gap: 10px;
 		max-width: 340px;
 		justify-self: center;
 	}
 
 	.hero-dental-badge {
-		padding: 12px 6px;
-		gap: 8px;
+		width: 104px;
+		height: 104px;
+		padding: 8px 6px;
+		gap: 5px;
 	}
 
 	.hero-dental-badge img {
-		width: 66px;
-		height: 66px;
+		width: 54px;
+		height: 54px;
+	}
+
+	.hero-dental-badge span {
+		font-size: 0.58rem;
 	}
 
 	.hero {
@@ -2510,5 +2517,29 @@ code {
 @media (max-width: 640px) {
 	.partner-process-grid {
 		grid-template-columns: 1fr;
+	}
+}
+
+/* 详情页：合作文章与条款列表 */
+.partner-articles-block {
+	margin-bottom: 32px;
+	background: #fff;
+	border: 1px solid #dceaf6;
+	border-radius: 18px;
+	padding: 32px 40px;
+	box-shadow: 0 14px 40px rgba(16, 56, 96, 0.07);
+}
+
+.partner-articles-block .article-mini-heading {
+	margin-bottom: 16px;
+}
+
+.partner-articles-block .article-mini-list li {
+	padding: 12px 0;
+}
+
+@media (max-width: 640px) {
+	.partner-articles-block {
+		padding: 24px 20px;
 	}
 }

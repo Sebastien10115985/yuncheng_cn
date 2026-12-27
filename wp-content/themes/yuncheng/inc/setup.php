@@ -376,6 +376,25 @@ function yuncheng_ensure_partner_page() {
 add_action( 'admin_init', 'yuncheng_ensure_partner_page' );
 
 /**
+ * 仅海外站自动创建「牙科供应链合作」文章分类，供后台发布技术文章、服务范围、费用、合同权责等内容
+ */
+function yuncheng_create_partner_category() {
+	if ( ! yc_is_overseas_site() ) {
+		return;
+	}
+	$term = get_term_by( 'name', '牙科供应链合作', 'category' );
+	if ( ! $term ) {
+		$result = wp_insert_term( '牙科供应链合作', 'category', array( 'slug' => 'china-sourcing-partner' ) );
+		if ( ! is_wp_error( $result ) ) {
+			update_term_meta( $result['term_id'], '_yc_name_en', 'China Sourcing Partner' );
+			update_term_meta( $result['term_id'], '_yc_description_en', 'Technical articles, scope of service, fees and contractual terms for China dental sourcing coordination.' );
+		}
+	}
+}
+add_action( 'after_switch_theme', 'yuncheng_create_partner_category' );
+add_action( 'admin_init', 'yuncheng_create_partner_category' );
+
+/**
  * 一次性迁移：把服务页标题与站点文案中的旧称改为“经济数据分析”
  */
 function yuncheng_rename_economic_service() {
