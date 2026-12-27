@@ -2526,26 +2526,104 @@ code {
 }
 
 /* 详情页：合作文章与条款列表 */
+/* 详情页：合作文章与条款列表（贴合义齿主题：浅蓝青底 + 蓝绿渐变竖条 + 义齿网格水印） */
 .partner-articles-block {
+	position: relative;
+	overflow: hidden;
 	margin-bottom: 32px;
-	background: #fff;
-	border: 1px solid #dceaf6;
+	background: linear-gradient(135deg, #f2f9ff 0%, #eaf6f8 100%);
+	border: 1px solid rgba(14, 143, 158, 0.22);
 	border-radius: 18px;
 	padding: 32px 40px;
-	box-shadow: 0 14px 40px rgba(16, 56, 96, 0.07);
+	box-shadow: 0 14px 40px rgba(16, 56, 96, 0.06);
+}
+
+.partner-articles-block::before {
+	content: "";
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: 4px;
+	background: linear-gradient(180deg, #00b4e6, #4de3d0);
+}
+
+/* 右上角淡色义齿网格水印，呼应义齿主题 */
+.partner-articles-block::after {
+	content: "";
+	position: absolute;
+	right: -10px;
+	top: 50%;
+	width: 176px;
+	height: 176px;
+	transform: translateY(-50%);
+	background: url("../images/dental-sourcing-tooth.svg") center / contain no-repeat;
+	opacity: 0.12;
+	pointer-events: none;
+}
+
+.partner-articles-block > .article-mini {
+	position: relative;
+	z-index: 1;
 }
 
 .partner-articles-block .article-mini-heading {
 	margin-bottom: 16px;
 }
 
+.partner-articles-block .article-mini-title {
+	font-size: 1.12rem;
+	font-weight: 700;
+	color: #0a2342;
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.partner-articles-block .article-mini-title::before {
+	content: "";
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: linear-gradient(135deg, #00b4e6, #4de3d0);
+	box-shadow: 0 0 0 4px rgba(77, 227, 208, 0.18);
+	flex-shrink: 0;
+}
+
 .partner-articles-block .article-mini-list li {
 	padding: 12px 0;
+	border-bottom-color: rgba(14, 143, 158, 0.16);
+}
+
+.partner-articles-block .article-mini-list a {
+	color: #17324d;
+}
+
+.partner-articles-block .article-mini-list a::before {
+	color: #0e8f9e;
+}
+
+.partner-articles-block .article-mini-list time,
+.partner-articles-block .article-mini-empty {
+	color: #5b738a;
+}
+
+/* 技术文章区块略偏青绿，与商务条款区块作微妙区分 */
+.partner-articles-tech {
+	background: linear-gradient(135deg, #ecf9f8 0%, #eef6fc 100%);
+}
+
+.partner-articles-tech::before {
+	background: linear-gradient(180deg, #4de3d0, #0e8f9e);
 }
 
 @media (max-width: 640px) {
 	.partner-articles-block {
 		padding: 24px 20px;
+	}
+
+	.partner-articles-block::after {
+		width: 120px;
+		height: 120px;
+		opacity: 0.09;
 	}
 }
 
