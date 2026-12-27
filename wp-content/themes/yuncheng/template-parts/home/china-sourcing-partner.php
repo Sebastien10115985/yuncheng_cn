@@ -23,13 +23,6 @@ $yc_partner_form_url  = $yc_partner_page_url . '#partner-detail-inquiry';
 				<p class="partner-lead"><?php yc_e( '中国供应链协调 — 为海外牙科专业人士提供寻源、技术沟通、跟进与质检协调。' ); ?></p>
 				<p class="partner-subheadline"><?php yc_e( '我帮助美国与欧洲的牙科专业人士和技工所与经过筛选的中国制造伙伴沟通、协调病例，并执行结构化的出货前质量检查——让您减少追着工厂跑、处理本可避免的错误的时间。' ); ?></p>
 
-				<ul class="feature-list partner-features">
-					<li><?php yc_e( '寻源与工厂筛选' ); ?></li>
-					<li><?php yc_e( '技术沟通与病例协调' ); ?></li>
-					<li><?php yc_e( '生产跟进与进度管理' ); ?></li>
-					<li><?php yc_e( '出货前质量检查协调' ); ?></li>
-				</ul>
-
 				<div class="partner-actions">
 					<a class="btn btn-primary partner-cta" href="<?php echo esc_url( $yc_partner_form_url ); ?>"><?php yc_e( '与我合作' ); ?></a>
 					<a class="btn btn-outline" href="<?php echo esc_url( $yc_partner_page_url ); ?>"><?php yc_e( '了解合作流程' ); ?></a>

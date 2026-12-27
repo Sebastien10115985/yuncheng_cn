@@ -95,7 +95,8 @@ function yuncheng_service_page_url( $slug ) {
  * 优先使用专用子域名 dental-sourcing.yunchengsoft.cn，未配置时回退到站内详情页
  */
 function yuncheng_partner_page_url() {
-	return 'https://dental-sourcing.yunchengsoft.cn/';
+	$url = 'https://dental-sourcing.yunchengsoft.cn/';
+	return yc_is_en() ? add_query_arg( 'lang', 'en', $url ) : $url;
 }
 
 /**

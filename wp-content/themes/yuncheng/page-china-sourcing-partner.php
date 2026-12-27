@@ -34,7 +34,7 @@ get_header();
 
 				<div class="partner-actions">
 					<a class="btn btn-primary partner-cta" href="#partner-detail-inquiry"><?php yc_e( '与我合作' ); ?></a>
-					<a class="btn btn-outline" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php yc_e( '&larr; 返回首页' ); ?></a>
+					<a class="btn btn-outline" href="<?php echo esc_url( home_url( '/' ) . ( yc_is_en() ? '?lang=en' : '' ) ); ?>"><?php yc_e( '&larr; 返回首页' ); ?></a>
 				</div>
 
 				<div class="partner-disclaimer">

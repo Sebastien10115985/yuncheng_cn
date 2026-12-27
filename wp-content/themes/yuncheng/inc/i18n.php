@@ -101,7 +101,9 @@ function yc_lang_switch_url( $lang ) {
 	}
 	$query['lang'] = $lang;
 
-	return home_url( $path ) . '?' . build_query( $query );
+	/* 合作顾问子域名上切换语言时保留当前子域名，避免跳回主站 */
+	$base = yc_is_partner_subdomain() ? 'https://dental-sourcing.yunchengsoft.cn' : home_url();
+	return $base . $path . '?' . build_query( $query );
 }
 
 /**
