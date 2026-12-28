@@ -12,11 +12,16 @@
     --apply            真正执行封禁（默认仅预览，不改动防火墙）
     --exclude IP[,IP]  额外排除的 IP（如自己的出口 IP、服务器自身 IP）
     --allow-file PATH  白名单文件（默认脚本同目录下的 ban-attackers.allow）
-    --min-hits N       触发封禁的恶意请求次数阈值（默认 5）
+    --min-hits N       软行为（配置/漏洞扫描）累计阈值（默认 5）
+    --login-hits N     登录爆破累计阈值（默认 20）
+    --login-burst N    登录爆破突发次数阈值（默认 3，见 --login-window）
+    --login-window S   登录突发时间窗口秒数（默认 2；N 次提交在 S 秒内视为非手工）
     --no-auto-exclude  不自动排除本机出口 IP 与服务器自身 IP
 
 设计要点：
     - 只依据「攻击行为」判定，不按请求量误封搜索引擎 / AI 爬虫 / 真人。
+    - 登录爆破 = 累计 >= --login-hits 或 时间窗口内突发 >= --login-burst，
+      既覆盖慢速持续爆破，也覆盖肉眼可辨的非人类高速提交。
     - 白名单文件 + ufw 现有规则双重去重，可反复执行（幂等）。
     - 仅使用 Python 标准库，无第三方依赖；封禁命令逐条校验 IPv4 后调用 ufw。
 """
@@ -27,11 +32,13 @@ import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
+from datetime import datetime
 
 DEFAULT_LOG = '/www/wwwlogs/oversea.yunchengsoft.cn.log'
 DEFAULT_ALLOW_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ban-attackers.allow')
 IPV4_RE = re.compile(r'^(\d{1,3}(?:\.\d{1,3}){3})$')
 DAY_RE = re.compile(r'\[(\d{2}/[A-Za-z]{3}/\d{4})')
+TS_RE = re.compile(r'\[(\d{2}/[A-Za-z]{3}/\d{4}:\d{2}:\d{2}:\d{2})')
 
 # 合法爬虫 / AI 爬虫 UA（仅凭这些 UA 的正常访问不会触发封禁；
 # 若同一 IP 出现 POST 爆破或注入 payload，仍会被判定为伪造 UA 的攻击）
@@ -77,7 +84,7 @@ HARD_CATEGORIES = {'RCE-INJECT', 'XMLRPC-POST', 'REST-BATCH'}
 
 
 def parse_line(line):
-    """解析 nginx combined 日志，返回 (ip, method, path, ua) 或 None。"""
+    """解析 nginx combined 日志，返回 (ip, method, path, ua, epoch) 或 None。"""
     parts = line.split('"')
     if len(parts) < 6:
         return None
@@ -89,7 +96,9 @@ def parse_line(line):
         return None
     method, path = req[0].upper(), req[1]
     ua = parts[5].strip()
-    return ip, method, path, ua
+    m = TS_RE.search(line)
+    epoch = datetime.strptime(m.group(1), '%d/%b/%Y:%H:%M:%S').timestamp() if m else None
+    return ip, method, path, ua, epoch
 
 
 def is_good_bot(ua):
@@ -172,11 +181,26 @@ def is_excluded(ip, exclude_set):
     return False
 
 
-def analyze(log_path, min_hits, exclude_set):
+def max_burst_in_window(times, window):
+    """返回任意 window 秒滑动窗口内的最大请求次数（双指针）。"""
+    if not times:
+        return 0
+    times = sorted(times)
+    best = 0
+    left = 0
+    for right in range(len(times)):
+        while times[right] - times[left] > window:
+            left += 1
+        best = max(best, right - left + 1)
+    return best
+
+
+def analyze(log_path, min_hits, login_hits, login_burst, login_window, exclude_set):
     """返回待封禁列表 [(ip, hits, reason_str, total)] 与统计信息。"""
     cat_by_ip = defaultdict(Counter)
     total_by_ip = Counter()
     ua_by_ip = defaultdict(Counter)
+    login_times = defaultdict(list)   # 每个 IP 的 POST /wp-login.php 时间戳
     day_counter = Counter()
 
     with open(log_path, encoding='utf-8', errors='replace') as f:
@@ -184,7 +208,7 @@ def analyze(log_path, min_hits, exclude_set):
             rec = parse_line(line)
             if not rec:
                 continue
-            ip, method, path, ua = rec
+            ip, method, path, ua, epoch = rec
             total_by_ip[ip] += 1
             ua_by_ip[ip][ua] += 1
             m = DAY_RE.search(line)
@@ -195,21 +219,30 @@ def analyze(log_path, min_hits, exclude_set):
                     continue
                 if pattern.search(path):
                     cat_by_ip[ip][cat] += 1
+                    if cat == 'LOGIN-BRUTE' and epoch is not None:
+                        login_times[ip].append(epoch)
 
     candidates = []
     for ip, cats in cat_by_ip.items():
         if is_excluded(ip, exclude_set):
             continue
+        # 软行为不计入 LOGIN-BRUTE，避免登录 POST 混入 min-hits 绕过 login_hits 阈值
+        soft_hits = sum(v for k, v in cats.items() if k != 'LOGIN-BRUTE')
         hits = sum(cats.values())
         hard = bool(set(cats) & HARD_CATEGORIES)
-        login_brute = cats['LOGIN-BRUTE'] >= min_hits
+        login_total = cats['LOGIN-BRUTE']
+        burst = max_burst_in_window(login_times[ip], login_window)
+        # 登录爆破：累计 >= login_hits，或 window 秒内提交 >= login_burst 次（非手工速度）
+        login_brute = login_total >= login_hits or burst >= login_burst
         # 只有合法爬虫 UA 且没有硬证据/登录爆破 -> 跳过
         only_good_bot = all(is_good_bot(ua) for ua in ua_by_ip[ip])
         if only_good_bot and not hard and not login_brute:
             continue
-        if not hard and not login_brute and hits < min_hits:
+        if not hard and not login_brute and soft_hits < min_hits:
             continue
         reason = ', '.join(f'{k}={v}' for k, v in cats.most_common())
+        if login_brute and burst >= login_burst:
+            reason += f' [登录突发{burst}次/{login_window}秒]'
         candidates.append((ip, hits, reason, total_by_ip[ip]))
 
     candidates.sort(key=lambda x: -x[1])
@@ -222,7 +255,10 @@ def main():
     ap.add_argument('--apply', action='store_true', help='实际执行 ufw deny（默认仅预览）')
     ap.add_argument('--exclude', default='', help='额外排除的 IP/CIDR，逗号分隔')
     ap.add_argument('--allow-file', default=DEFAULT_ALLOW_FILE, help='白名单文件路径')
-    ap.add_argument('--min-hits', type=int, default=5, help='恶意请求次数阈值（默认 5）')
+    ap.add_argument('--min-hits', type=int, default=5, help='软行为（配置/漏洞扫描）累计阈值（默认 5）')
+    ap.add_argument('--login-hits', type=int, default=20, help='登录爆破累计阈值（默认 20）')
+    ap.add_argument('--login-burst', type=int, default=3, help='登录突发次数阈值（默认 3）')
+    ap.add_argument('--login-window', type=int, default=2, help='登录突发时间窗口秒数（默认 2）')
     ap.add_argument('--no-auto-exclude', action='store_true', help='不自动排除本机出口 IP 与服务器 IP')
     args = ap.parse_args()
 
@@ -232,7 +268,10 @@ def main():
         excluded |= local_and_server_ips()
 
     denied = ufw_denied_ips()
-    candidates, day_counter, total_by_ip = analyze(args.log, args.min_hits, excluded)
+    candidates, day_counter, total_by_ip = analyze(
+        args.log, args.min_hits, args.login_hits,
+        args.login_burst, args.login_window, excluded
+    )
 
     # 仅保留尚未封禁的新 IP
     new_ips = []
