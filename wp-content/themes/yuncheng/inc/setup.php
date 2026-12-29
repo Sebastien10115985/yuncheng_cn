@@ -207,25 +207,26 @@ function yuncheng_download_resources() {
 }
 
 /**
- * 输出可下载资源卡片列表
+ * 输出可下载资源文件列表（紧凑行样式）
  */
 function yuncheng_render_downloads( $resources ) {
 	foreach ( $resources as $item ) {
 		?>
-		<a class="download-card" href="<?php echo esc_url( $item['url'] ); ?>" download="<?php echo esc_attr( $item['filename'] ); ?>">
-			<span class="download-icon" aria-hidden="true">
-				<svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-			</span>
-			<span class="download-body">
-				<span class="download-meta">
-					<span class="download-badge"><?php echo esc_html( $item['badge'] ); ?></span>
-					<span class="download-format"><?php echo esc_html( $item['format'] ); ?></span>
+		<li class="download-item">
+			<a href="<?php echo esc_url( $item['url'] ); ?>" download="<?php echo esc_attr( $item['filename'] ); ?>">
+				<span class="download-icon" aria-hidden="true">
+					<svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
 				</span>
-				<strong><?php echo esc_html( $item['title'] ); ?></strong>
-				<span><?php echo esc_html( $item['desc'] ); ?></span>
-				<em><?php yc_e( '点击下载' ); ?> &darr;</em>
-			</span>
-		</a>
+				<span class="download-item-main">
+					<strong><?php echo esc_html( $item['title'] ); ?></strong>
+					<span class="download-item-meta">
+						<span class="download-badge"><?php echo esc_html( $item['badge'] ); ?></span>
+						<span class="download-format"><?php echo esc_html( $item['format'] ); ?></span>
+					</span>
+				</span>
+				<span class="download-item-action"><?php yc_e( '点击下载' ); ?> &darr;</span>
+			</a>
+		</li>
 		<?php
 	}
 }

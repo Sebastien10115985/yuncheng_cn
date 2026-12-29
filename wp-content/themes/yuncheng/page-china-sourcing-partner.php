@@ -70,19 +70,6 @@ get_header();
 	</div>
 </section>
 
-<section class="section partner-downloads-section" id="partner-downloads">
-	<div class="container">
-		<div class="partner-downloads-head">
-			<p class="partner-eyebrow"><?php yc_e( '客户资料下载' ); ?></p>
-			<h2><?php yc_e( '病例受理与处方单模板' ); ?></h2>
-			<p><?php yc_e( '请选择对应语言版本下载填写；完成后可随合作意向一并发送。请勿填写可识别患者身份的信息（PHI）。' ); ?></p>
-		</div>
-		<div class="partner-downloads-grid">
-			<?php yuncheng_render_downloads( yuncheng_download_resources() ); ?>
-		</div>
-	</div>
-</section>
-
 <section class="section section-partner-alt" id="partner-process">
 	<div class="container">
 		<h2 class="partner-process-title"><?php yc_e( '合作流程' ); ?></h2>
@@ -117,8 +104,14 @@ get_header();
 			<?php yuncheng_render_latest_posts( -1, '义齿技术与材料', 'category', '', '技术文章：设计、制造与材料' ); ?>
 		</div>
 
-		<div class="partner-inquiry-block">
-			<?php yuncheng_render_partner_form( 'partner-detail-inquiry' ); ?>
+		<div class="partner-inquiry-block" id="partner-detail-inquiry">
+			<div class="partner-downloads-inline">
+				<h3><?php yc_e( '病例受理与处方单模板' ); ?></h3>
+				<ul class="partner-downloads-list">
+					<?php yuncheng_render_downloads( yuncheng_download_resources() ); ?>
+				</ul>
+			</div>
+			<?php yuncheng_render_partner_form( 'partner-inquiry-form' ); ?>
 		</div>
 	</div>
 </section>
