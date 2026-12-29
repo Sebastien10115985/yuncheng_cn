@@ -179,6 +179,58 @@ function yuncheng_iot_resources() {
 }
 
 /**
+ * 可下载资源列表（客户表单 / 模板等）。新增资源只需在数组中追加一项。
+ *
+ * 每项字段：title / desc / badge / format / url / filename
+ * url 为文件实际地址，filename 为下载时保存的文件名（download 属性）。
+ */
+function yuncheng_download_resources() {
+	$base = YUNCHENG_URI . '/assets/downloads/';
+	return array(
+		array(
+			'title'    => yc_t( '牙科病例受理与处方单（RX）模板' ),
+			'desc'     => yc_t( '中文版收单模板（RX-01，v1.0），供中文客户填写病例信息与处方需求。请勿填写可识别患者身份的信息（PHI），仅使用病例号。' ),
+			'badge'    => yc_t( '中文版' ),
+			'format'   => 'DOCX',
+			'url'      => $base . 'dental-case-intake-rx-form-v1.0-zh.docx',
+			'filename' => '牙科病例受理与处方单（RX）模板 v1.0.docx',
+		),
+		array(
+			'title'    => yc_t( '牙科病例受理与处方单（RX）模板' ),
+			'desc'     => yc_t( '英文版收单模板（RX-01，v1.0），供海外牙科客户填写病例信息与处方需求。请勿填写可识别患者身份的信息（PHI），仅使用病例号。' ),
+			'badge'    => yc_t( '英文版 · English' ),
+			'format'   => 'DOCX',
+			'url'      => $base . 'dental-case-intake-rx-form-v1.0-en.docx',
+			'filename' => 'Dental Case Intake and Prescription (RX) Form v1.0.docx',
+		),
+	);
+}
+
+/**
+ * 输出可下载资源卡片列表
+ */
+function yuncheng_render_downloads( $resources ) {
+	foreach ( $resources as $item ) {
+		?>
+		<a class="download-card" href="<?php echo esc_url( $item['url'] ); ?>" download="<?php echo esc_attr( $item['filename'] ); ?>">
+			<span class="download-icon" aria-hidden="true">
+				<svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+			</span>
+			<span class="download-body">
+				<span class="download-meta">
+					<span class="download-badge"><?php echo esc_html( $item['badge'] ); ?></span>
+					<span class="download-format"><?php echo esc_html( $item['format'] ); ?></span>
+				</span>
+				<strong><?php echo esc_html( $item['title'] ); ?></strong>
+				<span><?php echo esc_html( $item['desc'] ); ?></span>
+				<em><?php yc_e( '点击下载' ); ?> &darr;</em>
+			</span>
+		</a>
+		<?php
+	}
+}
+
+/**
  * 输出视频介绍的内嵌播放器
  */
 function yuncheng_render_video_embeds( $resources ) {
