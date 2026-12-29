@@ -51,6 +51,25 @@ get_header();
 	</div>
 </section>
 
+<section class="section partner-video-section" id="partner-video">
+	<div class="container">
+		<div class="partner-video-head">
+			<p class="partner-eyebrow"><?php yc_e( '服务介绍动画' ); ?></p>
+			<h2><?php yc_e( '一分钟看懂中国牙科供应链协调' ); ?></h2>
+		</div>
+		<div class="partner-video-frame">
+			<video
+				controls
+				preload="metadata"
+				playsinline
+				poster="<?php echo esc_url( YUNCHENG_URI . '/assets/images/dental-sourcing-poster.jpg' ); ?>"
+				src="<?php echo esc_url( YUNCHENG_URI . '/assets/videos/dental-sourcing.mp4' ); ?>"
+				title="<?php echo esc_attr( yc_t( '服务介绍动画' ) ); ?>"
+			></video>
+		</div>
+	</div>
+</section>
+
 <section class="section section-partner-alt" id="partner-process">
 	<div class="container">
 		<h2 class="partner-process-title"><?php yc_e( '合作流程' ); ?></h2>

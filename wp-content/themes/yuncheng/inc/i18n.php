@@ -318,6 +318,8 @@ function yc_en_strings() {
 		/* 海外站：China Sourcing Partner（牙科供应链协调） */
 		'04 / 独立业务'                                => '04 / Independent Practice',
 		'中国供应链合作顾问'                           => 'China Sourcing Partner',
+		'服务介绍动画'                                 => 'Service Overview Video',
+		'一分钟看懂中国牙科供应链协调'                 => 'China Dental Supply Chain Coordination in One Minute',
 		'您的中国牙科供应链协调顾问'                   => 'Your China Dental Supply Chain Coordinator',
 		'中国供应链协调 — 为海外牙科专业人士提供寻源、技术沟通、跟进与质检协调。' => 'China Supply Chain Coordination — sourcing, technical communication, follow-up and QC coordination for overseas dental professionals.',
 		'我帮助美国与欧洲的牙科专业人士和技工所与经过筛选的中国制造伙伴沟通、协调病例，并执行结构化的出货前质量检查——让您减少追着工厂跑、处理本可避免的错误的时间。' => 'I help dental professionals and laboratories in the US and EU communicate with vetted Chinese manufacturing partners, coordinate cases, and run structured pre-shipment quality checks—so you spend less time chasing factories and resolving avoidable mistakes.',
