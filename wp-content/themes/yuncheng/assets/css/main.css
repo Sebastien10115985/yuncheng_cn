@@ -2659,11 +2659,16 @@ code {
 @media (max-width: 640px) {
 	.download-item a {
 		flex-wrap: wrap;
-		gap: 8px;
+		gap: 6px 10px;
+		align-items: flex-start;
+	}
+
+	.download-item-main {
+		flex: 1 1 calc(100% - 42px);
 	}
 
 	.download-item-action {
-		margin-left: 44px;
+		margin-left: 42px;
 	}
 }
 
