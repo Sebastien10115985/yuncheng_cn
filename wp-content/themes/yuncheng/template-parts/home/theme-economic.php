@@ -18,7 +18,7 @@
 				<li><?php yc_e( '流动性与周期分析' ); ?></li>
 				<li><?php yc_e( '可视化报告与看板' ); ?></li>
 			</ul>
-			<?php yuncheng_render_video_embeds( yuncheng_economic_resources() ); ?>
+			<?php yuncheng_render_video_embeds( yuncheng_economic_resources( home_url( '/wp-content/uploads/2026/12/china-macro-analysis.mp4' ) ) ); ?>
 			<a class="btn btn-primary" href="<?php echo esc_url( yuncheng_service_page_url( 'economic-analysis' ) ); ?>"><?php yc_e( '了解详情 &rarr;' ); ?></a>
 		</div>
 

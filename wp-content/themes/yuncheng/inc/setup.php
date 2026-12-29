@@ -126,8 +126,13 @@ add_filter( 'redirect_canonical', 'yuncheng_partner_subdomain_canonical' );
 
 /**
  * 经济数据分析的演示与视频资源（首页和服务详情页共用）
+ *
+ * $video_url 传入时覆盖视频地址（首页使用新动画），不传则默认原视频（详情页使用）。
  */
-function yuncheng_economic_resources() {
+function yuncheng_economic_resources( $video_url = '' ) {
+	if ( ! $video_url ) {
+		$video_url = home_url( '/wp-content/uploads/2026/12/industry-boom-dashboard-intro.mp4' );
+	}
 	return array(
 		array(
 			'title' => yc_t( '作品在线演示：行业景气与流动性分析' ),
@@ -148,7 +153,7 @@ function yuncheng_economic_resources() {
 		array(
 			'title' => yc_t( '视频介绍：行业景气度与流动性分析设计原理' ),
 			'desc'  => yc_t( '从数据口径到解读方法，演示一套可复用的分析流程。' ),
-			'url'   => home_url( '/wp-content/uploads/2026/12/industry-boom-dashboard-intro.mp4' ),
+			'url'   => $video_url,
 			'label' => yc_t( '观看视频' ),
 			'kind'  => 'video',
 		),
